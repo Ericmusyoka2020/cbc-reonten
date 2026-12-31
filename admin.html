@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -18,6 +19,7 @@
         <button id="adminLoginButton" class="primary-btn" type="submit">Open administrator portal</button>
       </form>
       <p id="loginStatus" class="form-status"></p>
+      <a id="backendStatusLink" href="/api/health" target="_blank" rel="noopener" style="color:#1f7a4b;font-weight:700">Backend status</a>
     </section>
   </main>
   <div id="app" class="app-shell hidden">
@@ -36,8 +38,8 @@
     </main>
   </div>
   <script>
-    const API_BASE = window.MARKBOOK_API_BASE || 'https://cbc-black.vercel.app';
-    window.MARKBOOK_API_BASE = window.MARKBOOK_API_BASE || API_BASE;
+    const API_BASE = 'https://cbc-black.vercel.app';
+    document.getElementById('backendStatusLink').href = `${API_BASE}/api/health`;
     let token = localStorage.getItem('markbook_admin_token');
     async function api(path, options = {}) {
       const response = await fetch(API_BASE + path, { ...options, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token || ''}`, ...(options.headers || {}) } });
@@ -85,7 +87,6 @@
     async function setSmsBalance(id){const button=document.getElementById(`setbalance-${id}`);if(button.disabled)return;const balance=Number(document.getElementById(`sms-${id}`).value);if(!Number.isFinite(balance)||balance<0)return;button.disabled=true;button.textContent='Processing...';try{await api(`/api/admin/sms-wallet/${id}`,{method:'PUT',body:JSON.stringify({balance})});await loadAll()}catch(error){alert(error.message)}finally{button.disabled=false}}
     async function topup(id) { const button=document.getElementById(`topup-${id}`);if(button.disabled)return;const amount=Number(document.getElementById(`sms-${id}`).value);if(!amount)return;button.disabled=true;button.textContent='Processing...';try{await api(`/api/admin/sms-wallet/${id}/topup`,{method:'POST',body:JSON.stringify({amount})});await loadAll()}catch(error){alert(error.message)}finally{button.disabled=false} }
     async function terminate(id) { await api(`/api/admin/sessions/${id}/terminate`, { method: 'POST', body: '{}' }); await loadAll(); }
-    if("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register('/sw.js').catch(()=>{});
     if (token) { showApp(true); loadAll().catch(() => showApp(false)); }
   </script>
 </body>
