@@ -1,11 +1,16 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MARK BOOK | Administrator</title>
+  <style>
+    .menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:42px;height:42px;padding:8px;border:1px solid #dde6df;border-radius:6px;background:#fff;color:#183c2b;cursor:pointer}.menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:currentColor}.sidebar-backdrop{display:none}button:disabled{opacity:.68;cursor:wait}
+    @media(max-width:900px){.app-shell{display:block}.sidebar{position:fixed;inset:0 auto 0 0;width:min(280px,85vw);height:100vh;height:100dvh;z-index:100;transform:translateX(-105%);transition:transform .2s ease}.sidebar.open{transform:translateX(0)}.sidebar-backdrop.open{display:block;position:fixed;inset:0;z-index:90;border:0;background:rgba(15,35,25,.4)}.workspace{min-width:0}.menu-toggle{display:inline-flex;flex:0 0 42px}.topbar{position:sticky;top:0;z-index:20;gap:10px;padding:0 14px}.view{padding:18px 12px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:minmax(0,1fr)}.table-wrap{overflow-x:auto}table{min-width:720px}}
+    @media(max-width:520px){.auth-view{padding:14px}.auth-panel{padding:22px 18px}.topbar{height:60px}.badge{max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.view-heading h2{font-size:1.25rem}.metric-grid article{padding:12px}.metric-grid strong{font-size:1.5rem}.panel{padding:12px}.form-grid{gap:8px}}
+  </style>
   <style>*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;background:#f4f7f5;color:#17231d}.hidden{display:none!important}.auth-view{min-height:100vh;display:grid;place-items:center;padding:24px}.auth-panel{width:min(420px,100%);padding:32px;background:#fff;border:1px solid #dde6df;border-radius:8px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:#1f7a4b;color:#fff;font-weight:800}.eyebrow{color:#1f7a4b;font-size:.72rem;font-weight:800;text-transform:uppercase}.tagline{color:#66756c}.auth-form label{display:flex;flex-direction:column;gap:6px;margin:14px 0;font-weight:700}.auth-form input{height:42px;padding:9px;border:1px solid #cbd7cf;border-radius:6px}.primary-btn,.text-btn,.logout-btn{border:0;border-radius:6px;padding:10px 14px;font-weight:800;cursor:pointer}.primary-btn{width:100%;background:#1f7a4b;color:#fff}.text-btn{background:none;color:#1f7a4b}.logout-btn{width:100%;margin-top:auto;background:#244735;color:#fff}.form-status{color:#b64b4b}.app-shell{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.sidebar{height:100vh;position:sticky;top:0;padding:18px 12px;background:#183c2b;color:#fff;display:flex;flex-direction:column}.sidebar-brand{display:flex;align-items:center;gap:10px;padding-bottom:24px}.sidebar-brand span{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:#1f7a4b}.sidebar-brand small{display:block;color:#bdd1c4}.sidebar nav{display:grid}.nav-item{height:42px;border:0;border-left:3px solid transparent;background:none;color:#c9dad0;text-align:left;padding:0 12px;font-weight:700}.nav-item.active{background:#24533b;color:#fff;border-left-color:#77bd91}.workspace{min-height:100vh}.topbar{height:68px;padding:0 28px;background:#fff;border-bottom:1px solid #dde6df;display:flex;align-items:center;justify-content:flex-end}.topbar strong{margin-right:auto}.badge{padding:6px 9px;border-radius:999px;background:#fff1cf;color:#86621f}.view{display:none;padding:26px}.view.active{display:block}.view-heading h2{margin:0}.metric-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.metric-grid article,.panel{background:#fff;border:1px solid #dde6df;border-radius:7px;padding:16px}.metric-grid strong{display:block;font-size:2rem}.metric-grid span,.metric-grid small{color:#66756c}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:11px;border-bottom:1px solid #dde6df;text-align:left}@media(max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{position:fixed;width:230px}.metric-grid{grid-template-columns:1fr 1fr}}</style>
+  <style>@media(max-width:900px){.sidebar{transition:none!important}}</style>
 </head>
 <body>
   <main id="login" class="auth-view">
@@ -28,8 +33,9 @@
       <nav><button class="nav-item active" data-view="overview">Dashboard</button><button class="nav-item" data-view="teachers">Teacher Accounts</button><button class="nav-item" data-view="settings">Subscriptions & Devices</button><button class="nav-item" data-view="smsrules">SMS Billing & Rules</button><button class="nav-item" data-view="sessions">Active Sessions</button></nav>
       <button id="logout" class="logout-btn">Sign out</button>
     </aside>
+    <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
     <main class="workspace">
-      <header class="topbar"><strong>Administrator portal</strong><span class="badge">Admin</span></header>
+      <header class="topbar"><strong>Administrator portal</strong><span class="badge">Admin</span><button id="menuBtn" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
       <section id="overviewView" class="view active"><div class="view-heading"><div><p class="eyebrow">Platform</p><h2>Dashboard</h2></div></div><div id="metrics" class="metric-grid"></div></section>
       <section id="teachersView" class="view"><div class="view-heading"><div><p class="eyebrow">Accounts</p><h2>Teacher accounts</h2></div></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Account</th><th>School</th><th>Status / OTP</th><th>Trial end</th><th>Devices</th><th>SMS</th><th>Storage</th><th>Actions</th></tr></thead><tbody id="teacherRows"></tbody></table></div></div></section>
       <section id="settingsView" class="view"><div class="view-heading"><div><p class="eyebrow">Defaults</p><h2>Subscriptions, devices and SMS</h2></div></div><div class="panel"><form id="platformSettingsForm" class="auth-form"><div class="form-grid"><label>Require OTP for new accounts<select name="otp_new_accounts"><option value="1">Enabled</option><option value="0">Disabled</option></select></label><label>Require OTP on every login<select name="otp_login_default"><option value="0">No</option><option value="1">Yes</option></select></label></div><div class="form-grid"><label>30-day subscription price (KES)<input name="subscription_30_day" type="number" min="0" step="1"></label><label>Bulk SMS price per SMS (KES)<input name="sms_price" type="number" min="0" step="0.01"></label></div><label>Extra device price (KES)<input name="extra_device_price" type="number" min="0" step="0.5"></label><button class="primary-btn" type="submit">Save platform settings</button></form><p id="platformSettingsStatus" class="form-status"></p></div></section>
@@ -42,7 +48,16 @@
     let activeApiBase = API_BASES[0];
     document.getElementById('backendStatusLink').href = `${activeApiBase}/api/health`;
     let token = localStorage.getItem('markbook_admin_token');
+    let clickedActionButton = null;
+    const processingActionStates = new Map();
+    function rememberActionButton(button) { clickedActionButton=button;setTimeout(()=>{if(clickedActionButton===button)clickedActionButton=null},0); }
+    document.addEventListener('click',(event)=>{const button=event.target.closest('button');if(!button||button.matches('.menu-toggle,.nav-item,button[onclick*=".close()"],button[value="cancel"]'))return;rememberActionButton(button)},true);
+    document.addEventListener('submit',(event)=>{if(event.submitter)rememberActionButton(event.submitter)},true);
+    function beginApiAction(){const button=clickedActionButton||[...processingActionStates.keys()].find(item=>{const state=processingActionStates.get(item);return state.pending>0||state.timer});if(!button)return null;let state=processingActionStates.get(button);if(!state){if(button.disabled){button.textContent='Processing...';return null}state={text:button.textContent,pending:0,timer:null};processingActionStates.set(button,state);button.disabled=true;button.textContent='Processing...'}clearTimeout(state.timer);state.timer=null;state.pending++;return button}
+    function endApiAction(button){if(!button)return;const state=processingActionStates.get(button);if(!state)return;state.pending--;if(state.pending===0)state.timer=setTimeout(()=>{if(state.pending===0){button.disabled=false;button.textContent=state.text;processingActionStates.delete(button)}},200)}
     async function api(path, options = {}) {
+      const actionButton=beginApiAction();
+      try {
       let lastError;
       for (const base of [activeApiBase, ...API_BASES.filter((apiBase) => apiBase !== activeApiBase)]) {
         let response;
@@ -65,7 +80,11 @@
         return data;
       }
       throw lastError || new Error('Both backend servers are unavailable.');
+      } finally { endApiAction(actionButton); }
     }
+    function setMobileMenu(open){const sidebar=document.querySelector('.sidebar'),button=document.getElementById('menuBtn');sidebar.classList.toggle('open',open);document.getElementById('sidebarBackdrop').classList.toggle('open',open);button.setAttribute('aria-expanded',String(open))}
+    document.getElementById('menuBtn').addEventListener('click',()=>setMobileMenu(!document.querySelector('.sidebar').classList.contains('open')));
+    document.getElementById('sidebarBackdrop').addEventListener('click',()=>setMobileMenu(false));
     function showApp(show) { document.getElementById('login').classList.toggle('hidden', show); document.getElementById('app').classList.toggle('hidden', !show); }
     document.getElementById('adminLoginForm').addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -75,12 +94,13 @@
       catch (error) { document.getElementById('loginStatus').textContent = error.message; }
       finally { button.disabled=false;button.textContent='Open administrator portal'; }
     });
-    document.getElementById('logout').addEventListener('click', () => { token = null; localStorage.removeItem('markbook_admin_token'); showApp(false); });
+    document.getElementById('logout').addEventListener('click', () => { setMobileMenu(false); token = null; localStorage.removeItem('markbook_admin_token'); showApp(false); });
     document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => {
       document.querySelectorAll('.view').forEach((view) => view.classList.remove('active'));
       document.querySelectorAll('[data-view]').forEach((item) => item.classList.remove('active'));
       button.classList.add('active');
       document.getElementById(`${button.dataset.view}View`).classList.add('active');
+      setMobileMenu(false);
     }));
     async function loadAll() {
       const [dashboard, teachers, sessions, rules, settings] = await Promise.all([api('/api/admin/dashboard'), api('/api/admin/teachers'), api('/api/admin/sessions'), api('/api/admin/sms/rules'), api('/api/admin/settings')]);
