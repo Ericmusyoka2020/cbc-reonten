@@ -38,14 +38,33 @@
     </main>
   </div>
   <script>
-    const API_BASE = 'https://cbc-qcnz.onrender.com';
-    document.getElementById('backendStatusLink').href = `${API_BASE}/api/health`;
+    const API_BASES = ['https://cbc-qcnz.onrender.com', 'https://cbc-black.vercel.app'];
+    let activeApiBase = API_BASES[0];
+    document.getElementById('backendStatusLink').href = `${activeApiBase}/api/health`;
     let token = localStorage.getItem('markbook_admin_token');
     async function api(path, options = {}) {
-      const response = await fetch(API_BASE + path, { ...options, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token || ''}`, ...(options.headers || {}) } });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.message || data.error || 'Request failed');
-      return data;
+      let lastError;
+      for (const base of [activeApiBase, ...API_BASES.filter((apiBase) => apiBase !== activeApiBase)]) {
+        let response;
+        try {
+          response = await fetch(base + path, { ...options, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token || ''}`, ...(options.headers || {}) } });
+        } catch (error) {
+          lastError = error;
+          continue;
+        }
+        const data = await response.json().catch(() => ({}));
+        if (response.status < 500) {
+          activeApiBase = base;
+          document.getElementById('backendStatusLink').href = `${base}/api/health`;
+        }
+        if (response.status >= 500) {
+          lastError = new Error(data.message || data.error || 'Backend request failed');
+          continue;
+        }
+        if (!response.ok) throw new Error(data.message || data.error || 'Request failed');
+        return data;
+      }
+      throw lastError || new Error('Both backend servers are unavailable.');
     }
     function showApp(show) { document.getElementById('login').classList.toggle('hidden', show); document.getElementById('app').classList.toggle('hidden', !show); }
     document.getElementById('adminLoginForm').addEventListener('submit', async (event) => {
