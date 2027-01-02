@@ -5,12 +5,562 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MARK BOOK | Manage. Assess. Improve.</title>
   <style>
-    :root{--green:#1f7a4b;--ink:#17231d;--muted:#66756c;--line:#dde6df;--canvas:#f4f7f5}*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:var(--ink);background:var(--canvas)}.hidden{display:none!important}.auth-view{min-height:100vh;display:grid;place-items:center;padding:24px}.auth-panel{width:min(540px,100%);padding:32px;background:#fff;border:1px solid var(--line);border-radius:8px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:var(--green);color:#fff;font-weight:800}.eyebrow{color:var(--green);font-size:.72rem;font-weight:800;text-transform:uppercase}.auth-panel h1{margin:8px 0 0}.tagline{color:var(--muted);margin:4px 0 20px}.auth-tabs{display:flex;border-bottom:1px solid var(--line)}.auth-tabs button{border:0;background:none;padding:10px 14px;font-weight:700}.auth-tabs button.active{color:var(--green);border-bottom:2px solid var(--green)}.auth-form label{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-weight:700;font-size:.82rem}.auth-form input,.auth-form textarea,.panel input,.panel select{width:100%;height:42px;padding:9px;border:1px solid #cbd7cf;border-radius:6px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary-btn,.secondary-btn,.text-btn{border:0;border-radius:6px;padding:10px 14px;font-weight:800;cursor:pointer}.primary-btn{background:var(--green);color:#fff}.secondary-btn{background:#edf3ef;color:var(--green)}.compact{min-height:38px}.form-status{min-height:20px;color:#b64b4b}.app-shell{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.sidebar{height:100vh;position:sticky;top:0;padding:18px 12px;background:#183c2b;color:#fff}.sidebar-brand{display:flex;align-items:center;gap:10px;padding-bottom:24px}.sidebar-brand span{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:var(--green)}.sidebar-brand small{display:block;color:#bdd1c4}.sidebar nav{display:grid}.nav-item,.logout-btn{height:42px;border:0;border-left:3px solid transparent;background:none;color:#c9dad0;text-align:left;padding:0 12px;font-weight:700}.nav-item.active{background:#24533b;color:#fff;border-left-color:#77bd91}.logout-btn{width:100%;margin-top:260px;background:#244735}.workspace{min-height:100vh}.topbar{height:68px;padding:0 28px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end}.topbar>div{margin-right:auto}.topbar small{display:block;color:var(--muted)}.badge{padding:6px 9px;border-radius:999px;background:#fff1cf;color:#86621f}.view{display:none;padding:26px}.view.active{display:block}.view-heading{display:flex;justify-content:space-between;align-items:flex-end}.view-heading h2{margin:0}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric-grid article,.panel,.class-card{background:#fff;border:1px solid var(--line);border-radius:7px;padding:16px}.metric-grid strong{display:block;font-size:2rem}.metric-grid span,.metric-grid small{color:var(--muted)}.dashboard-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:12px;margin-top:12px}.panel-head{display:flex;justify-content:space-between}.table-tools{display:flex;justify-content:space-between}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left}.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.attendance-row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid var(--line)}.attendance-actions{display:flex;gap:6px}.attendance-actions button{padding:8px;border:1px solid var(--line);background:#fff}.attendance-actions button.selected.present{background:#e6f3ea}.attendance-actions button.selected.absent{background:#f8eaea}.sms-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.sms-layout textarea{width:100%;min-height:150px;padding:10px}.meta-row{display:flex;justify-content:flex-end;gap:10px;color:var(--muted);font-size:.78rem}.student-checklist{max-height:360px;overflow:auto}.sms-student{display:flex;gap:8px;padding:8px;border-bottom:1px solid var(--line)}.sms-student small{display:block;color:var(--muted)}dialog{width:min(560px,calc(100% - 24px));border:1px solid var(--line);border-radius:8px}.dialog-head,.dialog-actions{display:flex;justify-content:space-between}.dialog-actions{justify-content:flex-end;gap:8px}@media(max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{position:fixed;width:230px;z-index:10;transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.metric-grid{grid-template-columns:1fr 1fr}.dashboard-grid,.sms-layout{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.form-grid,.metric-grid,.card-grid{grid-template-columns:1fr}.view{padding:20px 12px}}
-    .menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:42px;height:42px;padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#183c2b;cursor:pointer}.menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:currentColor}.sidebar-backdrop{display:none}button:disabled{opacity:.68;cursor:wait}
-    @media(max-width:900px){.app-shell{display:block}.sidebar{position:fixed;inset:0 auto 0 0;width:min(280px,85vw);height:100vh;height:100dvh;z-index:100;transform:translateX(-105%);transition:transform .2s ease}.sidebar.open{transform:translateX(0)}.sidebar-backdrop.open{display:block;position:fixed;inset:0;z-index:90;border:0;background:rgba(15,35,25,.4)}.workspace{min-width:0}.menu-toggle{display:inline-flex;flex:0 0 42px}.topbar{position:sticky;top:0;z-index:20;gap:10px;padding:0 14px}.topbar>div{min-width:0;margin-right:auto}.topbar>div strong,.topbar>div small{display:block;max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.view{padding:18px 12px}.view-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid,.sms-layout{grid-template-columns:minmax(0,1fr)}.form-grid{grid-template-columns:minmax(0,1fr)}.table-wrap{overflow-x:auto}table{min-width:700px}}
-    @media(max-width:520px){.auth-view{padding:14px}.auth-panel{padding:22px 18px}.topbar{height:60px}.badge{max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.view-heading h2{font-size:1.25rem}.metric-grid article{padding:12px}.metric-grid strong{font-size:1.5rem}.panel{padding:12px}.form-grid{gap:8px}}
+    :root {
+      --green: #166534;
+      --green-mid: #1f7a4b;
+      --green-soft: #eaf5ee;
+      --ink: #132019;
+      --muted: #5b6d62;
+      --line: #d6e2da;
+      --surface: #ffffff;
+      --canvas: #f2f6f4;
+      --sidebar: #123324;
+      --sidebar-active: #1f4f38;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --radius: 10px;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 10px 25px rgba(18, 51, 36, 0.08);
+      --ring: 0 0 0 3px rgba(31, 122, 75, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Auth */
+    .auth-view {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(31, 122, 75, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(18, 51, 36, 0.1), transparent 45%),
+        var(--canvas);
+    }
+
+    .auth-panel {
+      width: min(560px, 100%);
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--green), var(--green-mid));
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .eyebrow {
+      color: var(--green-mid);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .auth-panel h1 { margin: 8px 0 0; font-size: 1.65rem; }
+    .tagline { color: var(--muted); margin: 4px 0 20px; }
+
+    .auth-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 8px;
+    }
+
+    .auth-tabs button {
+      border: 0;
+      background: none;
+      padding: 11px 16px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .auth-tabs button.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
+    /* Entry Fields */
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .auth-form { display: grid; gap: 12px; margin-top: 12px; }
+    .auth-form label.field { margin: 0; }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: #fbfdfb;
+      border: 1px solid #c6d5cb;
+      border-radius: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    input:not([type="checkbox"]), select {
+      min-height: 44px;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 96px;
+      padding: 11px 12px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--green-mid);
+      box-shadow: var(--ring);
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green-mid);
+      flex: 0 0 auto;
+    }
+
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid .span-2 { grid-column: 1 / -1; }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .primary-btn, .secondary-btn, .text-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .primary-btn {
+      background: var(--green-mid);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .primary-btn:hover { background: var(--green); }
+
+    .secondary-btn {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #cce3d4;
+    }
+    .secondary-btn:hover { background: #dcf0e3; }
+
+    .text-btn {
+      background: transparent;
+      color: var(--green);
+      padding: 7px 10px;
+      font-size: 0.84rem;
+    }
+    .text-btn:hover { background: var(--green-soft); }
+    .text-btn.danger { color: var(--danger); }
+    .text-btn.danger:hover { background: var(--danger-soft); }
+
+    .compact { min-height: 40px; padding: 9px 14px; }
+
+    .form-status {
+      min-height: 20px;
+      margin: 10px 0 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--danger);
+    }
+    .form-status.ok { color: var(--green); }
+
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    /* App Shell */
+    .app-shell {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      height: 100dvh;
+      position: sticky;
+      top: 0;
+      padding: 18px 12px;
+      background: var(--sidebar);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 12px;
+    }
+
+    .sidebar-brand > span {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--green-mid);
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .sidebar-brand small { display: block; color: #b7cfc1; font-size: 0.76rem; }
+
+    .sidebar nav { display: grid; gap: 3px; }
+
+    .nav-item {
+      min-height: 42px;
+      border: 0;
+      border-left: 3px solid transparent;
+      border-radius: 0 8px 8px 0;
+      background: none;
+      color: #cde0d5;
+      text-align: left;
+      padding: 0 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .nav-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .nav-item.active {
+      background: var(--sidebar-active);
+      color: #fff;
+      border-left-color: #6ee7b7;
+    }
+
+    .logout-btn {
+      margin-top: auto;
+      min-height: 42px;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .workspace { min-width: 0; display: flex; flex-direction: column; }
+
+    .topbar {
+      height: 66px;
+      padding: 0 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar > div { margin-right: auto; min-width: 0; }
+    .topbar small { display: block; color: var(--muted); font-size: 0.78rem; }
+
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .view { display: none; padding: 24px; }
+    .view.active { display: block; }
+
+    .view-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .view-heading h2 { margin: 2px 0 0; font-size: 1.45rem; }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .panel, .class-card, .metric-grid article {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-grid strong { display: block; font-size: 2rem; margin: 4px 0 2px; }
+    .metric-grid span, .metric-grid small { color: var(--muted); font-size: 0.82rem; }
+
+    .dashboard-grid, .sms-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .panel-head h3, .panel > h3 { margin: 0 0 12px; font-size: 1.05rem; }
+
+    .table-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .table-tools input { max-width: 300px; }
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .action-group { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+
+    .attendance-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .attendance-row small { color: var(--muted); display: block; }
+
+    .attendance-actions { display: flex; gap: 6px; }
+    .attendance-actions button {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .attendance-actions button.selected.present { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .attendance-actions button.selected.absent { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    .student-checklist {
+      max-height: 340px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    .sms-student {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .sms-student:last-child { border-bottom: 0; }
+    .sms-student small { display: block; color: var(--muted); }
+
+    .checks-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fbfdfb;
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    .empty-row { color: var(--muted); padding: 14px 4px; margin: 0; }
+
+    /* Dialogs */
+    dialog {
+      width: min(580px, calc(100% - 24px));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    dialog::backdrop { background: rgba(15, 35, 25, 0.45); backdrop-filter: blur(2px); }
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dialog-head h3 { margin: 0; }
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Mobile Drawer */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--sidebar);
+      cursor: pointer;
+      flex: 0 0 42px;
+    }
+    .menu-toggle span { display: block; width: 19px; height: 2px; border-radius: 2px; background: currentColor; }
+    .sidebar-backdrop { display: none; }
+
+    @media (max-width: 900px) {
+      .app-shell { display: block; }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(280px, 84vw);
+        height: 100dvh;
+        z-index: 100;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        border: 0;
+        background: rgba(15, 35, 25, 0.45);
+      }
+      .menu-toggle { display: inline-flex; }
+      .topbar { padding: 0 14px; }
+      .topbar > div strong, .topbar > div small {
+        max-width: 46vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .view { padding: 18px 14px; }
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dashboard-grid, .sms-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 580px) {
+      .form-grid { grid-template-columns: minmax(0, 1fr); }
+      .auth-panel { padding: 22px 16px; }
+      .metric-grid article { padding: 14px; }
+      .metric-grid strong { font-size: 1.55rem; }
+      .panel { padding: 14px; }
+      .badge { max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
+      .form-actions > button { flex: 1 1 auto; }
+    }
   </style>
-  <style>@media(max-width:900px){.sidebar{transition:none!important}}</style>
 </head>
 <body>
   <div id="authView" class="auth-view">
@@ -20,38 +570,47 @@
       <h1>MARK BOOK</h1>
       <p class="tagline">Manage. Assess. Improve.</p>
       <div class="auth-tabs" role="tablist">
-        <button class="active" data-auth-tab="login">Sign in</button>
-        <button data-auth-tab="register">Create account</button>
+        <button type="button" class="active" data-auth-tab="login">Sign in</button>
+        <button type="button" data-auth-tab="register">Create account</button>
       </div>
+
       <form id="loginForm" class="auth-form">
-        <label>Phone number<input name="phone" type="tel" placeholder="07XXXXXXXX" required></label>
-        <label>Password<input name="password" type="password" required></label>
+        <label class="field">Phone number<input name="phone" type="tel" placeholder="07XXXXXXXX" required></label>
+        <label class="field">Password<input name="password" type="password" required></label>
         <button id="sendLoginOtpBtn" type="button" class="secondary-btn hidden">Send OTP to phone</button>
-        <label id="loginOtpField" class="hidden">Enter login OTP<input name="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"></label>
+        <label id="loginOtpField" class="field hidden">Enter login OTP<input name="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"></label>
         <button id="resendLoginOtpBtn" type="button" class="secondary-btn hidden">Resend OTP</button>
         <button id="forgotPasswordBtn" type="button" class="text-btn">Forgot password</button>
         <button id="loginSubmitBtn" type="submit" class="primary-btn">Open portal</button>
       </form>
+
       <form id="registerForm" class="auth-form hidden">
-        <div class="form-grid"><label>Full name<input name="name" required></label><label>Phone number<input name="phone" type="tel" required></label></div>
-        <label>School name<input name="school_name" required></label>
-        <div class="form-grid"><label>School location<input name="school_location"></label><label>School phone<input name="school_phone" type="tel"></label></div>
-        <label>Email (optional)<input name="email" type="email"></label>
-        <label>New password<input name="password" type="password" minlength="8" required></label>
-        <label>Re-enter password<input name="password_confirm" type="password" minlength="8" required></label>
-        <label><input type="checkbox" onclick="this.form.password.type=this.checked?'text':'password';this.form.password_confirm.type=this.checked?'text':'password'"> Show passwords</label>
-        <label id="registrationOtpField" class="hidden">Registration OTP<input name="registration_otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"></label>
+        <div class="form-grid">
+          <label class="field">Full name<input name="name" required></label>
+          <label class="field">Phone number<input name="phone" type="tel" required></label>
+        </div>
+        <label class="field">School name<input name="school_name" required></label>
+        <div class="form-grid">
+          <label class="field">School location<input name="school_location"></label>
+          <label class="field">School phone<input name="school_phone" type="tel"></label>
+        </div>
+        <label class="field">Email (optional)<input name="email" type="email"></label>
+        <label class="field">New password<input name="password" type="password" minlength="8" required></label>
+        <label class="field">Re-enter password<input name="password_confirm" type="password" minlength="8" required></label>
+        <label class="checkbox-row"><input type="checkbox" onclick="this.form.password.type=this.checked?'text':'password';this.form.password_confirm.type=this.checked?'text':'password'"> Show passwords</label>
+        <label id="registrationOtpField" class="field hidden">Registration OTP<input name="registration_otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"></label>
         <button id="registrationSubmitBtn" type="submit" class="primary-btn">Send verification OTP</button>
       </form>
+
       <form id="forgotPasswordForm" class="auth-form hidden">
-        <label>Registered phone<input name="phone" type="tel" required></label>
+        <label class="field">Registered phone<input name="phone" type="tel" required></label>
         <button id="sendResetOtpBtn" type="button" class="primary-btn">Send password reset OTP</button>
-        <label id="resetOtpField" class="hidden">Reset OTP<input name="otp" inputmode="numeric" maxlength="6"></label>
+        <label id="resetOtpField" class="field hidden">Reset OTP<input name="otp" inputmode="numeric" maxlength="6"></label>
         <button id="verifyResetOtpBtn" type="button" class="primary-btn hidden">Verify reset OTP</button>
-        <div id="resetPasswordFields" class="hidden">
-          <label>New password<input name="new_password" type="password" minlength="8"></label>
-          <label>Re-enter password<input name="new_password_confirm" type="password" minlength="8"></label>
-          <label><input type="checkbox" onclick="this.form.new_password.type=this.checked?'text':'password';this.form.new_password_confirm.type=this.checked?'text':'password'"> Show passwords</label>
+        <div id="resetPasswordFields" class="hidden auth-form">
+          <label class="field">New password<input name="new_password" type="password" minlength="8"></label>
+          <label class="field">Re-enter password<input name="new_password_confirm" type="password" minlength="8"></label>
+          <label class="checkbox-row"><input type="checkbox" onclick="this.form.new_password.type=this.checked?'text':'password';this.form.new_password_confirm.type=this.checked?'text':'password'"> Show passwords</label>
           <button id="resetPasswordBtn" type="submit" class="primary-btn">Set new password</button>
         </div>
       </form>
@@ -63,102 +622,562 @@
     <aside class="sidebar">
       <div class="sidebar-brand"><span>MB</span><div><strong>MARK BOOK</strong><small>School Management</small></div></div>
       <nav id="mainNav">
-        <button class="nav-item active" data-view="dashboard">Dashboard</button>
-        <button class="nav-item" data-view="students">Students</button>
-        <button class="nav-item" data-view="subjects">Subjects</button>
-        <button class="nav-item" data-view="classes">Classes & Streams</button>
-        <button class="nav-item" data-view="attendance">Daily Attendance</button>
-        <button class="nav-item" data-view="examinations">Examinations</button>
-        <button class="nav-item" data-view="performance">Performance</button>
-        <button class="nav-item" data-view="sms">Bulk SMS</button>
-        <button class="nav-item" data-view="recycle">Trash</button>
-        <button class="nav-item" data-view="payment">Subscription</button>
+        <button type="button" class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button type="button" class="nav-item" data-view="students">Students</button>
+        <button type="button" class="nav-item" data-view="subjects">Subjects</button>
+        <button type="button" class="nav-item" data-view="classes">Classes & Streams</button>
+        <button type="button" class="nav-item" data-view="attendance">Daily Attendance</button>
+        <button type="button" class="nav-item" data-view="examinations">Examinations</button>
+        <button type="button" class="nav-item" data-view="performance">Performance</button>
+        <button type="button" class="nav-item" data-view="sms">Bulk SMS</button>
+        <button type="button" class="nav-item" data-view="recycle">Trash</button>
+        <button type="button" class="nav-item" data-view="payment">Subscription</button>
       </nav>
-      <button id="logoutBtn" class="logout-btn">Sign out</button>
+      <button id="logoutBtn" type="button" class="logout-btn">Sign out</button>
     </aside>
+
     <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
+
     <main class="workspace">
-      <header class="topbar"><div><strong id="schoolName">My School</strong><small id="trialLabel">Trial account</small></div><span id="accountBadge" class="badge">Trial</span><button id="menuBtn" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
+      <header class="topbar">
+        <div><strong id="schoolName">My School</strong><small id="trialLabel">Trial account</small></div>
+        <span id="accountBadge" class="badge">Trial</span>
+        <button id="menuBtn" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </header>
+
       <section id="dashboardView" class="view active">
-        <div class="view-heading"><div><p class="eyebrow">Overview</p><h2>Good morning</h2></div><button id="quickSms" class="secondary-btn">Send SMS</button></div>
-        <div class="metric-grid"><article><span>Students</span><strong id="studentMetric">0</strong><small>Active learners</small></article><article><span>Classes</span><strong id="classMetric">0</strong><small>Configured groups</small></article><article><span>Attendance</span><strong id="attendanceMetric">0</strong><small>Recorded today</small></article><article><span>SMS sent</span><strong id="smsMetric">0</strong><small>Communication history</small></article></div>
-        <div class="dashboard-grid"><article class="panel"><div class="panel-head"><h3>Recent students</h3><button class="text-btn" data-view-link="students">View all</button></div><div id="recentStudents" class="list-empty">No student records yet</div></article><article class="panel"><div class="panel-head"><h3>Account status</h3></div><div id="accountStatus" class="status-card"><span>Loading account</span></div></article></div>
-      </section>
-      <section id="studentsView" class="view"><div class="view-heading"><div><p class="eyebrow">Records</p><h2>Students</h2></div><button id="addStudentBtn" class="primary-btn compact">Add student</button></div><div class="panel"><div class="table-tools"><input id="studentSearch" type="search" placeholder="Search students"><span id="studentCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th>Admission</th><th>Name</th><th>Gender</th><th>Guardian</th><th>Actions</th></tr></thead><tbody id="studentsTable"><tr><td colspan="6" class="empty-row">No students found</td></tr></tbody></table></div></div><div class="panel" id="studentSubjectsPanel" style="margin-top:12px"><h3>Student subjects</h3><div class="form-grid"><label>Selected student<select id="subjectStudentSelect"><option value="">Select student</option></select></label><label>Add subjects<div id="studentSubjectChecks"></div></label></div><button id="saveStudentSubjectsBtn" class="primary-btn compact">Save subjects</button></div></section>
-      <section id="subjectsView" class="view"><div class="view-heading"><div><p class="eyebrow">Academic setup</p><h2>Subjects</h2></div></div><div class="panel"><form id="subjectForm" class="form-grid"><label>Subject name<input name="name" required></label><label>Subject code<input name="code" required maxlength="20" placeholder="e.g. MATH"></label><button class="primary-btn compact" type="submit">Add subject</button></form><p id="subjectStatus" class="form-status"></p><div id="subjectList" style="margin-top:16px"></div></div></section>
-      <section id="classesView" class="view"><div class="view-heading"><div><p class="eyebrow">Academic setup</p><h2>Classes & Streams</h2></div><button id="addClassBtn" class="primary-btn compact">Add class</button></div><div id="classGrid" class="card-grid"></div></section>
-      <section id="attendanceView" class="view"><div class="view-heading"><div><p class="eyebrow">Daily register</p><h2>Attendance</h2></div><button id="exportAttendancePdfBtn" class="secondary-btn">Export PDF</button></div><div class="panel"><div class="form-grid"><label>Class<select id="attendanceClass"><option value="">Select class</option></select></label><label>Date<input id="attendanceDate" type="date"></label></div><div id="attendanceRows"></div><button id="saveAttendanceBtn" class="primary-btn compact">Submit attendance</button></div><div class="panel" style="margin-top:12px"><h3>Marked attendance</h3><button id="viewAttendanceBtn" class="secondary-btn">View marked register</button><div id="attendanceHistory" style="margin-top:12px"></div></div></section>
-      <section id="examinationsView" class="view"><div class="view-heading"><div><p class="eyebrow">Assessments</p><h2>Examinations</h2></div></div><div class="panel"><form id="examForm" class="form-grid"><label>Examination name<input name="title" placeholder="Midterm Examination" required></label><label>Class<select id="examClass" name="class_id" required></select></label><label>Exam weight %<input name="weight" type="number" min="0" max="100" step="0.01" value="100"></label><label>Maximum marks<input name="max_marks" type="number" min="1" step="0.01" value="100"></label><label>Grading rules<textarea name="grading" rows="5" value="A:80:100:12:Excellent&#10;B:70:79:10:Very Good&#10;C:60:69:8:Good&#10;D:50:59:6:Fair / Average&#10;E:0:49:2:Needs Improvement"></textarea></label><button class="primary-btn compact" type="submit">Save examination</button></form><div id="examGradingEditor" style="margin-top:12px"></div><div id="examList" style="margin-top:16px"></div></div></section>
-      <section id="performanceView" class="view"><div class="view-heading"><div><p class="eyebrow">Analytics</p><h2>Performance</h2></div></div><div class="panel"><div class="form-grid"><label>Class<select id="performanceClass"><option value="">All classes</option></select></label><label>Stream<select id="performanceStream"><option value="">All streams</option></select></label></div><div class="form-grid"><label>Examination 1<select id="compareExamOne"><option value="">Select exam</option></select></label><label>Examination 2<select id="compareExamTwo"><option value="">Optional comparison exam</option></select></label></div><button id="loadPerformanceBtn" class="primary-btn compact">Calculate & compare performance</button><button id="exportPerformancePdfBtn" class="secondary-btn" type="button">Export PDF</button><div id="performanceSummary" style="margin-top:16px"></div></div></section>
-      <section id="smsView" class="view">
-        <div class="view-heading"><div><p class="eyebrow">Parent communication</p><h2>SMS</h2></div><span id="smsBalanceBadge" class="badge">Balance: 0</span></div>
-        <div class="sms-layout">
-          <div class="panel"><div class="form-grid"><label>Send to<select id="smsStudent"><option value="">Select registered student</option></select></label><label>Mode<select id="smsMode"><option value="individual">One student</option><option value="bulk">Selected students</option><option value="all">All registered students</option></select></label></div><label>Message<textarea id="smsMessage" maxlength="480" placeholder="Write a message to the guardian"></textarea></label><div class="meta-row"><span id="smsEncoding">GSM-7</span><span id="smsSegments">1 segment</span><span id="smsCharCount">0 / 480</span></div><button id="sendSmsBtn" class="primary-btn compact">Send SMS</button><p id="smsStatus" class="form-status"></p></div>
-          <div class="panel"><h3>Students</h3><label><input id="smsSearch" type="search" placeholder="Search registered students"></label><div id="smsStudentList" class="student-checklist"></div><button id="loadSmsFailuresBtn" class="secondary-btn" type="button">View failed SMS</button><div id="smsFailuresList" style="margin-top:12px"></div></div>
+        <div class="view-heading">
+          <div><p class="eyebrow">Overview</p><h2>Good morning</h2></div>
+          <button id="quickSms" type="button" class="secondary-btn">Send SMS</button>
+        </div>
+        <div class="metric-grid">
+          <article><span>Students</span><strong id="studentMetric">0</strong><small>Active learners</small></article>
+          <article><span>Classes</span><strong id="classMetric">0</strong><small>Configured groups</small></article>
+          <article><span>Attendance</span><strong id="attendanceMetric">0</strong><small>Recorded today</small></article>
+          <article><span>SMS sent</span><strong id="smsMetric">0</strong><small>Communication history</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-head"><h3>Recent students</h3><button type="button" class="text-btn" data-view-link="students">View all</button></div>
+            <div id="recentStudents" class="empty-row">No student records yet</div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><h3>Account status</h3></div>
+            <div id="accountStatus"><span>Loading account</span></div>
+          </article>
         </div>
       </section>
-      <section id="recycleView" class="view"><div class="view-heading"><div><p class="eyebrow">Recycle bin</p><h2>Deleted items</h2></div><button id="refreshRecycleBtn" class="secondary-btn">Refresh trash</button></div><div class="panel"><div id="recycleList">No deleted items</div></div></section>
-      <section id="paymentView" class="view"><div class="view-heading"><div><p class="eyebrow">Account</p><h2>Subscription & Payments</h2></div></div><div class="dashboard-grid"><article class="panel" id="subscriptionStatus"><strong>Loading subscription...</strong></article><article class="panel"><strong>Devices</strong><p id="deviceAllowanceStatus">-</p></article></div><div class="panel" style="margin-top:12px"><h3>Payment history</h3><div id="paymentHistory"></div></div><div class="panel" style="margin-top:12px"><h3>Pay by M-Pesa</h3><form id="subscriptionPaymentForm"><div class="form-grid"><label>Days to subscribe<select name="days" id="subscriptionDays" required><option value="1">1 day</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="365">365 days</option></select></label><label>Amount (KES)<input name="amount" type="number" readonly required></label><label>M-Pesa number<input name="phone" type="tel" placeholder="07XXXXXXXX" required></label></div><button id="subscriptionPaymentBtn" type="submit" class="primary-btn compact">Send M-Pesa prompt</button></form><p id="subscriptionPaymentStatus" class="form-status"></p></div></section>
+
+      <section id="studentsView" class="view">
+        <div class="view-heading">
+          <div><p class="eyebrow">Records</p><h2>Students</h2></div>
+          <button id="addStudentBtn" type="button" class="primary-btn compact">Add student</button>
+        </div>
+        <div class="panel">
+          <div class="table-tools">
+            <input id="studentSearch" type="search" placeholder="Search by name, admission or phone">
+            <span id="studentCount" class="empty-row">0 records</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Admission</th><th>Name</th><th>Gender</th><th>Guardian</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="studentsTable"><tr><td colspan="6" class="empty-row">No students found</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel" id="studentSubjectsPanel" style="margin-top:14px">
+          <h3>Student subjects</h3>
+          <div class="form-grid">
+            <label class="field">Selected student<select id="subjectStudentSelect"><option value="">Select student</option></select></label>
+            <div class="field"><span>Assign subjects</span><div id="studentSubjectChecks" class="checks-box">Select a student</div></div>
+          </div>
+          <div class="form-actions"><button id="saveStudentSubjectsBtn" type="button" class="primary-btn compact">Save subjects</button></div>
+        </div>
+      </section>
+
+      <section id="subjectsView" class="view">
+        <div class="view-heading"><div><p class="eyebrow">Academic setup</p><h2>Subjects</h2></div></div>
+        <div class="panel">
+          <form id="subjectForm" class="form-grid">
+            <label class="field">Subject name<input name="name" placeholder="e.g. Mathematics" required></label>
+            <label class="field">Subject code<input name="code" required maxlength="20" placeholder="e.g. MATH"></label>
+            <div class="form-grid span-2 form-actions" style="margin-top:0">
+              <button class="primary-btn compact" type="submit">Add subject</button>
+            </div>
+          </form>
+          <p id="subjectStatus" class="form-status" role="status"></p>
+          <div id="subjectList" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <section id="classesView" class="view">
+        <div class="view-heading">
+          <div><p class="eyebrow">Academic setup</p><h2>Classes & Streams</h2></div>
+          <button id="addClassBtn" type="button" class="primary-btn compact">Add class</button>
+        </div>
+        <div id="classGrid" class="card-grid"></div>
+      </section>
+
+      <section id="attendanceView" class="view">
+        <div class="view-heading">
+          <div><p class="eyebrow">Daily register</p><h2>Attendance</h2></div>
+          <button id="exportAttendancePdfBtn" type="button" class="secondary-btn">Export PDF</button>
+        </div>
+        <div class="panel">
+          <div class="form-grid">
+            <label class="field">Class<select id="attendanceClass"><option value="">Select class</option></select></label>
+            <label class="field">Date<input id="attendanceDate" type="date"></label>
+          </div>
+          <div id="attendanceRows" style="margin-top:10px"></div>
+          <div class="form-actions"><button id="saveAttendanceBtn" type="button" class="primary-btn compact">Submit attendance</button></div>
+        </div>
+        <div class="panel" style="margin-top:14px">
+          <h3>Marked attendance</h3>
+          <button id="viewAttendanceBtn" type="button" class="secondary-btn">View marked register</button>
+          <div id="attendanceHistory" class="table-wrap" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <section id="examinationsView" class="view">
+        <div class="view-heading"><div><p class="eyebrow">Assessments</p><h2>Examinations</h2></div></div>
+        <div class="panel">
+          <form id="examForm" class="form-grid">
+            <label class="field">Examination name<input name="title" placeholder="Midterm Examination" required></label>
+            <label class="field">Class<select id="examClass" name="class_id" required></select></label>
+            <label class="field">Exam weight %<input name="weight" type="number" min="0" max="100" step="0.01" value="100"></label>
+            <label class="field">Maximum marks<input name="max_marks" type="number" min="1" step="0.01" value="100"></label>
+            <label class="field span-2">Grading rules (Grade:Min:Max:Points:Remark)
+              <textarea name="grading" rows="5">A:80:100:12:Excellent
+B:70:79:10:Very Good
+C:60:69:8:Good
+D:50:59:6:Fair / Average
+E:0:49:2:Needs Improvement</textarea>
+            </label>
+            <div class="span-2 form-actions" style="margin-top:0">
+              <button class="primary-btn compact" type="submit">Save examination</button>
+            </div>
+          </form>
+          <p id="examStatus" class="form-status" role="status"></p>
+          <div id="examGradingEditor" style="margin-top:12px"></div>
+          <div id="examList" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <section id="performanceView" class="view">
+        <div class="view-heading"><div><p class="eyebrow">Analytics</p><h2>Performance</h2></div></div>
+        <div class="panel">
+          <div class="form-grid">
+            <label class="field">Class<select id="performanceClass"><option value="">All classes</option></select></label>
+            <label class="field">Stream<select id="performanceStream"><option value="">All streams</option></select></label>
+            <label class="field">Examination 1<select id="compareExamOne"><option value="">Select exam</option></select></label>
+            <label class="field">Examination 2<select id="compareExamTwo"><option value="">Optional comparison exam</option></select></label>
+          </div>
+          <div class="form-actions">
+            <button id="loadPerformanceBtn" type="button" class="primary-btn compact">Calculate & compare performance</button>
+            <button id="exportPerformancePdfBtn" type="button" class="secondary-btn">Export PDF</button>
+          </div>
+          <div id="performanceSummary" class="table-wrap" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <section id="smsView" class="view">
+        <div class="view-heading">
+          <div><p class="eyebrow">Parent communication</p><h2>SMS</h2></div>
+          <span id="smsBalanceBadge" class="badge">Balance: 0</span>
+        </div>
+        <div class="sms-layout">
+          <div class="panel">
+            <div class="form-grid">
+              <label class="field">Send to<select id="smsStudent"><option value="">Select registered student</option></select></label>
+              <label class="field">Mode<select id="smsMode"><option value="individual">One student</option><option value="bulk">Selected students</option><option value="all">All registered students</option></select></label>
+            </div>
+            <label class="field" style="margin-top:12px">Message<textarea id="smsMessage" maxlength="480" placeholder="Write a message to the guardian"></textarea></label>
+            <div class="meta-row"><span id="smsEncoding">GSM-7</span><span id="smsSegments">1 segment</span><span id="smsCharCount">0 / 480</span></div>
+            <div class="form-actions"><button id="sendSmsBtn" type="button" class="primary-btn compact">Send SMS</button></div>
+            <p id="smsStatus" class="form-status" role="status"></p>
+          </div>
+          <div class="panel">
+            <h3>Students</h3>
+            <label class="field"><input id="smsSearch" type="search" placeholder="Search registered students"></label>
+            <div id="smsStudentList" class="student-checklist"></div>
+            <button id="loadSmsFailuresBtn" type="button" class="secondary-btn">View failed SMS</button>
+            <div id="smsFailuresList" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="recycleView" class="view">
+        <div class="view-heading">
+          <div><p class="eyebrow">Recycle bin</p><h2>Deleted items</h2></div>
+          <button id="refreshRecycleBtn" type="button" class="secondary-btn">Refresh trash</button>
+        </div>
+        <div class="panel"><div id="recycleList" class="empty-row">No deleted items</div></div>
+      </section>
+
+      <section id="paymentView" class="view">
+        <div class="view-heading"><div><p class="eyebrow">Account</p><h2>Subscription & Payments</h2></div></div>
+        <div class="dashboard-grid" style="margin-top:0">
+          <article class="panel" id="subscriptionStatus"><strong>Loading subscription...</strong></article>
+          <article class="panel"><strong>Devices</strong><p id="deviceAllowanceStatus" class="empty-row">-</p></article>
+        </div>
+        <div class="panel" style="margin-top:14px"><h3>Payment history</h3><div id="paymentHistory" class="table-wrap"></div></div>
+        <div class="panel" style="margin-top:14px">
+          <h3>Pay by M-Pesa</h3>
+          <form id="subscriptionPaymentForm">
+            <div class="form-grid">
+              <label class="field">Days to subscribe<select name="days" id="subscriptionDays" required><option value="1">1 day</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="365">365 days</option></select></label>
+              <label class="field">Amount (KES)<input name="amount" type="number" readonly required></label>
+              <label class="field span-2">M-Pesa number<input name="phone" type="tel" placeholder="07XXXXXXXX" required></label>
+            </div>
+            <div class="form-actions"><button id="subscriptionPaymentBtn" type="submit" class="primary-btn compact">Send M-Pesa prompt</button></div>
+          </form>
+          <p id="subscriptionPaymentStatus" class="form-status" role="status"></p>
+        </div>
+      </section>
     </main>
   </div>
 
-  <dialog id="marksDialog"><form id="marksForm"><div class="dialog-head"><h3>Enter subject marks</h3><button type="button" onclick="document.getElementById('marksDialog').close()">Close</button></div><input type="hidden" name="examination_id"><div class="form-grid"><label>Subject<select id="marksSubject" name="subject_id" required></select></label><label>Mark entry<output>Percentage score / CBC text / Comment</output></label></div><div id="subjectMarksRows" style="max-height:420px;overflow:auto;margin:12px 0"></div><div class="dialog-actions"><button type="button" class="secondary-btn" onclick="document.getElementById('marksDialog').close()">Cancel</button><button id="saveMarksBtn" value="default" class="primary-btn compact">Save all marks</button></div></form></dialog>
-  <dialog id="studentDialog"><form id="studentForm" method="dialog"><div class="dialog-head"><h3 id="studentDialogTitle">Add student</h3><button type="button" onclick="document.getElementById('studentDialog').close()">Close</button></div><input type="hidden" name="student_id"><div class="form-grid"><label>Admission/index number<input name="admission_number" required></label><label>Full name<input name="name" required></label></div><div class="form-grid"><label>Gender<select name="gender"><option value="">Select</option><option>Female</option><option>Male</option></select></label><label>Class<select id="studentClass" name="class_id" required></select></label></div><div class="form-grid"><label>Stream<select id="studentStream" name="stream" required><option value="">Select stream</option></select></label><label>Guardian name<input name="guardian_name"></label><label>Guardian ID<input name="guardian_id"></label></div><div class="form-grid"><label>Guardian/parent phone<input name="guardian_phone" type="tel" required></label></div><div class="dialog-actions"><button type="button" class="secondary-btn" onclick="document.getElementById('studentDialog').close()">Cancel</button><button id="saveStudentBtn" value="default" class="primary-btn compact">Save student</button></div></form></dialog>
-  <dialog id="classDialog"><form id="classForm" method="dialog"><div class="dialog-head"><h3>Add class</h3><button value="cancel">Close</button></div><div class="form-grid"><label>Class name<input name="name" placeholder="Grade 5" required></label><label>Streams<textarea name="streams" rows="5" placeholder="Red&#10;Blue&#10;Green"></textarea></label></div><div class="dialog-actions"><button value="cancel" class="secondary-btn">Cancel</button><button value="default" class="primary-btn compact">Save class</button></div></form></dialog>
+  <dialog id="marksDialog">
+    <form id="marksForm">
+      <div class="dialog-head"><h3>Enter subject marks</h3><button type="button" class="text-btn" onclick="document.getElementById('marksDialog').close()">Close</button></div>
+      <input type="hidden" name="examination_id">
+      <div class="form-grid">
+        <label class="field">Subject<select id="marksSubject" name="subject_id" required></select></label>
+        <div class="field"><span>Mark entry</span><output class="empty-row">Percentage score / CBC text / Comment</output></div>
+      </div>
+      <div id="subjectMarksRows" style="max-height:420px;overflow:auto;margin:12px 0"></div>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-btn" onclick="document.getElementById('marksDialog').close()">Cancel</button>
+        <button id="saveMarksBtn" type="submit" class="primary-btn compact">Save all marks</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="studentDialog">
+    <form id="studentForm">
+      <div class="dialog-head"><h3 id="studentDialogTitle">Add student</h3><button type="button" class="text-btn" onclick="document.getElementById('studentDialog').close()">Close</button></div>
+      <input type="hidden" name="student_id">
+      <div class="form-grid">
+        <label class="field">Admission / index number<input name="admission_number" required></label>
+        <label class="field">Full name<input name="name" required></label>
+        <label class="field">Gender<select name="gender"><option value="">Select</option><option>Female</option><option>Male</option></select></label>
+        <label class="field">Class<select id="studentClass" name="class_id" required></select></label>
+        <label class="field">Stream<select id="studentStream" name="stream" required><option value="">Select stream</option></select></label>
+        <label class="field">Guardian name<input name="guardian_name"></label>
+        <label class="field">Guardian ID<input name="guardian_id"></label>
+        <label class="field">Guardian / parent phone<input name="guardian_phone" type="tel" required></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-btn" onclick="document.getElementById('studentDialog').close()">Cancel</button>
+        <button id="saveStudentBtn" type="submit" class="primary-btn compact">Save student</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="classDialog">
+    <form id="classForm">
+      <div class="dialog-head"><h3>Add class</h3><button type="button" class="text-btn" onclick="document.getElementById('classDialog').close()">Close</button></div>
+      <div class="form-grid">
+        <label class="field">Class name<input name="name" placeholder="Grade 5" required></label>
+        <label class="field">Streams (one per line or comma-separated)<textarea name="streams" rows="5" placeholder="Red&#10;Blue&#10;Green"></textarea></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-btn" onclick="document.getElementById('classDialog').close()">Cancel</button>
+        <button id="saveClassBtn" type="submit" class="primary-btn compact">Save class</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     const API_BASES = ['https://cbc-qcnz.onrender.com', 'https://cbc-black.vercel.app'];
+    const DEFAULT_GRADING = 'A:80:100:12:Excellent\nB:70:79:10:Very Good\nC:60:69:8:Good\nD:50:59:6:Fair / Average\nE:0:49:2:Needs Improvement';
     let activeApiBase = API_BASES[0];
     let token = localStorage.getItem('markbook_token');
     let otpRequestId = 0;
     let otpPhone = '';
     let clickedActionButton = null;
+    let paymentFormBound = false;
+    let teacherStudents = [];
+    let teacherSubjects = [];
+    let teacherClasses = [];
     const processingActionStates = new Map();
-    function rememberActionButton(button) { clickedActionButton=button;setTimeout(()=>{if(clickedActionButton===button)clickedActionButton=null},0); }
-    document.addEventListener('click',(event)=>{const button=event.target.closest('button');if(!button||button.matches('.menu-toggle,.nav-item,[data-auth-tab],[data-view-link],.class-box-toggle,#addStudentBtn,#addClassBtn,#quickSms,#forgotPasswordBtn,button[onclick*=".close()"],button[value="cancel"]'))return;rememberActionButton(button)},true);
-    document.addEventListener('submit',(event)=>{if(event.submitter)rememberActionButton(event.submitter)},true);
-    function beginApiAction(){const button=clickedActionButton||[...processingActionStates.keys()].find(item=>{const state=processingActionStates.get(item);return state.pending>0||state.timer});if(!button)return null;let state=processingActionStates.get(button);if(!state){if(button.disabled){button.textContent='Processing...';return null}state={text:button.textContent,pending:0,timer:null};processingActionStates.set(button,state);button.disabled=true;button.textContent='Processing...'}clearTimeout(state.timer);state.timer=null;state.pending++;return button}
-    function endApiAction(button){if(!button)return;const state=processingActionStates.get(button);if(!state)return;state.pending--;if(state.pending===0)state.timer=setTimeout(()=>{if(state.pending===0){button.disabled=false;button.textContent=state.text;processingActionStates.delete(button)}},200)}
-    async function api(path, options={}) {
-      const actionButton=beginApiAction();
-      try {
-      let lastError;
-      for (const base of [activeApiBase, ...API_BASES.filter((apiBase) => apiBase !== activeApiBase)]) {
-        let response;
-        try {
-          response = await fetch(base+path,{...options,headers:{'Content-Type':'application/json',Authorization:`Bearer ${token||''}`,...(options.headers||{})}});
-        } catch (error) {
-          lastError = error;
-          continue;
-        }
-        const data=await response.json().catch(()=>({}));
-        if (response.status < 500) activeApiBase = base;
-        if (response.status >= 500) {
-          lastError = new Error(data.message || data.error || 'Backend request failed');
-          continue;
-        }
-        if(!response.ok){const error=new Error(data.message||data.error||'Login failed. Check phone number and password.');error.code=data.code||'';error.status=response.status;throw error}
-        return data;
-      }
-      throw lastError || new Error('Both backend servers are unavailable.');
-      } finally { endApiAction(actionButton); }
+
+    function escapeHtml(value) {
+      const el = document.createElement('span');
+      el.textContent = value || '';
+      return el.innerHTML;
     }
-    const authView=document.getElementById('authView'),appView=document.getElementById('appView'),status=document.getElementById('authStatus');
-    document.querySelectorAll('[data-auth-tab]').forEach(button=>button.addEventListener('click',()=>{
-      document.querySelectorAll('[data-auth-tab]').forEach(item=>item.classList.remove('active'));button.classList.add('active');
-      document.getElementById('loginForm').classList.toggle('hidden',button.dataset.authTab!=='login');document.getElementById('registerForm').classList.toggle('hidden',button.dataset.authTab!=='register');
-    }));
-    const loginPhoneInput=document.querySelector('#loginForm [name="phone"]');
-    loginPhoneInput.addEventListener('blur',async()=>{const phone=String(loginPhoneInput.value).replace(/[^0-9]/g,'');if(!phone)return;try{const security=await api(`/api/teacher/login-security/${encodeURIComponent(phone)}`);document.getElementById('sendLoginOtpBtn').classList.toggle('hidden',!security.otp_required)}catch{document.getElementById('sendLoginOtpBtn').classList.add('hidden')}});
-    let resetToken='';
-    document.getElementById('forgotPasswordBtn').addEventListener('click',()=>{document.getElementById('loginForm').classList.add('hidden');document.getElementById('forgotPasswordForm').classList.remove('hidden');status.textContent='Enter your registered phone number.'});
-    document.getElementById('sendResetOtpBtn').addEventListener('click',async()=>{const button=document.getElementById('sendResetOtpBtn');if(button.disabled)return;const form=document.getElementById('forgotPasswordForm'),phone=form.elements.phone.value;if(!phone)return status.textContent='Enter your registered phone number.';button.disabled=true;button.textContent='Sending OTP...';try{await api('/api/teacher/password/reset/request',{method:'POST',body:JSON.stringify({phone})});document.getElementById('resetOtpField').classList.remove('hidden');document.getElementById('verifyResetOtpBtn').classList.remove('hidden');status.textContent='OTP sent successfully. Enter the code.'}catch(error){status.textContent=error.code==='WRONG_OTP'?'Wrong OTP':error.message}finally{button.disabled=false;button.textContent='Send password reset OTP'}});
-    document.getElementById('verifyResetOtpBtn').addEventListener('click',async()=>{const button=document.getElementById('verifyResetOtpBtn');if(button.disabled)return;const form=document.getElementById('forgotPasswordForm'),phone=form.elements.phone.value,otp=form.elements.otp.value;if(!/^\d{6}$/.test(otp||'')){status.textContent='Enter the 6-digit reset OTP.';return}button.disabled=true;button.textContent='Checking OTP...';try{const verified=await api('/api/teacher/password/reset/verify',{method:'POST',body:JSON.stringify({phone,code:otp})});resetToken=verified.reset_token;document.getElementById('resetPasswordFields').classList.remove('hidden');status.textContent='OTP verified successfully. Enter and confirm your new password.'}catch(error){status.textContent=error.code==='WRONG_OTP'?'Wrong OTP. Enter the correct 6-digit code.':error.message}finally{button.disabled=false;button.textContent='Verify reset OTP'}});
-    document.getElementById('forgotPasswordForm').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget,button=document.getElementById('resetPasswordBtn');if(button.disabled)return;const otp=form.elements.otp.value;if(!resetToken){button.disabled=true;button.textContent='Checking OTP...';try{const verified=await api('/api/teacher/password/reset/verify',{method:'POST',body:JSON.stringify({phone:form.elements.phone.value,code:otp})});resetToken=verified.reset_token;document.getElementById('resetPasswordFields').classList.remove('hidden');status.textContent='OTP verified successfully. Enter and confirm your new password.'}catch(error){status.textContent=error.code==='WRONG_OTP'?'Wrong OTP. Enter the correct 6-digit code.':error.message}finally{button.disabled=false;button.textContent='Set new password'};return}const password=form.elements.new_password.value,confirm=form.elements.new_password_confirm.value;if(password.length<8)return status.textContent='Password must be at least 8 characters.';if(password!==confirm)return status.textContent='Passwords do not match.';button.disabled=true;button.textContent='Processing...';try{await api('/api/teacher/password/reset/set',{method:'POST',body:JSON.stringify({phone:form.elements.phone.value,reset_token:resetToken,password,password_confirm:confirm})});status.textContent='Password changed successfully.';resetToken='';document.querySelector('[data-auth-tab="login"]').click();document.getElementById('forgotPasswordForm').classList.add('hidden');document.getElementById('loginForm').classList.remove('hidden')}catch(error){status.textContent=error.message}finally{button.disabled=false;button.textContent='Set new password'}});
-    let loginOtpTimer=null;
-    function startLoginOtpCooldown(seconds){const resend=document.getElementById('resendLoginOtpBtn');clearInterval(loginOtpTimer);let remaining=seconds;resend.disabled=true;resend.textContent=`Resend OTP (${remaining}s)`;loginOtpTimer=setInterval(()=>{remaining-=1;if(remaining<=0){clearInterval(loginOtpTimer);resend.disabled=false;resend.textContent='Resend OTP'}else resend.textContent=`Resend OTP (${remaining}s)`},1000)}
-    async function sendLoginOtp(){const phone=document.querySelector('#loginForm [name="phone"]').value,password=document.querySelector('#loginForm [name="password"]').value;if(!phone||!password){status.textContent='Enter phone number and password first.';return}const button=document.getElementById('sendLoginOtpBtn');if(button.disabled)return;button.disabled=true;button.textContent='Sending OTP...';try{const result=await api('/api/teacher/login/otp/send',{method:'POST',body:JSON.stringify({phone,password})});if(result.otp_required===false){document.getElementById('sendLoginOtpBtn').classList.add('hidden');status.textContent=result.message;return}document.getElementById('loginOtpField').classList.remove('hidden');document.getElementById('resendLoginOtpBtn').classList.remove('hidden');document.getElementById('loginSubmitBtn').textContent='Verify OTP';status.textContent=`OTP sent to registered phone ${result.phone}. Enter the code.`;startLoginOtpCooldown(result.retry_after_seconds)}catch(error){status.textContent=error.message;if(error.code==='OTP_COOLDOWN')startLoginOtpCooldown(error.retry_after_seconds)}finally{button.disabled=false;button.textContent='Send OTP to phone'}}
-    document.getElementById('sendLoginOtpBtn').addEventListener('click',sendLoginOtp);
-    document.getElementById('resendLoginOtpBtn').addEventListener('click',sendLoginOtp);
+
+    function setStatus(el, text, ok = false) {
+      if (!el) return;
+      el.textContent = text || '';
+      el.classList.toggle('ok', Boolean(ok));
+    }
+
+    function openPrintWindow(title, bodyHtml) {
+      const win = window.open('', '_blank');
+      if (!win) {
+        alert('Popup blocked. Allow popups in your browser to export PDF.');
+        return;
+      }
+      win.document.write(`<html><head><title>${escapeHtml(title)}</title><style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body>${bodyHtml}<script>window.onload=()=>window.print()<\/script></body></html>`);
+      win.document.close();
+    }
+
+    function rememberActionButton(button) {
+      clickedActionButton = button;
+      setTimeout(() => { if (clickedActionButton === button) clickedActionButton = null; }, 0);
+    }
+
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button || button.matches('.menu-toggle,.nav-item,[data-auth-tab],[data-view-link],.class-box-toggle,#addStudentBtn,#addClassBtn,#quickSms,#forgotPasswordBtn')) return;
+      rememberActionButton(button);
+    }, true);
+    document.addEventListener('submit', (event) => {
+      if (event.submitter) rememberActionButton(event.submitter);
+    }, true);
+
+    function beginApiAction() {
+      const button = clickedActionButton || [...processingActionStates.keys()].find((item) => {
+        const state = processingActionStates.get(item);
+        return state.pending > 0 || state.timer;
+      });
+      if (!button) return null;
+      let state = processingActionStates.get(button);
+      if (!state) {
+        if (button.disabled) return null;
+        state = { text: button.textContent, pending: 0, timer: null };
+        processingActionStates.set(button, state);
+        button.disabled = true;
+        button.textContent = 'Processing...';
+      }
+      clearTimeout(state.timer);
+      state.timer = null;
+      state.pending++;
+      return button;
+    }
+
+    function endApiAction(button) {
+      if (!button) return;
+      const state = processingActionStates.get(button);
+      if (!state) return;
+      state.pending--;
+      if (state.pending === 0) {
+        state.timer = setTimeout(() => {
+          if (state.pending === 0) {
+            button.disabled = false;
+            button.textContent = state.text;
+            processingActionStates.delete(button);
+          }
+        }, 200);
+      }
+    }
+
+    async function api(path, options = {}) {
+      const actionButton = beginApiAction();
+      try {
+        let lastError;
+        for (const base of [activeApiBase, ...API_BASES.filter((apiBase) => apiBase !== activeApiBase)]) {
+          let response;
+          try {
+            response = await fetch(base + path, {
+              ...options,
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${token || ''}`,
+                ...(options.headers || {})
+              }
+            });
+          } catch (error) {
+            lastError = error;
+            continue;
+          }
+          const data = await response.json().catch(() => ({}));
+          if (response.status < 500) activeApiBase = base;
+          if (response.status >= 500) {
+            lastError = new Error(data.message || data.error || 'Backend request failed');
+            continue;
+          }
+          if (!response.ok) {
+            const error = new Error(data.message || data.error || 'Request failed.');
+            error.code = data.code || '';
+            error.status = response.status;
+            throw error;
+          }
+          return data;
+        }
+        throw lastError || new Error('Both backend servers are unavailable.');
+      } finally {
+        endApiAction(actionButton);
+      }
+    }
+
+    const authView = document.getElementById('authView');
+    const appView = document.getElementById('appView');
+    const authStatus = document.getElementById('authStatus');
+
+    document.querySelectorAll('[data-auth-tab]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-auth-tab]').forEach((item) => item.classList.remove('active'));
+        button.classList.add('active');
+        document.getElementById('forgotPasswordForm').classList.add('hidden');
+        document.getElementById('loginForm').classList.toggle('hidden', button.dataset.authTab !== 'login');
+        document.getElementById('registerForm').classList.toggle('hidden', button.dataset.authTab !== 'register');
+        setStatus(authStatus, '');
+      });
+    });
+
+    const loginPhoneInput = document.querySelector('#loginForm [name="phone"]');
+    loginPhoneInput.addEventListener('blur', async () => {
+      const phone = String(loginPhoneInput.value).replace(/[^0-9]/g, '');
+      if (!phone) return;
+      try {
+        const security = await api(`/api/teacher/login-security/${encodeURIComponent(phone)}`);
+        document.getElementById('sendLoginOtpBtn').classList.toggle('hidden', !security.otp_required);
+      } catch {
+        document.getElementById('sendLoginOtpBtn').classList.add('hidden');
+      }
+    });
+
+    let resetToken = '';
+    document.getElementById('forgotPasswordBtn').addEventListener('click', () => {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerForm').classList.add('hidden');
+      document.getElementById('forgotPasswordForm').classList.remove('hidden');
+      setStatus(authStatus, 'Enter your registered phone number.');
+    });
+
+    document.getElementById('sendResetOtpBtn').addEventListener('click', async () => {
+      const button = document.getElementById('sendResetOtpBtn');
+      if (button.disabled) return;
+      const phone = document.getElementById('forgotPasswordForm').elements.phone.value;
+      if (!phone) return setStatus(authStatus, 'Enter your registered phone number.');
+      button.disabled = true;
+      button.textContent = 'Sending OTP...';
+      try {
+        await api('/api/teacher/password/reset/request', { method: 'POST', body: JSON.stringify({ phone }) });
+        document.getElementById('resetOtpField').classList.remove('hidden');
+        document.getElementById('verifyResetOtpBtn').classList.remove('hidden');
+        setStatus(authStatus, 'OTP sent successfully. Enter the code.', true);
+      } catch (error) {
+        setStatus(authStatus, error.code === 'WRONG_OTP' ? 'Wrong OTP' : error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Send password reset OTP';
+      }
+    });
+
+    document.getElementById('verifyResetOtpBtn').addEventListener('click', async () => {
+      const button = document.getElementById('verifyResetOtpBtn');
+      if (button.disabled) return;
+      const form = document.getElementById('forgotPasswordForm');
+      const phone = form.elements.phone.value;
+      const otp = form.elements.otp.value;
+      if (!/^\d{6}$/.test(otp || '')) return setStatus(authStatus, 'Enter the 6-digit reset OTP.');
+      button.disabled = true;
+      button.textContent = 'Checking OTP...';
+      try {
+        const verified = await api('/api/teacher/password/reset/verify', { method: 'POST', body: JSON.stringify({ phone, code: otp }) });
+        resetToken = verified.reset_token;
+        document.getElementById('resetPasswordFields').classList.remove('hidden');
+        setStatus(authStatus, 'OTP verified. Enter and confirm your new password.', true);
+      } catch (error) {
+        setStatus(authStatus, error.code === 'WRONG_OTP' ? 'Wrong OTP. Enter the correct 6-digit code.' : error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Verify reset OTP';
+      }
+    });
+
+    document.getElementById('forgotPasswordForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById('resetPasswordBtn');
+      if (button.disabled) return;
+      const otp = form.elements.otp.value;
+      if (!resetToken) {
+        button.disabled = true;
+        try {
+          const verified = await api('/api/teacher/password/reset/verify', { method: 'POST', body: JSON.stringify({ phone: form.elements.phone.value, code: otp }) });
+          resetToken = verified.reset_token;
+          document.getElementById('resetPasswordFields').classList.remove('hidden');
+          setStatus(authStatus, 'OTP verified. Enter and confirm your new password.', true);
+        } catch (error) {
+          setStatus(authStatus, error.message);
+        } finally {
+          button.disabled = false;
+        }
+        return;
+      }
+      const password = form.elements.new_password.value;
+      const confirm = form.elements.new_password_confirm.value;
+      if (password.length < 8) return setStatus(authStatus, 'Password must be at least 8 characters.');
+      if (password !== confirm) return setStatus(authStatus, 'Passwords do not match.');
+      button.disabled = true;
+      try {
+        await api('/api/teacher/password/reset/set', { method: 'POST', body: JSON.stringify({ phone: form.elements.phone.value, reset_token: resetToken, password, password_confirm: confirm }) });
+        resetToken = '';
+        form.reset();
+        document.querySelector('[data-auth-tab="login"]').click();
+        setStatus(authStatus, 'Password changed successfully. Sign in now.', true);
+      } catch (error) {
+        setStatus(authStatus, error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    let loginOtpTimer = null;
+    function startLoginOtpCooldown(seconds) {
+      const resend = document.getElementById('resendLoginOtpBtn');
+      clearInterval(loginOtpTimer);
+      let remaining = Number(seconds) || 60;
+      resend.disabled = true;
+      resend.textContent = `Resend OTP (${remaining}s)`;
+      loginOtpTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(loginOtpTimer);
+          resend.disabled = false;
+          resend.textContent = 'Resend OTP';
+        } else {
+          resend.textContent = `Resend OTP (${remaining}s)`;
+        }
+      }, 1000);
+    }
+
+    async function sendLoginOtp() {
+      const phone = document.querySelector('#loginForm [name="phone"]').value;
+      const password = document.querySelector('#loginForm [name="password"]').value;
+      if (!phone || !password) return setStatus(authStatus, 'Enter phone number and password first.');
+      const button = document.getElementById('sendLoginOtpBtn');
+      if (button.disabled) return;
+      button.disabled = true;
+      try {
+        const result = await api('/api/teacher/login/otp/send', { method: 'POST', body: JSON.stringify({ phone, password }) });
+        if (result.otp_required === false) {
+          button.classList.add('hidden');
+          setStatus(authStatus, result.message, true);
+          return;
+        }
+        document.getElementById('loginOtpField').classList.remove('hidden');
+        document.getElementById('resendLoginOtpBtn').classList.remove('hidden');
+        document.getElementById('loginSubmitBtn').textContent = 'Verify OTP';
+        setStatus(authStatus, `OTP sent to registered phone ${result.phone}. Enter the code.`, true);
+        startLoginOtpCooldown(result.retry_after_seconds);
+      } catch (error) {
+        setStatus(authStatus, error.message);
+        if (error.code === 'OTP_COOLDOWN') startLoginOtpCooldown(error.retry_after_seconds);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Send OTP to phone';
+      }
+    }
+
+    document.getElementById('sendLoginOtpBtn').addEventListener('click', sendLoginOtp);
+    document.getElementById('resendLoginOtpBtn').addEventListener('click', sendLoginOtp);
+
     document.getElementById('loginForm').addEventListener('submit', async (event) => {
       event.preventDefault();
       const button = document.getElementById('loginSubmitBtn');
@@ -167,105 +1186,702 @@
       const phone = String(form.get('phone')).replace(/[^0-9]/g, '');
       const password = String(form.get('password') || '');
       const otp = String(form.get('otp') || '');
-      if (!phone || !password) {
-        status.textContent = 'Enter your phone number and password.';
-        return;
-      }
+      if (!phone || !password) return setStatus(authStatus, 'Enter your phone number and password.');
       button.disabled = true;
-      button.textContent = 'Processing...';
       try {
-        if (otp) {
-          const data = await api('/api/teacher/login/otp/verify', { method: 'POST', body: JSON.stringify({ phone, code: otp }) });
-          token = data.token;
-          localStorage.setItem('markbook_token', token);
-          await init();
-          return;
-        }
-        const data = await api('/api/teacher/login', { method: 'POST', body: JSON.stringify({ phone, password, device_name: navigator.userAgent.includes('Android') ? 'Android device' : navigator.userAgent.includes('iPhone') ? 'iPhone' : 'Desktop browser', browser_version: navigator.appVersion || navigator.userAgent }) });
+        const endpoint = otp ? '/api/teacher/login/otp/verify' : '/api/teacher/login';
+        const payload = otp
+          ? { phone, code: otp }
+          : {
+              phone,
+              password,
+              device_name: /Android/i.test(navigator.userAgent) ? 'Android device' : /iPhone/i.test(navigator.userAgent) ? 'iPhone' : 'Desktop browser',
+              browser_version: navigator.appVersion || navigator.userAgent
+            };
+        const data = await api(endpoint, { method: 'POST', body: JSON.stringify(payload) });
         token = data.token;
         localStorage.setItem('markbook_token', token);
         await init();
       } catch (error) {
         if (error.code === 'OTP_REQUIRED' || error.status === 202) {
           document.getElementById('sendLoginOtpBtn').classList.remove('hidden');
-          status.textContent = 'Password accepted. Send OTP to your registered phone.';
+          setStatus(authStatus, 'Password accepted. Send OTP to your registered phone.');
           button.textContent = 'Send OTP first';
         } else {
-          status.textContent = error.message || 'Login failed. Check phone number and password.';
+          setStatus(authStatus, error.message || 'Login failed. Check phone number and password.');
           button.textContent = 'Open portal';
         }
       } finally {
         button.disabled = false;
       }
     });
-    document.getElementById('registerForm').addEventListener('submit',async event=>{event.preventDefault();const button=document.getElementById('registrationSubmitBtn');if(button.disabled)return;const f=new FormData(event.currentTarget);button.disabled=true;button.textContent='Processing...';try{otpPhone=String(f.get('phone')).replace(/[^0-9]/g,'');const code=f.get('registration_otp');if(code){const verified=await api('/api/teacher/otp/verify',{method:'POST',body:JSON.stringify({phone:otpPhone,otp_request_id:otpRequestId,code})});status.textContent=verified.message+' Sign in now.';button.textContent='Verified';document.getElementById('registrationOtpField').classList.remove('hidden');document.querySelector('[data-auth-tab="login"]').click();return}const payload=Object.fromEntries(f);delete payload.registration_otp;if(payload.password_confirm!==payload.password){status.textContent='Passwords do not match.';return}delete payload.password_confirm;const data=await api('/api/teacher/otp/request',{method:'POST',body:JSON.stringify(payload)});otpRequestId=data.otp_request_id;document.getElementById('registrationOtpField').classList.remove('hidden');status.textContent='OTP sent. Enter the 6-digit code.';button.textContent='Verify OTP'}catch(error){status.textContent=error.code==='WRONG_OTP'?'Wrong OTP. Enter the correct 6-digit code.':error.message;button.textContent='Send verification OTP'}finally{button.disabled=false}});
-    function setMobileMenu(open){const sidebar=document.querySelector('.sidebar'),button=document.getElementById('menuBtn');sidebar.classList.toggle('open',open);document.getElementById('sidebarBackdrop').classList.toggle('open',open);button.setAttribute('aria-expanded',String(open))}
-    document.getElementById('menuBtn').addEventListener('click',()=>setMobileMenu(!document.querySelector('.sidebar').classList.contains('open')));
-    document.getElementById('sidebarBackdrop').addEventListener('click',()=>setMobileMenu(false));
-    function openView(name){if(name==='recycle')loadRecycle();if(name==='payment')loadSubscription();document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('active',v.dataset.view===name));const view=document.getElementById(name+'View');if(view)view.classList.add('active');setMobileMenu(false)}
-    document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>openView(button.dataset.view)));
-    document.getElementById('logoutBtn').addEventListener('click',async()=>{try{await api('/api/auth/logout',{method:'POST',body:'{}'})}catch{}token=null;localStorage.removeItem('markbook_token');appView.classList.add('hidden');authView.classList.remove('hidden')});
-    async function init(){try{const me=await api('/api/teacher/me');document.getElementById('schoolName').textContent=me.user.school_name||'My School';authView.classList.add('hidden');appView.classList.remove('hidden');status.textContent='';await Promise.allSettled([loadDashboard(),loadStudents(),loadClasses(),loadSms(),loadExams(),loadSubjects()]);return true}catch(error){appView.classList.add('hidden');authView.classList.remove('hidden');status.textContent=error.message||'Could not open teacher portal.';token=null;localStorage.removeItem('markbook_token');return false}}
-    async function loadDashboard(){const d=await api('/api/teacher/dashboard');document.getElementById('studentMetric').textContent=d.metrics.students;document.getElementById('classMetric').textContent=d.metrics.classes;document.getElementById('attendanceMetric').textContent=d.metrics.attendance_today;document.getElementById('smsMetric').textContent=d.metrics.sms_sent;const end=d.account.trial_end?new Date(d.account.trial_end):null;const days=end?Math.max(0,Math.ceil((end-Date.now())/86400000)):0;document.getElementById('trialLabel').textContent=`${days} trial days remaining`;document.getElementById('accountStatus').innerHTML=`<strong>${d.account.status}</strong><p>${end?end.toLocaleDateString():''}</p>`}
-    let teacherStudents=[];
-    let teacherSubjects=[];
-    async function loadSubjects(){const d=await api('/api/teacher/subjects');teacherSubjects=d.items}
-    async function loadStudentSubjectControls(studentId){if(!studentId){document.getElementById('studentSubjectChecks').innerHTML='Select a student';return}const d=await api(`/api/teacher/students/${studentId}/subjects`);const allocated=new Set(d.items.map(item=>Number(item.id)));document.getElementById('studentSubjectChecks').innerHTML=teacherSubjects.length?teacherSubjects.map(subject=>{const row=d.items.find(item=>Number(item.id)===Number(subject.id));return `<label style="display:flex;align-items:center;gap:8px;margin:6px 0"><input type="checkbox" value="${subject.id}" ${allocated.has(Number(subject.id))?'checked':''}> ${escapeHtml(subject.name)} <select class="subject-inclusion" data-subject="${subject.id}"><option value="1" ${row?.included===1?'selected':''}>Included in grading</option><option value="0" ${row?.included===0?'selected':''}>Not included</option></select></label>`}).join(''):'<small>No subjects created</small>'}
-    async function loadStudents(){const d=await api('/api/teacher/students');teacherStudents=d.items;document.getElementById('studentCount').textContent=`${d.items.length} records`;document.getElementById('subjectStudentSelect').innerHTML='<option value="">Select student</option>'+d.items.map(s=>`<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');document.getElementById('studentsTable').innerHTML=d.items.map(s=>`<tr><td>${s.admission_number||'-'}</td><td>${escapeHtml(s.name)}</td><td>${s.gender||'-'}</td><td>${escapeHtml(s.guardian_name||'-')}<br><small>${s.guardian_phone||''}</small></td><td>Active</td><td><button class="text-btn" onclick="editStudent(${s.id})">Edit</button><button class="text-btn" onclick="exportStudentReport(${s.id})">Download result</button><button class="text-btn" onclick="deleteStudent(${s.id})">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">No students found</td></tr>'}
-    let teacherClasses=[];
-    async function loadClasses(){const d=await api('/api/teacher/classes');teacherClasses=d.items;document.getElementById('classGrid').innerHTML=d.items.length?d.items.map((c,index)=>`<article class="class-card" style="grid-column:1/-1"><div style="display:flex;justify-content:flex-end"><button type="button" class="text-btn" onclick="deleteClass(${c.id})">Delete class</button></div><button type="button" class="class-box-toggle text-btn" data-class-id="${c.id}" style="width:100%;text-align:left;padding:10px 0"><strong>${escapeHtml(c.name)}</strong><small> · ${c.streams.length?c.streams.length+' stream(s)': 'No streams'}</small></button><div class="class-streams hidden" id="streams-${c.id}"><div class="form-grid"><label>Selected stream<select class="stream-selector">${c.streams.length?c.streams.map(stream=>`<option value="${escapeHtml(stream)}">${escapeHtml(stream)}</option>`).join(''):'<option value="">No streams</option>'}</select></label><label>Add stream<input class="new-stream-name" placeholder="e.g. East"></label></div><div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="secondary-btn add-stream-btn" data-class-id="${c.id}">Add stream</button><button type="button" class="secondary-btn rename-stream-btn" data-class-id="${c.id}">Rename selected</button><button type="button" class="secondary-btn remove-stream-btn" data-class-id="${c.id}">Remove selected</button></div></div></article>`).join(''):'<p>No classes configured</p>';const options=d.items.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');document.getElementById('studentClass').innerHTML='<option value="">Select class</option>'+options;document.getElementById('attendanceClass').innerHTML='<option value="">Select class</option>'+options;document.getElementById('examClass').innerHTML='<option value="">Select class</option>'+options;document.getElementById('performanceClass').innerHTML='<option value="">All classes</option>'+options}
-    function updateStudentStreams(){const classId=Number(document.getElementById('studentClass').value);const selected=teacherClasses.find(c=>Number(c.id)===classId);const streams=selected?.streams||[];document.getElementById('studentStream').innerHTML=streams.length?'<option value="">Select stream</option>'+streams.map(stream=>`<option value="${escapeHtml(stream)}">${escapeHtml(stream)}</option>`).join(''):'<option value="">No stream (class only)</option>';document.getElementById('studentStream').disabled=!streams.length}
-    document.getElementById('studentClass').addEventListener('change',updateStudentStreams);
-    document.getElementById('classGrid').addEventListener('click',async event=>{const toggle=event.target.closest('.class-box-toggle');if(toggle){document.getElementById(`streams-${toggle.dataset.classId}`).classList.toggle('hidden');return}const add=event.target.closest('.add-stream-btn'),rename=event.target.closest('.rename-stream-btn'),remove=event.target.closest('.remove-stream-btn');const card=event.target.closest('.class-card');if(!card)return;const classId=Number(card.querySelector('.class-box-toggle').dataset.classId);const selector=card.querySelector('.stream-selector');const selected=selector?.value||'';if(add){const name=card.querySelector('.new-stream-name').value.trim();if(!name)return alert('Enter a stream name');try{await api(`/api/teacher/classes/${classId}/streams`,{method:'POST',body:JSON.stringify({name})});await loadClasses()}catch(error){alert(error.message)}}if(rename){if(!selected)return alert('Select a stream');const name=prompt('New stream name',selected);if(!name)return;try{await api(`/api/teacher/classes/${classId}/streams/${encodeURIComponent(selected)}`,{method:'PUT',body:JSON.stringify({name})});await loadClasses()}catch(error){alert(error.message)}}if(remove){if(!selected)return alert('Select a stream');if(!confirm(`Remove stream ${selected}?`))return;try{await api(`/api/teacher/classes/${classId}/streams/${encodeURIComponent(selected)}`,{method:'DELETE'});await loadClasses()}catch(error){alert(error.message)}}});
-    document.getElementById('performanceClass').addEventListener('change',()=>{const id=Number(document.getElementById('performanceClass').value),selected=teacherClasses.find(c=>Number(c.id)===id);document.getElementById('performanceStream').innerHTML='<option value="">All streams</option>'+((selected?.streams||[]).map(stream=>`<option value="${escapeHtml(stream)}">${escapeHtml(stream)}</option>`).join(''))});
-    async function deleteStudent(id){if(!confirm('Move this student to Trash for 30 days?'))return;try{await api(`/api/teacher/students/${id}/delete`,{method:'POST',body:'{}'});await loadStudents()}catch(error){alert(error.message)}}
-    async function loadRecycle(){const d=await api('/api/teacher/recycle');document.getElementById('recycleList').innerHTML=d.items.length?d.items.map(item=>`<div class="attendance-row"><div><strong>${escapeHtml(item.label)}</strong><small>${escapeHtml(item.entity_type)} · deleted ${new Date(item.deleted_at).toLocaleString()} · purge ${new Date(item.purge_at).toLocaleString()}</small></div><button class="text-btn" onclick="restoreRecycle(${item.id})">Restore</button></div>`).join(''):'<p class="empty-row">Trash is empty</p>'}
-    async function restoreRecycle(id){await api(`/api/teacher/recycle/${id}/restore`,{method:'POST',body:'{}'});await loadRecycle();await loadStudents();await loadClasses()}
-    document.getElementById('refreshRecycleBtn').addEventListener('click',loadRecycle);
-    function editStudent(id){const s=teacherStudents.find(item=>Number(item.id)===Number(id));if(!s)return;const form=document.getElementById('studentForm');document.getElementById('studentDialogTitle').textContent='Edit student';form.elements.student_id.value=s.id;form.elements.admission_number.value=s.admission_number||'';form.elements.name.value=s.name||'';form.elements.gender.value=s.gender||'';form.elements.class_id.value=s.class_id||'';form.elements.guardian_name.value=s.guardian_name||'';form.elements.guardian_id.value=s.guardian_id||'';form.elements.guardian_phone.value=s.guardian_phone||'';updateStudentStreams();form.elements.stream.value=s.stream||'';document.getElementById('studentDialog').showModal()}
-    function escapeHtml(value){const el=document.createElement('span');el.textContent=value||'';return el.innerHTML}
-    document.getElementById('addStudentBtn').addEventListener('click',()=>{const form=document.getElementById('studentForm');form.reset();form.elements.student_id.value='';document.getElementById('studentDialogTitle').textContent='Add student';updateStudentStreams();document.getElementById('studentDialog').showModal()});
-    document.getElementById('studentForm').addEventListener('submit',async event=>{event.preventDefault();const button=document.getElementById('saveStudentBtn');if(button.disabled)return;button.disabled=true;button.textContent='Saving...';const f=new FormData(event.currentTarget),payload=Object.fromEntries(f),id=payload.student_id;delete payload.student_id;delete payload.status;try{await api(id?`/api/teacher/students/${id}`:'/api/teacher/students',{method:id?'PUT':'POST',body:JSON.stringify(payload)});document.getElementById('studentDialog').close();await loadStudents()}catch(error){alert(error.message)}finally{button.disabled=false;button.textContent='Save student'}});
-    document.getElementById('addClassBtn').addEventListener('click',()=>document.getElementById('classDialog').showModal());document.getElementById('classForm').addEventListener('submit',async event=>{event.preventDefault();const button=event.submitter;if(button.disabled)return;button.disabled=true;button.textContent='Processing...';const f=new FormData(event.currentTarget);const streams=String(f.get('streams')).split(/[,\n;]/).map(v=>v.trim()).filter(Boolean);try{await api('/api/teacher/classes',{method:'POST',body:JSON.stringify({name:f.get('name'),streams})});document.getElementById('classDialog').close();await loadClasses()}catch(error){alert(error.message)}finally{button.disabled=false;button.textContent='Save class'}});
-    async function loadSms(){const [students,wallet]=await Promise.all([api('/api/teacher/students'),api('/api/teacher/sms/wallet')]);document.getElementById('smsBalanceBadge').textContent=`Balance: ${wallet.balance}`;document.getElementById('smsStudent').innerHTML='<option value="">Select registered student</option>'+students.items.map(s=>`<option value="${s.id}">${escapeHtml(s.name)} - ${escapeHtml(s.guardian_phone||'No phone')}</option>`).join('');document.getElementById('smsStudentList').innerHTML=students.items.map(s=>`<label class="sms-student"><input type="checkbox" value="${s.id}" ${s.guardian_phone?'':'disabled'}><span><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.guardian_phone||'No guardian phone')}</small></span></label>`).join('')}
-    document.getElementById('sendSmsBtn').addEventListener('click',async()=>{const button=document.getElementById('sendSmsBtn');if(button.disabled)return;const message=document.getElementById('smsMessage').value.trim(),status=document.getElementById('smsStatus');if(!message)return status.textContent='Write a message first.';let ids=[];if(document.getElementById('smsMode').value==='individual'){const id=document.getElementById('smsStudent').value;if(!id)return status.textContent='Select a registered student.';ids=[Number(id)]}else if(document.getElementById('smsMode').value==='all') ids=teacherStudents.filter(s=>s.guardian_phone).map(s=>Number(s.id));
-else ids=[...document.querySelectorAll('#smsStudentList input:checked')].map(i=>Number(i.value));if(!ids.length)return status.textContent='Select students.';try{button.disabled=true;button.textContent='Checking balance...';const preview=await api('/api/teacher/sms/preview',{method:'POST',body:JSON.stringify({message,student_ids:ids})});if(!preview.sufficient){status.textContent=`Insufficient balance. This message needs ${preview.required} SMS(s); balance is ${preview.balance}.`;return}if(!confirm(`Send ${preview.segments} SMS per recipient to ${ids.length} student(s)? Total cost: ${preview.required}.`))return;button.textContent='Sending...';const d=ids.length===1?await api('/api/send-sms',{method:'POST',body:JSON.stringify({student_id:ids[0],message})}):await api('/api/send-sms/bulk',{method:'POST',body:JSON.stringify({student_ids:ids,message})});status.textContent=d.sent!==undefined?`Sent ${d.sent}; failed ${d.failed}; balance ${d.balance}.`:`Sent to ${d.student}. Balance: ${d.balance}.`;await loadSms()}catch(error){status.textContent=error.message}finally{button.disabled=false;button.textContent='Send SMS'}});
-    function countSms(message){const basic="@£$¥èéùìòÇ\\nØø\\rÅåΔ_ΦΓΛΩΠΨΣΘΞ ÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";const extended="^{}\\\\[~]|€";let units=0,gsm=true;for(const ch of message){if(basic.includes(ch))units++;else if(extended.includes(ch))units+=2;else{gsm=false;break}}if(!gsm){const chars=[...message].length;return{encoding:'Unicode',segments:chars<=70?1:Math.ceil(chars/67),units:chars}}return{encoding:'GSM-7',segments:units<=160?1:Math.ceil(units/153),units}}
-    document.getElementById('smsMessage').addEventListener('input',async event=>{const result=countSms(event.target.value);document.getElementById('smsCharCount').textContent=`${event.target.value.length} / 480`;document.getElementById('smsEncoding').textContent=result.encoding;document.getElementById('smsSegments').textContent=`${result.segments} segment${result.segments===1?'':'s'} each recipient`;const mode=document.getElementById('smsMode').value;let ids=[];if(mode==='individual'){const id=document.getElementById('smsStudent').value;if(id)ids=[Number(id)]}else if(mode==='all')ids=teacherStudents.filter(s=>s.guardian_phone).map(s=>Number(s.id));else ids=[...document.querySelectorAll('#smsStudentList input:checked')].map(i=>Number(i.value));if(event.target.value.trim()&&ids.length){try{const preview=await api('/api/teacher/sms/preview',{method:'POST',body:JSON.stringify({message:event.target.value,student_ids:ids})});document.getElementById('smsStatus').textContent=`Preview: ${preview.segments} segment(s) per recipient × ${preview.recipients} recipient(s) = ${preview.required} SMS deducted. Balance: ${preview.balance}.`}catch(error){document.getElementById('smsStatus').textContent=error.message}}});
-    document.getElementById('subjectStudentSelect').addEventListener('change',event=>loadStudentSubjectControls(event.target.value));
-    document.getElementById('saveStudentSubjectsBtn').addEventListener('click',async()=>{const studentId=Number(document.getElementById('subjectStudentSelect').value);if(!studentId)return alert('Select a student');const subjectIds=[...document.querySelectorAll('#studentSubjectChecks input:checked')].map(input=>Number(input.value));const button=document.getElementById('saveStudentSubjectsBtn');if(button.disabled)return;button.disabled=true;button.textContent='Processing...';try{await api(`/api/teacher/students/${studentId}/subjects`,{method:'POST',body:JSON.stringify({subject_ids:subjectIds})});for(const select of document.querySelectorAll('#studentSubjectChecks .subject-inclusion')){if(!subjectIds.includes(Number(select.dataset.subject)))continue;await api(`/api/teacher/students/${studentId}/subjects/${select.dataset.subject}`,{method:'PUT',body:JSON.stringify({included:Number(select.value)})})}alert('Student subjects and grading choices saved successfully')}catch(error){alert(error?.message||'Could not save subject choices')}finally{button.disabled=false;button.textContent='Save subjects'}});
-    document.getElementById('attendanceDate').value=new Date().toISOString().slice(0,10);
-    document.getElementById('attendanceClass').addEventListener('change',async event=>{const d=await api('/api/teacher/students');document.getElementById('attendanceRows').innerHTML=d.items.filter(s=>String(s.class_id||'')===event.target.value).map(s=>`<div class="attendance-row" data-student="${s.id}"><strong>${escapeHtml(s.name)}</strong><div class="attendance-actions"><button data-status="present">Present</button><button data-status="absent">Absent</button></div></div>`).join('')});
-    document.getElementById('attendanceRows').addEventListener('click',event=>{const button=event.target.closest('button[data-status]');if(!button)return;button.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('selected','present','absent'));button.classList.add('selected',button.dataset.status)});
-    document.getElementById('viewAttendanceBtn').addEventListener('click',async()=>{const date=document.getElementById('attendanceDate').value,classId=document.getElementById('attendanceClass').value;const params=new URLSearchParams();if(date)params.set('date',date);if(classId)params.set('class_id',classId);const d=await api(`/api/teacher/attendance?${params}`);document.getElementById('attendanceHistory').innerHTML=d.items.length?`<table><thead><tr><th>Date</th><th>Class</th><th>Stream</th><th>Student</th><th>Status</th></tr></thead><tbody>${d.items.map(row=>`<tr><td>${row.attendance_date}</td><td>${escapeHtml(row.class_name||'-')}</td><td>${escapeHtml(row.stream||'-')}</td><td>${escapeHtml(row.student_name)}</td><td>${row.status}</td></tr>`).join('')}</tbody></table>`:'<p class="empty-row">No marked attendance found</p>'});
-    document.getElementById('exportAttendancePdfBtn').addEventListener('click',()=>{const rows=[...document.querySelectorAll('#attendanceHistory tr')].map(row=>[...row.querySelectorAll('th,td')].map(cell=>cell.innerText).join(' | ')).join('\n');const date=document.getElementById('attendanceDate').value;const printWindow=window.open('', '_blank');printWindow.document.write(`<html><head><title>Attendance ${date}</title><style>body{font-family:Arial;padding:24px}pre{white-space:pre-wrap;font-size:14px}</style></head><body><h2>MARK BOOK Attendance Register</h2><p>Date: ${date}</p><pre>${escapeHtml(rows||'No marked attendance loaded')}</pre><script>window.onload=()=>window.print()<\/script></body></html>`);printWindow.document.close()});
-    document.getElementById('saveAttendanceBtn').addEventListener('click',async()=>{const button=document.getElementById('saveAttendanceBtn');if(button.disabled)return;const classId=document.getElementById('attendanceClass').value,date=document.getElementById('attendanceDate').value,records=[...document.querySelectorAll('.attendance-row[data-student]')].map(r=>({student_id:Number(r.dataset.student),status:r.querySelector('button.selected')?.dataset.status})).filter(r=>r.status);if(!classId||!date)return alert('Select class and date');button.disabled=true;button.textContent='Submitting...';try{await api('/api/teacher/attendance',{method:'POST',body:JSON.stringify({class_id:Number(classId),attendance_date:date,records})});await loadDashboard();alert('Attendance submitted')}catch(error){alert(error.message)}finally{button.disabled=false;button.textContent='Submit attendance'}});
 
-    async function deleteClass(id){if(!confirm('Move this class to Trash for 30 days?'))return;try{await api(`/api/teacher/classes/${id}/delete`,{method:'POST',body:'{}'});await loadClasses()}catch(error){alert(error.message)}}
-    async function deleteExam(id){if(!confirm('Move this examination to Trash for 30 days?'))return;try{await api(`/api/teacher/examinations/${id}/delete`,{method:'POST',body:'{}'});await loadExams()}catch(error){alert(error.message)}}
-    async function loadExams(){const d=await api('/api/teacher/examinations');const examOptions=d.items.map(exam=>`<option value="${exam.id}">${escapeHtml(exam.title)}</option>`).join('');document.getElementById('compareExamOne').innerHTML='<option value="">Select exam</option>'+examOptions;document.getElementById('compareExamTwo').innerHTML='<option value="">Optional comparison exam</option>'+examOptions;
-    document.getElementById('examList').innerHTML=d.items.length?d.items.map(e=>`<div class="attendance-row"><strong>${escapeHtml(e.title)}</strong><span><button class="text-btn" onclick="openMarks(${e.id})">Enter marks</button><button class="text-btn" onclick="viewExamResults(${e.id})">View all marks</button><button class="text-btn" onclick="scanMarks(${e.id})">Scan missing marks</button><button class="text-btn" onclick="editExamGrading(${e.id})">Edit grading</button><button class="text-btn" onclick="deleteExam(${e.id})">Delete</button></span></div>`).join(''):'<p class="empty-row">No examinations created</p>'}
-    async function openMarks(id){document.getElementById('marksDialog').showModal();document.querySelector('#marksForm [name="examination_id"]').value=id;await loadSubjects();document.getElementById('marksSubject').innerHTML='<option value="">Select subject</option>'+teacherSubjects.map(subject=>`<option value="${subject.id}">${escapeHtml(subject.name)}</option>`).join('');document.getElementById('subjectMarksRows').innerHTML='Select a subject to list all assigned students.'}
-    async function loadSubjectMarksRows(){const examId=document.querySelector('#marksForm [name="examination_id"]').value,subjectId=document.getElementById('marksSubject').value;if(!examId||!subjectId)return;const d=await api(`/api/teacher/examinations/${examId}/subject/${subjectId}/students`);document.getElementById('subjectMarksRows').innerHTML=d.items.length?d.items.map(student=>`<div class="attendance-row" data-student="${student.id}"><div><strong>${escapeHtml(student.name)}</strong><small>${escapeHtml(student.admission_number||'')}</small></div><div class="form-grid"><label>Score %<input class="student-score" type="number" min="0" max="100" step="0.01" value="${student.mark?.percentage??student.mark?.marks??''}"></label><label>CBC text<input class="student-rating" type="text" placeholder="Enter CBC text" value="${escapeHtml(student.mark?.cbc_rating||'')}"></label></div><label>Teacher comment<textarea class="student-comment" rows="2">${escapeHtml(student.mark?.teacher_comment||'')}</textarea></label></div>`).join(''):'<p class="empty-row">No students are allocated this subject in this examination class</p>'}
-    document.getElementById('marksSubject').addEventListener('change',loadSubjectMarksRows);
-    document.getElementById('marksForm').addEventListener('submit',async event=>{event.preventDefault();const button=document.getElementById('saveMarksBtn');if(button.disabled)return;button.disabled=true;button.textContent='Processing...';const examId=document.querySelector('#marksForm [name="examination_id"]').value,subjectId=Number(document.getElementById('marksSubject').value);const rows=[...document.querySelectorAll('#subjectMarksRows [data-student]')].filter(row=>row.querySelector('.student-score').value!=='').map(row=>({student_id:Number(row.dataset.student),subject_id:subjectId,marks:Number(row.querySelector('.student-score').value),percentage:Number(row.querySelector('.student-score').value),cbc_rating:row.querySelector('.student-rating').value,teacher_comment:row.querySelector('.student-comment').value}));try{const d=await api(`/api/teacher/examinations/${examId}/marks`,{method:'POST',body:JSON.stringify({records:rows})});alert(`${d.saved} marks saved successfully`);document.getElementById('marksDialog').close()}catch(error){alert(error.message)}finally{button.disabled=false;button.textContent='Save all marks'}});
-    document.getElementById('loadSmsFailuresBtn').addEventListener('click',async()=>{const d=await api('/api/teacher/sms/failures');document.getElementById('smsFailuresList').innerHTML=d.items.length?d.items.map(item=>`<div class="attendance-row"><div><strong>${escapeHtml(item.student_name||'Unknown')}</strong><small>${escapeHtml(item.recipient||'Invalid number')}</small></div><small>${escapeHtml(item.reason)}</small></div>`).join(''):'<p class="empty-row">No failed SMS</p>'});
-    async function viewExamResults(id){const d=await api(`/api/teacher/examinations/${id}/results`);document.getElementById('examList').insertAdjacentHTML('afterend',`<div class="panel"><h3>${escapeHtml(d.examination.title)} - All marks</h3><table><thead><tr><th>Student</th><th>Admission</th><th>Stream</th><th>Subject</th><th>Score</th><th>CBC</th><th>Comment</th></tr></thead><tbody>${d.items.map(row=>`<tr><td>${escapeHtml(row.student_name)}</td><td>${escapeHtml(row.admission_number||'-')}</td><td>${escapeHtml(row.stream||'-')}</td><td>${escapeHtml(row.subject_name)}</td><td>${row.percentage??row.marks}</td><td>${escapeHtml(row.cbc_rating||'-')}</td><td>${escapeHtml(row.teacher_comment||'-')}</td></tr>`).join('')||'<tr><td colspan="7">No marks recorded</td></tr>'}</tbody></table><button class="secondary-btn" type="button" onclick="exportAllExamResults(${id})">Export PDF</button></div>`)}
-    async function exportAllExamResults(id){await viewExamResults(id);const printWindow=window.open('','_blank');printWindow.document.write('<html><head><title>Exam Results</title><style>body{font-family:Arial;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:7px}</style></head><body>'+document.querySelector('#examList').nextElementSibling?.outerHTML+'<script>window.onload=()=>window.print()<\/script></body></html>');printWindow.document.close()}
-    async function exportStudentReport(studentId){const d=await api(`/api/teacher/students/${studentId}/report`);const printWindow=window.open('','_blank');printWindow.document.write(`<html><head><title>Student Result</title><style>body{font-family:Arial;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:7px}</style></head><body><h2>${escapeHtml(d.student.name)}</h2><p>Average: ${d.average}; Grade: ${d.grade||'-'}; Comment: ${escapeHtml(d.comment||'-')}</p><table><thead><tr><th>Exam</th><th>Subject</th><th>Score</th><th>CBC</th><th>Comment</th></tr></thead><tbody>${d.marks.map(row=>`<tr><td>${escapeHtml(row.examination_title)}</td><td>${escapeHtml(row.subject_name)}</td><td>${row.percentage??row.marks}</td><td>${escapeHtml(row.cbc_rating||'-')}</td><td>${escapeHtml(row.teacher_comment||'-')}</td></tr>`).join('')}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);printWindow.document.close()}
-    async function scanMarks(id){const d=await api(`/api/teacher/examinations/${id}/missing-marks`);const missingText=d.missing.map(item=>`<li>${escapeHtml(item.student_name)} - ${escapeHtml(item.subject_name)}</li>`).join('');if(d.missing_entries===0&&d.performance){const rows=d.performance.rows.map(row=>`<tr><td>${escapeHtml(row.student_name)}</td><td>${escapeHtml(row.subject_name)}</td><td>${row.percentage??row.marks}</td><td>${escapeHtml(row.cbc_rating||'-')}</td><td>${escapeHtml(row.teacher_comment||'-')}</td></tr>`).join('');const printWindow=window.open('','_blank');printWindow.document.write(`<html><head><title>Examination Performance</title><style>body{font-family:Arial;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px}</style></head><body><h2>Examination Performance</h2><p>Mean: ${d.performance.mean}; Highest: ${d.performance.highest}; Lowest: ${d.performance.lowest}</p><table><thead><tr><th>Student</th><th>Subject</th><th>Score</th><th>CBC</th><th>Comment</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);printWindow.document.close()}else {const panel=`<div class="panel"><h3>Missing marks</h3><p>Required: ${d.required} | Completed: ${d.completed} | Missing: ${d.missing_entries} | Exempted: ${d.exempted} | Completion: ${d.completion_percentage}%</p>${d.missing.length?`<table><thead><tr><th>Student</th><th>Subject</th></tr></thead><tbody>${d.missing.map(item=>`<tr><td>${escapeHtml(item.student_name)}</td><td>${escapeHtml(item.subject_name)}</td></tr>`).join('')}</tbody></table>`:'<p>No missing marks.</p>'}</div>`;document.getElementById('examList').insertAdjacentHTML('afterend',panel)}
-    async function loadSubjects(){teacherSubjects=(await api('/api/teacher/subjects')).items;document.getElementById('subjectList').innerHTML=teacherSubjects.length?teacherSubjects.map(subject=>`<div class="attendance-row"><strong>${escapeHtml(subject.name)}</strong><small>${escapeHtml(subject.code||'No code')}</small><button class="text-btn" onclick="removeSubject(${subject.id})">Remove</button></div>`).join(''):'<p class="empty-row">No subjects</p>'}
-    async function removeSubject(id){if(!confirm('Remove this subject and all student allocations?'))return;await api(`/api/teacher/subjects/${id}`,{method:'DELETE'});await loadSubjects();await loadStudentSubjectControls(document.getElementById('subjectStudentSelect').value)}
-    document.getElementById('subjectForm').addEventListener('submit',async event=>{event.preventDefault();const button=event.submitter;if(button.disabled)return;button.disabled=true;button.textContent='Processing...';try{const form=new FormData(event.currentTarget);const result=await api('/api/teacher/subjects',{method:'POST',body:JSON.stringify({name:form.get('name'),code:String(form.get('code')).trim().toUpperCase()})});document.getElementById('subjectStatus').textContent=`Subject ${result.name} (${result.code}) added successfully.`;event.currentTarget.reset();await loadSubjects();await loadStudentSubjectControls(document.getElementById('subjectStudentSelect').value)}catch(error){document.getElementById('subjectStatus').textContent=error?.message && !/null|undefined|SQL|database/i.test(error.message) ? error.message : 'Could not add the subject. Check required fields and try again.'}finally{button.disabled=false;button.textContent='Add subject'}});
-    document.getElementById('examForm').addEventListener('submit',async event=>{event.preventDefault();const button=event.submitter;if(button.disabled)return;button.disabled=true;button.textContent='Processing...';try{const f=new FormData(event.currentTarget);const grading=String(f.get('grading')||'').split(/\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const [grade,min,max,points,remark]=line.split(':');return {grade,min_marks:Number(min),max_marks:Number(max),points:Number(points),remark:remark||''}}).filter(rule=>rule.grade&&Number.isFinite(rule.min_marks)&&Number.isFinite(rule.max_marks));const result=await api('/api/teacher/examinations',{method:'POST',body:JSON.stringify({title:f.get('title'),class_id:Number(f.get('class_id')),weight:Number(f.get('weight')||100),max_marks:Number(f.get('max_marks')||100),grading})});alert(result.message||'Examination saved successfully');event.currentTarget.reset();await loadExams()}catch(error){alert(error.message)}finally{button.disabled=false;button.textContent='Save examination'}});
-    async function editExamGrading(id){const d=await api(`/api/teacher/examinations/${id}/grading`);const text=d.items.map(rule=>`${rule.grade}:${rule.min_marks}:${rule.max_marks}:${rule.points??''}:${rule.remark||''}`).join('\n');const rules=prompt('Edit grading rules (Grade:Min:Max:Points:Remark)',text);if(rules===null)return;const grading=rules.split(/\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const [grade,min,max,points,remark]=line.split(':');return {grade,min_marks:Number(min),max_marks:Number(max),points:Number(points),remark:remark||''}}).filter(rule=>rule.grade&&Number.isFinite(rule.min_marks)&&Number.isFinite(rule.max_marks));const result=await api(`/api/teacher/examinations/${id}/grading`,{method:'PUT',body:JSON.stringify({grading})});alert(result.message||'Grading updated successfully')}
-    async function loadSubscription(){try{const [subscription,payments]=await Promise.all([api('/api/teacher/subscription'),api('/api/teacher/payments')]);const trial=subscription.trial;const text=subscription.state==='free_trial'?`FREE TRIAL - ${trial.remaining_days} day(s) remaining`:`Subscription: ${subscription.state==='paid'?'ACTIVE':'NOT ACTIVE'}`;document.getElementById('subscriptionStatus').innerHTML=`<strong>${text}</strong><p>Trial ends: ${trial.end?new Date(trial.end).toLocaleString():'-'}</p><p>Subscription ends: ${subscription.subscription.end?new Date(subscription.subscription.end).toLocaleString():'-'}</p>`;document.getElementById('deviceAllowanceStatus').textContent=`${subscription.devices.allowance} active device(s) allowed`;document.getElementById('paymentHistory').innerHTML=payments.items.length?`<table><thead><tr><th>Date</th><th>Amount</th><th>Purpose</th><th>Reference</th><th>Status</th></tr></thead><tbody>${payments.items.map(payment=>`<tr><td>${new Date(payment.created_at).toLocaleString()}</td><td>${payment.amount}</td><td>${escapeHtml(payment.purpose||'-')}</td><td>${escapeHtml(payment.reference)}</td><td>${payment.status}</td></tr>`).join('')}</tbody></table>`:'<p class="empty-row">No payment history</p>';document.getElementById('subscriptionPaymentForm').addEventListener('submit',async event=>{event.preventEvent?.();event.preventDefault();const button=document.getElementById('subscriptionPaymentBtn');if(button.disabled)return;button.disabled=true;button.textContent='Processing...';const form=new FormData(event.currentTarget);try{const result=await api('/api/stk-push',{method:'POST',body:JSON.stringify({days:Number(form.get('days')),phone_number:form.get('phone')})});document.getElementById('subscriptionPaymentStatus').textContent=`Payment prompt sent. Reference: ${result.transaction_id||result.external_reference||'-'}`}catch(error){document.getElementById('subscriptionPaymentStatus').textContent=error.message}finally{button.disabled=false;button.textContent='Send M-Pesa prompt'}});}catch(error){document.getElementById('subscriptionStatus').textContent=error.message}}
-    document.getElementById('subscriptionDays')?.dispatchEvent(new Event('change'));
-    document.getElementById('subscriptionDays')?.addEventListener('change',async event=>{try{const d=await api('/api/teacher/subscription/calculate',{method:'POST',body:JSON.stringify({days:Number(event.target.value)})});const amount=document.querySelector('#subscriptionPaymentForm [name="amount"]');if(amount)amount.value=d.amount}catch(error){document.getElementById('subscriptionPaymentStatus').textContent=error.message}});
-    document.getElementById('loadPerformanceBtn').addEventListener('click',async()=>{const button=document.getElementById('loadPerformanceBtn');if(button.disabled)return;button.disabled=true;button.textContent='Processing...';try{const classId=document.getElementById('performanceClass').value,stream=document.getElementById('performanceStream').value,examOne=document.getElementById('compareExamOne').value,examTwo=document.getElementById('compareExamTwo').value;const params=new URLSearchParams();if(classId)params.set('class_id',classId);if(stream)params.set('stream',stream);const compare=[examOne,examTwo].filter(Boolean);if(compare.length)params.set('compare',compare.join(','));const d=await api(`/api/teacher/performance/advanced?${params}`);window.latestPerformance=d;const ranking=d.students.map((student,index)=>`<tr><td>${student.class_position||index+1}</td><td>${escapeHtml(student.name)}</td><td>${escapeHtml(student.stream||'-')}</td><td>${student.average}</td><td>${student.stream_position||'-'}</td></tr>`).join('');const subjects=d.subjects.map(subject=>`<tr><td>${escapeHtml(subject.subject)}</td><td>${subject.mean}</td><td>${subject.highest}</td><td>${subject.lowest}</td></tr>`).join('');const streams=d.streams.map(group=>`<tr><td>${escapeHtml(group.stream)}</td><td>${group.mean}</td><td>${group.students.length}</td></tr>`).join('');document.getElementById('performanceSummary').innerHTML=`<div class="form-grid"><article class="panel"><strong>Class mean</strong><h2>${d.class_mean}</h2></article><article class="panel"><strong>Highest student</strong><h2>${escapeHtml(d.highest?.name||'-')}</h2><small>${d.highest?.average||'-'}</small></article><article class="panel"><strong>Poorest student</strong><h2>${escapeHtml(d.lowest?.name||'-')}</h2><small>${d.lowest?.average||'-'}</small></article></div><h3>Combined merit list</h3><table><thead><tr><th>Class position</th><th>Student</th><th>Stream</th><th>Weighted average</th><th>Stream position</th></tr></thead><tbody>${ranking||'<tr><td colspan="5">No marks</td></tr>'}</tbody></table><h3>Stream comparison</h3><table><thead><tr><th>Stream</th><th>Mean</th><th>Students</th></tr></thead><tbody>${streams||'<tr><td colspan="3">No data</td></tr>'}</tbody></table><h3>Subject comparison</h3><table><thead><tr><th>Subject</th><th>Mean</th><th>Highest</th><th>Lowest</th></tr></thead><tbody>${subjects||'<tr><td colspan="4">No data</td></tr>'}</tbody></table>`}catch(error){document.getElementById('performanceSummary').textContent=error.message}finally{button.disabled=false;button.textContent='Calculate & compare performance'}});
-    document.getElementById('exportPerformancePdfBtn').addEventListener('click',()=>{const data=window.latestPerformance;if(!data)return alert('Calculate performance first');const printWindow=window.open('','_blank');printWindow.document.write(`<html><head><title>Performance Report</title><style>body{font-family:Arial;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:7px}</style></head><body><h2>MARK BOOK Performance Report</h2><p>Class mean: ${data.class_mean}; Highest: ${escapeHtml(data.highest?.name||'-')}; Lowest: ${escapeHtml(data.lowest?.name||'-')}</p><table><thead><tr><th>Position</th><th>Student</th><th>Stream</th><th>Average</th></tr></thead><tbody>${data.students.map(s=>`<tr><td>${s.class_position}</td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.stream||'-')}</td><td>${s.average}</td></tr>`).join('')}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);printWindow.document.close()});
-    if(token)init();
+    document.getElementById('registerForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('registrationSubmitBtn');
+      if (button.disabled) return;
+      const f = new FormData(event.currentTarget);
+      button.disabled = true;
+      try {
+        otpPhone = String(f.get('phone')).replace(/[^0-9]/g, '');
+        const code = f.get('registration_otp');
+        if (code) {
+          const verified = await api('/api/teacher/otp/verify', { method: 'POST', body: JSON.stringify({ phone: otpPhone, otp_request_id: otpRequestId, code }) });
+          setStatus(authStatus, verified.message + ' Sign in now.', true);
+          document.querySelector('[data-auth-tab="login"]').click();
+          return;
+        }
+        const payload = Object.fromEntries(f);
+        delete payload.registration_otp;
+        if (payload.password_confirm !== payload.password) return setStatus(authStatus, 'Passwords do not match.');
+        delete payload.password_confirm;
+        const data = await api('/api/teacher/otp/request', { method: 'POST', body: JSON.stringify(payload) });
+        otpRequestId = data.otp_request_id;
+        document.getElementById('registrationOtpField').classList.remove('hidden');
+        setStatus(authStatus, 'OTP sent. Enter the 6-digit code.', true);
+        button.textContent = 'Verify OTP';
+      } catch (error) {
+        setStatus(authStatus, error.code === 'WRONG_OTP' ? 'Wrong OTP. Enter the correct 6-digit code.' : error.message);
+        button.textContent = 'Send verification OTP';
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    function setMobileMenu(open) {
+      document.querySelector('.sidebar').classList.toggle('open', open);
+      document.getElementById('sidebarBackdrop').classList.toggle('open', open);
+      document.getElementById('menuBtn').setAttribute('aria-expanded', String(open));
     }
+    document.getElementById('menuBtn').addEventListener('click', () => setMobileMenu(!document.querySelector('.sidebar').classList.contains('open')));
+    document.getElementById('sidebarBackdrop').addEventListener('click', () => setMobileMenu(false));
+
+    function openView(name) {
+      if (name === 'recycle') loadRecycle();
+      if (name === 'payment') loadSubscription();
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      document.querySelectorAll('[data-view]').forEach((v) => v.classList.toggle('active', v.dataset.view === name));
+      document.getElementById(name + 'View')?.classList.add('active');
+      setMobileMenu(false);
+    }
+    document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => openView(button.dataset.view)));
+    document.querySelectorAll('[data-view-link]').forEach((button) => button.addEventListener('click', () => openView(button.dataset.viewLink)));
+    document.getElementById('quickSms').addEventListener('click', () => openView('sms'));
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try { await api('/api/auth/logout', { method: 'POST', body: '{}' }); } catch {}
+      token = null;
+      localStorage.removeItem('markbook_token');
+      appView.classList.add('hidden');
+      authView.classList.remove('hidden');
+    });
+
+    async function init() {
+      try {
+        const me = await api('/api/teacher/me');
+        document.getElementById('schoolName').textContent = me.user.school_name || 'My School';
+        authView.classList.add('hidden');
+        appView.classList.remove('hidden');
+        setStatus(authStatus, '');
+        await Promise.allSettled([loadDashboard(), loadStudents(), loadClasses(), loadSms(), loadExams(), loadSubjects()]);
+        return true;
+      } catch (error) {
+        appView.classList.add('hidden');
+        authView.classList.remove('hidden');
+        setStatus(authStatus, error.message || 'Could not open teacher portal.');
+        token = null;
+        localStorage.removeItem('markbook_token');
+        return false;
+      }
+    }
+
+    async function loadDashboard() {
+      const d = await api('/api/teacher/dashboard');
+      document.getElementById('studentMetric').textContent = d.metrics.students;
+      document.getElementById('classMetric').textContent = d.metrics.classes;
+      document.getElementById('attendanceMetric').textContent = d.metrics.attendance_today;
+      document.getElementById('smsMetric').textContent = d.metrics.sms_sent;
+      const end = d.account.trial_end ? new Date(d.account.trial_end) : null;
+      const days = end ? Math.max(0, Math.ceil((end - Date.now()) / 86400000)) : 0;
+      document.getElementById('trialLabel').textContent = `${days} trial days remaining`;
+      document.getElementById('accountBadge').textContent = d.account.status === 'active' ? 'Active' : 'Trial';
+      document.getElementById('accountStatus').innerHTML = `<strong>${escapeHtml(d.account.status)}</strong><p class="empty-row">${end ? end.toLocaleDateString() : ''}</p>`;
+    }
+
+    function renderSubjectsList() {
+      document.getElementById('subjectList').innerHTML = teacherSubjects.length
+        ? teacherSubjects.map((subject) => `<div class="attendance-row"><div><strong>${escapeHtml(subject.name)}</strong><small>${escapeHtml(subject.code || 'No code')}</small></div><button type="button" class="text-btn danger" onclick="removeSubject(${subject.id})">Remove</button></div>`).join('')
+        : '<p class="empty-row">No subjects added yet</p>';
+    }
+
+    async function loadSubjects() {
+      const d = await api('/api/teacher/subjects');
+      teacherSubjects = d.items || [];
+      renderSubjectsList();
+    }
+
+    async function loadStudentSubjectControls(studentId) {
+      const box = document.getElementById('studentSubjectChecks');
+      if (!studentId) return (box.innerHTML = 'Select a student');
+      const d = await api(`/api/teacher/students/${studentId}/subjects`);
+      const allocated = new Set((d.items || []).map((item) => Number(item.id)));
+      box.innerHTML = teacherSubjects.length
+        ? teacherSubjects.map((subject) => {
+            const row = (d.items || []).find((item) => Number(item.id) === Number(subject.id));
+            return `<label class="attendance-row" style="padding:6px 0"><span class="checkbox-row"><input type="checkbox" value="${subject.id}" ${allocated.has(Number(subject.id)) ? 'checked' : ''}>${escapeHtml(subject.name)}</span><select class="subject-inclusion" data-subject="${subject.id}" style="min-height:36px;width:auto"><option value="1" ${row?.included === 1 ? 'selected' : ''}>Included</option><option value="0" ${row?.included === 0 ? 'selected' : ''}>Excluded</option></select></label>`;
+          }).join('')
+        : '<small class="empty-row">No subjects created</small>';
+    }
+
+    function renderStudentsTable(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = q
+        ? teacherStudents.filter((s) => `${s.name} ${s.admission_number || ''} ${s.guardian_phone || ''}`.toLowerCase().includes(q))
+        : teacherStudents;
+      document.getElementById('studentCount').textContent = `${filtered.length} record${filtered.length === 1 ? '' : 's'}`;
+      document.getElementById('studentsTable').innerHTML = filtered.length
+        ? filtered.map((s) => `<tr><td>${escapeHtml(s.admission_number || '-')}</td><td><strong>${escapeHtml(s.name)}</strong></td><td>${escapeHtml(s.gender || '-')}</td><td>${escapeHtml(s.guardian_name || '-')}<br><small>${escapeHtml(s.guardian_phone || '')}</small></td><td><span class="badge" style="background:var(--green-soft);color:var(--green)">Active</span></td><td><div class="action-group"><button type="button" class="text-btn" onclick="editStudent(${s.id})">Edit</button><button type="button" class="text-btn" onclick="exportStudentReport(${s.id})">Result</button><button type="button" class="text-btn danger" onclick="deleteStudent(${s.id})">Delete</button></div></td></tr>`).join('')
+        : '<tr><td colspan="6" class="empty-row">No students found</td></tr>';
+    }
+
+    async function loadStudents() {
+      const d = await api('/api/teacher/students');
+      teacherStudents = d.items || [];
+      renderStudentsTable(document.getElementById('studentSearch').value);
+      document.getElementById('recentStudents').innerHTML = teacherStudents.length
+        ? teacherStudents.slice(0, 5).map((s) => `<div class="attendance-row"><div><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.admission_number || 'No adm')}</small></div><small>${escapeHtml(s.guardian_phone || '')}</small></div>`).join('')
+        : '<p class="empty-row">No student records yet</p>';
+      document.getElementById('subjectStudentSelect').innerHTML = '<option value="">Select student</option>' + teacherStudents.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+    }
+
+    document.getElementById('studentSearch').addEventListener('input', (event) => renderStudentsTable(event.target.value));
+
+    async function loadClasses() {
+      const d = await api('/api/teacher/classes');
+      teacherClasses = d.items || [];
+      document.getElementById('classGrid').innerHTML = teacherClasses.length
+        ? teacherClasses.map((c) => `<article class="class-card"><div class="panel-head"><button type="button" class="class-box-toggle text-btn" data-class-id="${c.id}" style="text-align:left;padding:6px 0"><strong>${escapeHtml(c.name)}</strong><small> · ${c.streams.length ? c.streams.length + ' stream(s)' : 'No streams'}</small></button><button type="button" class="text-btn danger" onclick="deleteClass(${c.id})">Delete</button></div><div class="class-streams hidden" id="streams-${c.id}"><div class="form-grid"><label class="field">Selected stream<select class="stream-selector">${c.streams.length ? c.streams.map((stream) => `<option value="${escapeHtml(stream)}">${escapeHtml(stream)}</option>`).join('') : '<option value="">No streams</option>'}</select></label><label class="field">Add stream<input class="new-stream-name" placeholder="e.g. East"></label></div><div class="form-actions"><button type="button" class="secondary-btn compact add-stream-btn" data-class-id="${c.id}">Add</button><button type="button" class="secondary-btn compact rename-stream-btn" data-class-id="${c.id}">Rename</button><button type="button" class="secondary-btn compact remove-stream-btn" data-class-id="${c.id}">Remove</button></div></div></article>`).join('')
+        : '<p class="empty-row">No classes configured</p>';
+      const options = teacherClasses.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      document.getElementById('studentClass').innerHTML = '<option value="">Select class</option>' + options;
+      document.getElementById('attendanceClass').innerHTML = '<option value="">Select class</option>' + options;
+      document.getElementById('examClass').innerHTML = '<option value="">Select class</option>' + options;
+      document.getElementById('performanceClass').innerHTML = '<option value="">All classes</option>' + options;
+    }
+
+    function updateStudentStreams() {
+      const classId = Number(document.getElementById('studentClass').value);
+      const selected = teacherClasses.find((c) => Number(c.id) === classId);
+      const streams = selected?.streams || [];
+      const streamSelect = document.getElementById('studentStream');
+      streamSelect.innerHTML = streams.length
+        ? '<option value="">Select stream</option>' + streams.map((stream) => `<option value="${escapeHtml(stream)}">${escapeHtml(stream)}</option>`).join('')
+        : '<option value="">No stream (class only)</option>';
+      streamSelect.disabled = !streams.length;
+    }
+    document.getElementById('studentClass').addEventListener('change', updateStudentStreams);
+
+    document.getElementById('classGrid').addEventListener('click', async (event) => {
+      const toggle = event.target.closest('.class-box-toggle');
+      if (toggle) {
+        document.getElementById(`streams-${toggle.dataset.classId}`).classList.toggle('hidden');
+        return;
+      }
+      const card = event.target.closest('.class-card');
+      if (!card) return;
+      const classId = Number(card.querySelector('.class-box-toggle').dataset.classId);
+      const selector = card.querySelector('.stream-selector');
+      const selected = selector?.value || '';
+      try {
+        if (event.target.closest('.add-stream-btn')) {
+          const name = card.querySelector('.new-stream-name').value.trim();
+          if (!name) return alert('Enter a stream name');
+          await api(`/api/teacher/classes/${classId}/streams`, { method: 'POST', body: JSON.stringify({ name }) });
+          await loadClasses();
+        } else if (event.target.closest('.rename-stream-btn')) {
+          if (!selected) return alert('Select a stream');
+          const name = prompt('New stream name', selected);
+          if (!name) return;
+          await api(`/api/teacher/classes/${classId}/streams/${encodeURIComponent(selected)}`, { method: 'PUT', body: JSON.stringify({ name }) });
+          await loadClasses();
+        } else if (event.target.closest('.remove-stream-btn')) {
+          if (!selected) return alert('Select a stream');
+          if (!confirm(`Remove stream ${selected}?`)) return;
+          await api(`/api/teacher/classes/${classId}/streams/${encodeURIComponent(selected)}`, { method: 'DELETE' });
+          await loadClasses();
+        }
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    document.getElementById('performanceClass').addEventListener('change', () => {
+      const id = Number(document.getElementById('performanceClass').value);
+      const selected = teacherClasses.find((c) => Number(c.id) === id);
+      document.getElementById('performanceStream').innerHTML = '<option value="">All streams</option>' + ((selected?.streams || []).map((stream) => `<option value="${escapeHtml(stream)}">${escapeHtml(stream)}</option>`).join(''));
+    });
+
+    async function deleteStudent(id) {
+      if (!confirm('Move this student to Trash for 30 days?')) return;
+      try { await api(`/api/teacher/students/${id}/delete`, { method: 'POST', body: '{}' }); await loadStudents(); } catch (error) { alert(error.message); }
+    }
+
+    async function loadRecycle() {
+      const d = await api('/api/teacher/recycle');
+      document.getElementById('recycleList').innerHTML = d.items.length
+        ? d.items.map((item) => `<div class="attendance-row"><div><strong>${escapeHtml(item.label)}</strong><small>${escapeHtml(item.entity_type)} · deleted ${new Date(item.deleted_at).toLocaleString()}</small></div><button type="button" class="text-btn" onclick="restoreRecycle(${item.id})">Restore</button></div>`).join('')
+        : '<p class="empty-row">Trash is empty</p>';
+    }
+
+    async function restoreRecycle(id) {
+      await api(`/api/teacher/recycle/${id}/restore`, { method: 'POST', body: '{}' });
+      await Promise.all([loadRecycle(), loadStudents(), loadClasses()]);
+    }
+    document.getElementById('refreshRecycleBtn').addEventListener('click', loadRecycle);
+
+    function editStudent(id) {
+      const s = teacherStudents.find((item) => Number(item.id) === Number(id));
+      if (!s) return;
+      const form = document.getElementById('studentForm');
+      document.getElementById('studentDialogTitle').textContent = 'Edit student';
+      form.elements.student_id.value = s.id;
+      form.elements.admission_number.value = s.admission_number || '';
+      form.elements.name.value = s.name || '';
+      form.elements.gender.value = s.gender || '';
+      form.elements.class_id.value = s.class_id || '';
+      form.elements.guardian_name.value = s.guardian_name || '';
+      form.elements.guardian_id.value = s.guardian_id || '';
+      form.elements.guardian_phone.value = s.guardian_phone || '';
+      updateStudentStreams();
+      form.elements.stream.value = s.stream || '';
+      document.getElementById('studentDialog').showModal();
+    }
+
+    document.getElementById('addStudentBtn').addEventListener('click', () => {
+      const form = document.getElementById('studentForm');
+      form.reset();
+      form.elements.student_id.value = '';
+      document.getElementById('studentDialogTitle').textContent = 'Add student';
+      updateStudentStreams();
+      document.getElementById('studentDialog').showModal();
+    });
+
+    document.getElementById('studentForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('saveStudentBtn');
+      if (button.disabled) return;
+      const f = new FormData(event.currentTarget);
+      const payload = Object.fromEntries(f);
+      const id = payload.student_id;
+      delete payload.student_id;
+      try {
+        await api(id ? `/api/teacher/students/${id}` : '/api/teacher/students', { method: id ? 'PUT' : 'POST', body: JSON.stringify(payload) });
+        document.getElementById('studentDialog').close();
+        await loadStudents();
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    document.getElementById('addClassBtn').addEventListener('click', () => {
+      document.getElementById('classForm').reset();
+      document.getElementById('classDialog').showModal();
+    });
+
+    document.getElementById('classForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('saveClassBtn');
+      if (button.disabled) return;
+      const f = new FormData(event.currentTarget);
+      const streams = String(f.get('streams')).split(/[,\n;]/).map((v) => v.trim()).filter(Boolean);
+      try {
+        await api('/api/teacher/classes', { method: 'POST', body: JSON.stringify({ name: f.get('name'), streams }) });
+        document.getElementById('classDialog').close();
+        await loadClasses();
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    function renderSmsStudentChecklist(query = '') {
+      const q = query.trim().toLowerCase();
+      const list = q ? teacherStudents.filter((s) => `${s.name} ${s.guardian_phone || ''}`.toLowerCase().includes(q)) : teacherStudents;
+      document.getElementById('smsStudentList').innerHTML = list.length
+        ? list.map((s) => `<label class="sms-student"><input type="checkbox" value="${s.id}" ${s.guardian_phone ? '' : 'disabled'}><span><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.guardian_phone || 'No guardian phone')}</small></span></label>`).join('')
+        : '<p class="empty-row">No matching students</p>';
+    }
+
+    async function loadSms() {
+      const [students, wallet] = await Promise.all([api('/api/teacher/students'), api('/api/teacher/sms/wallet')]);
+      teacherStudents = students.items || [];
+      document.getElementById('smsBalanceBadge').textContent = `Balance: ${wallet.balance}`;
+      document.getElementById('smsStudent').innerHTML = '<option value="">Select registered student</option>' + teacherStudents.map((s) => `<option value="${s.id}">${escapeHtml(s.name)} - ${escapeHtml(s.guardian_phone || 'No phone')}</option>`).join('');
+      renderSmsStudentChecklist(document.getElementById('smsSearch').value);
+    }
+
+    document.getElementById('smsSearch').addEventListener('input', (event) => renderSmsStudentChecklist(event.target.value));
+
+    document.getElementById('sendSmsBtn').addEventListener('click', async () => {
+      const button = document.getElementById('sendSmsBtn');
+      if (button.disabled) return;
+      const message = document.getElementById('smsMessage').value.trim();
+      const statusEl = document.getElementById('smsStatus');
+      if (!message) return setStatus(statusEl, 'Write a message first.');
+      let ids = [];
+      const mode = document.getElementById('smsMode').value;
+      if (mode === 'individual') {
+        const id = document.getElementById('smsStudent').value;
+        if (!id) return setStatus(statusEl, 'Select a registered student.');
+        ids = [Number(id)];
+      } else if (mode === 'all') {
+        ids = teacherStudents.filter((s) => s.guardian_phone).map((s) => Number(s.id));
+      } else {
+        ids = [...document.querySelectorAll('#smsStudentList input:checked')].map((i) => Number(i.value));
+      }
+      if (!ids.length) return setStatus(statusEl, 'Select students.');
+      try {
+        const preview = await api('/api/teacher/sms/preview', { method: 'POST', body: JSON.stringify({ message, student_ids: ids }) });
+        if (!preview.sufficient) return setStatus(statusEl, `Insufficient balance. Needs ${preview.required} SMS; balance is ${preview.balance}.`);
+        if (!confirm(`Send ${preview.segments} SMS per recipient to ${ids.length} student(s)? Total cost: ${preview.required}.`)) return;
+        const d = ids.length === 1
+          ? await api('/api/send-sms', { method: 'POST', body: JSON.stringify({ student_id: ids[0], message }) })
+          : await api('/api/send-sms/bulk', { method: 'POST', body: JSON.stringify({ student_ids: ids, message }) });
+        setStatus(statusEl, d.sent !== undefined ? `Sent ${d.sent}; failed ${d.failed}; balance ${d.balance}.` : `Sent to ${d.student}. Balance: ${d.balance}.`, true);
+        await loadSms();
+      } catch (error) {
+        setStatus(statusEl, error.message);
+      }
+    });
+
+    function countSms(message) {
+      const basic = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞ ÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+      const extended = "^{}\\[~]|€";
+      let units = 0, gsm = true;
+      for (const ch of message) {
+        if (basic.includes(ch)) units++;
+        else if (extended.includes(ch)) units += 2;
+        else { gsm = false; break; }
+      }
+      if (!gsm) {
+        const chars = [...message].length;
+        return { encoding: 'Unicode', segments: chars <= 70 ? 1 : Math.ceil(chars / 67) };
+      }
+      return { encoding: 'GSM-7', segments: units <= 160 ? 1 : Math.ceil(units / 153) };
+    }
+
+    document.getElementById('smsMessage').addEventListener('input', (event) => {
+      const result = countSms(event.target.value);
+      document.getElementById('smsCharCount').textContent = `${event.target.value.length} / 480`;
+      document.getElementById('smsEncoding').textContent = result.encoding;
+      document.getElementById('smsSegments').textContent = `${result.segments} segment${result.segments === 1 ? '' : 's'}`;
+    });
+
+    document.getElementById('subjectStudentSelect').addEventListener('change', (event) => loadStudentSubjectControls(event.target.value));
+    document.getElementById('saveStudentSubjectsBtn').addEventListener('click', async () => {
+      const studentId = Number(document.getElementById('subjectStudentSelect').value);
+      if (!studentId) return alert('Select a student');
+      const subjectIds = [...document.querySelectorAll('#studentSubjectChecks input:checked')].map((input) => Number(input.value));
+      try {
+        await api(`/api/teacher/students/${studentId}/subjects`, { method: 'POST', body: JSON.stringify({ subject_ids: subjectIds }) });
+        for (const select of document.querySelectorAll('#studentSubjectChecks .subject-inclusion')) {
+          if (!subjectIds.includes(Number(select.dataset.subject))) continue;
+          await api(`/api/teacher/students/${studentId}/subjects/${select.dataset.subject}`, { method: 'PUT', body: JSON.stringify({ included: Number(select.value) }) });
+        }
+        alert('Student subjects and grading choices saved successfully');
+      } catch (error) {
+        alert(error?.message || 'Could not save subject choices');
+      }
+    });
+
+    document.getElementById('attendanceDate').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('attendanceClass').addEventListener('change', async (event) => {
+      const d = await api('/api/teacher/students');
+      document.getElementById('attendanceRows').innerHTML = (d.items || [])
+        .filter((s) => String(s.class_id || '') === event.target.value)
+        .map((s) => `<div class="attendance-row" data-student="${s.id}"><strong>${escapeHtml(s.name)}</strong><div class="attendance-actions"><button type="button" data-status="present">Present</button><button type="button" data-status="absent">Absent</button></div></div>`)
+        .join('') || '<p class="empty-row">No students in this class</p>';
+    });
+
+    document.getElementById('attendanceRows').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-status]');
+      if (!button) return;
+      button.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('selected', 'present', 'absent'));
+      button.classList.add('selected', button.dataset.status);
+    });
+
+    document.getElementById('viewAttendanceBtn').addEventListener('click', async () => {
+      const date = document.getElementById('attendanceDate').value;
+      const classId = document.getElementById('attendanceClass').value;
+      const params = new URLSearchParams();
+      if (date) params.set('date', date);
+      if (classId) params.set('class_id', classId);
+      const d = await api(`/api/teacher/attendance?${params}`);
+      document.getElementById('attendanceHistory').innerHTML = d.items.length
+        ? `<table><thead><tr><th>Date</th><th>Class</th><th>Stream</th><th>Student</th><th>Status</th></tr></thead><tbody>${d.items.map((row) => `<tr><td>${escapeHtml(row.attendance_date)}</td><td>${escapeHtml(row.class_name || '-')}</td><td>${escapeHtml(row.stream || '-')}</td><td>${escapeHtml(row.student_name)}</td><td>${escapeHtml(row.status)}</td></tr>`).join('')}</tbody></table>`
+        : '<p class="empty-row">No marked attendance found</p>';
+    });
+
+    document.getElementById('exportAttendancePdfBtn').addEventListener('click', () => {
+      const rows = [...document.querySelectorAll('#attendanceHistory tr')].map((row) => [...row.querySelectorAll('th,td')].map((cell) => cell.innerText).join(' | ')).join('\n');
+      const date = document.getElementById('attendanceDate').value;
+      openPrintWindow(`Attendance ${date}`, `<h2>MARK BOOK Attendance Register</h2><p>Date: ${escapeHtml(date)}</p><pre>${escapeHtml(rows || 'No marked attendance loaded')}</pre>`);
+    });
+
+    document.getElementById('saveAttendanceBtn').addEventListener('click', async () => {
+      const classId = document.getElementById('attendanceClass').value;
+      const date = document.getElementById('attendanceDate').value;
+      const records = [...document.querySelectorAll('.attendance-row[data-student]')].map((r) => ({
+        student_id: Number(r.dataset.student),
+        status: r.querySelector('button.selected')?.dataset.status
+      })).filter((r) => r.status);
+      if (!classId || !date) return alert('Select class and date');
+      try {
+        await api('/api/teacher/attendance', { method: 'POST', body: JSON.stringify({ class_id: Number(classId), attendance_date: date, records }) });
+        await loadDashboard();
+        alert('Attendance submitted');
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    async function deleteClass(id) {
+      if (!confirm('Move this class to Trash for 30 days?')) return;
+      try { await api(`/api/teacher/classes/${id}/delete`, { method: 'POST', body: '{}' }); await loadClasses(); } catch (error) { alert(error.message); }
+    }
+
+    async function deleteExam(id) {
+      if (!confirm('Move this examination to Trash for 30 days?')) return;
+      try { await api(`/api/teacher/examinations/${id}/delete`, { method: 'POST', body: '{}' }); await loadExams(); } catch (error) { alert(error.message); }
+    }
+
+    async function loadExams() {
+      const d = await api('/api/teacher/examinations');
+      const examOptions = (d.items || []).map((exam) => `<option value="${exam.id}">${escapeHtml(exam.title)}</option>`).join('');
+      document.getElementById('compareExamOne').innerHTML = '<option value="">Select exam</option>' + examOptions;
+      document.getElementById('compareExamTwo').innerHTML = '<option value="">Optional comparison exam</option>' + examOptions;
+      document.getElementById('examList').innerHTML = d.items.length
+        ? d.items.map((e) => `<div class="attendance-row"><strong>${escapeHtml(e.title)}</strong><div class="action-group"><button type="button" class="text-btn" onclick="openMarks(${e.id})">Enter marks</button><button type="button" class="text-btn" onclick="viewExamResults(${e.id})">Results</button><button type="button" class="text-btn" onclick="scanMarks(${e.id})">Scan</button><button type="button" class="text-btn" onclick="editExamGrading(${e.id})">Grading</button><button type="button" class="text-btn danger" onclick="deleteExam(${e.id})">Delete</button></div></div>`).join('')
+        : '<p class="empty-row">No examinations created</p>';
+    }
+
+    async function openMarks(id) {
+      document.getElementById('marksDialog').showModal();
+      document.querySelector('#marksForm [name="examination_id"]').value = id;
+      await loadSubjects();
+      document.getElementById('marksSubject').innerHTML = '<option value="">Select subject</option>' + teacherSubjects.map((subject) => `<option value="${subject.id}">${escapeHtml(subject.name)}</option>`).join('');
+      document.getElementById('subjectMarksRows').innerHTML = '<p class="empty-row">Select a subject to list all assigned students.</p>';
+    }
+
+    async function loadSubjectMarksRows() {
+      const examId = document.querySelector('#marksForm [name="examination_id"]').value;
+      const subjectId = document.getElementById('marksSubject').value;
+      if (!examId || !subjectId) return;
+      const d = await api(`/api/teacher/examinations/${examId}/subject/${subjectId}/students`);
+      document.getElementById('subjectMarksRows').innerHTML = d.items.length
+        ? d.items.map((student) => `<div class="attendance-row" data-student="${student.id}" style="display:block"><strong>${escapeHtml(student.name)}</strong> <small>${escapeHtml(student.admission_number || '')}</small><div class="form-grid" style="margin-top:8px"><label class="field">Score %<input class="student-score" type="number" min="0" max="100" step="0.01" value="${student.mark?.percentage ?? student.mark?.marks ?? ''}"></label><label class="field">CBC text<input class="student-rating" type="text" placeholder="Enter CBC text" value="${escapeHtml(student.mark?.cbc_rating || '')}"></label></div><label class="field" style="margin-top:8px">Teacher comment<textarea class="student-comment" rows="2">${escapeHtml(student.mark?.teacher_comment || '')}</textarea></label></div>`).join('')
+        : '<p class="empty-row">No students are allocated this subject in this examination class</p>';
+    }
+    document.getElementById('marksSubject').addEventListener('change', loadSubjectMarksRows);
+
+    document.getElementById('marksForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const examId = document.querySelector('#marksForm [name="examination_id"]').value;
+      const subjectId = Number(document.getElementById('marksSubject').value);
+      const rows = [...document.querySelectorAll('#subjectMarksRows [data-student]')]
+        .filter((row) => row.querySelector('.student-score').value !== '')
+        .map((row) => ({
+          student_id: Number(row.dataset.student),
+          subject_id: subjectId,
+          marks: Number(row.querySelector('.student-score').value),
+          percentage: Number(row.querySelector('.student-score').value),
+          cbc_rating: row.querySelector('.student-rating').value,
+          teacher_comment: row.querySelector('.student-comment').value
+        }));
+      try {
+        const d = await api(`/api/teacher/examinations/${examId}/marks`, { method: 'POST', body: JSON.stringify({ records: rows }) });
+        alert(`${d.saved} marks saved successfully`);
+        document.getElementById('marksDialog').close();
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    document.getElementById('loadSmsFailuresBtn').addEventListener('click', async () => {
+      const d = await api('/api/teacher/sms/failures');
+      document.getElementById('smsFailuresList').innerHTML = d.items.length
+        ? d.items.map((item) => `<div class="attendance-row"><div><strong>${escapeHtml(item.student_name || 'Unknown')}</strong><small>${escapeHtml(item.recipient || 'Invalid number')}</small></div><small>${escapeHtml(item.reason)}</small></div>`).join('')
+        : '<p class="empty-row">No failed SMS</p>';
+    });
+
+    async function viewExamResults(id) {
+      const d = await api(`/api/teacher/examinations/${id}/results`);
+      const existing = document.getElementById('examResultsPanel');
+      if (existing) existing.remove();
+      const html = `<div id="examResultsPanel" class="panel" style="margin-top:14px"><div class="panel-head"><h3>${escapeHtml(d.examination.title)} - All marks</h3><button type="button" class="secondary-btn compact" onclick="exportAllExamResults(${id})">Export PDF</button></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Admission</th><th>Stream</th><th>Subject</th><th>Score</th><th>CBC</th><th>Comment</th></tr></thead><tbody>${d.items.map((row) => `<tr><td>${escapeHtml(row.student_name)}</td><td>${escapeHtml(row.admission_number || '-')}</td><td>${escapeHtml(row.stream || '-')}</td><td>${escapeHtml(row.subject_name)}</td><td>${row.percentage ?? row.marks}</td><td>${escapeHtml(row.cbc_rating || '-')}</td><td>${escapeHtml(row.teacher_comment || '-')}</td></tr>`).join('') || '<tr><td colspan="7" class="empty-row">No marks recorded</td></tr>'}</tbody></table></div></div>`;
+      document.getElementById('examList').insertAdjacentHTML('afterend', html);
+    }
+
+    async function exportAllExamResults(id) {
+      await viewExamResults(id);
+      const panel = document.getElementById('examResultsPanel');
+      openPrintWindow('Exam Results', panel ? panel.outerHTML : '');
+    }
+
+    async function exportStudentReport(studentId) {
+      const d = await api(`/api/teacher/students/${studentId}/report`);
+      openPrintWindow('Student Result', `<h2>${escapeHtml(d.student.name)}</h2><p>Average: ${d.average}; Grade: ${escapeHtml(d.grade || '-')}; Comment: ${escapeHtml(d.comment || '-')}</p><table><thead><tr><th>Exam</th><th>Subject</th><th>Score</th><th>CBC</th><th>Comment</th></tr></thead><tbody>${d.marks.map((row) => `<tr><td>${escapeHtml(row.examination_title)}</td><td>${escapeHtml(row.subject_name)}</td><td>${row.percentage ?? row.marks}</td><td>${escapeHtml(row.cbc_rating || '-')}</td><td>${escapeHtml(row.teacher_comment || '-')}</td></tr>`).join('')}</tbody></table>`);
+    }
+
+    async function scanMarks(id) {
+      const d = await api(`/api/teacher/examinations/${id}/missing-marks`);
+      if (d.missing_entries === 0 && d.performance) {
+        const rows = d.performance.rows.map((row) => `<tr><td>${escapeHtml(row.student_name)}</td><td>${escapeHtml(row.subject_name)}</td><td>${row.percentage ?? row.marks}</td><td>${escapeHtml(row.cbc_rating || '-')}</td><td>${escapeHtml(row.teacher_comment || '-')}</td></tr>`).join('');
+        openPrintWindow('Examination Performance', `<h2>Examination Performance</h2><p>Mean: ${d.performance.mean}; Highest: ${d.performance.highest}; Lowest: ${d.performance.lowest}</p><table><thead><tr><th>Student</th><th>Subject</th><th>Score</th><th>CBC</th><th>Comment</th></tr></thead><tbody>${rows}</tbody></table>`);
+      } else {
+        const existing = document.getElementById('examMissingPanel');
+        if (existing) existing.remove();
+        document.getElementById('examList').insertAdjacentHTML('afterend', `<div id="examMissingPanel" class="panel" style="margin-top:14px"><h3>Missing marks</h3><p>Required: ${d.required} | Completed: ${d.completed} | Missing: ${d.missing_entries} | Exempted: ${d.exempted} | Completion: ${d.completion_percentage}%</p>${d.missing.length ? `<div class="table-wrap"><table><thead><tr><th>Student</th><th>Subject</th></tr></thead><tbody>${d.missing.map((item) => `<tr><td>${escapeHtml(item.student_name)}</td><td>${escapeHtml(item.subject_name)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty-row">No missing marks.</p>'}</div>`);
+      }
+    }
+
+    async function removeSubject(id) {
+      if (!confirm('Remove this subject and all student allocations?')) return;
+      await api(`/api/teacher/subjects/${id}`, { method: 'DELETE' });
+      await loadSubjects();
+      await loadStudentSubjectControls(document.getElementById('subjectStudentSelect').value);
+    }
+
+    document.getElementById('subjectForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const statusEl = document.getElementById('subjectStatus');
+      try {
+        const form = new FormData(event.currentTarget);
+        const result = await api('/api/teacher/subjects', {
+          method: 'POST',
+          body: JSON.stringify({ name: String(form.get('name')).trim(), code: String(form.get('code')).trim().toUpperCase() })
+        });
+        setStatus(statusEl, `Subject ${result.name} (${result.code}) added successfully.`, true);
+        event.currentTarget.reset();
+        await loadSubjects();
+        await loadStudentSubjectControls(document.getElementById('subjectStudentSelect').value);
+      } catch (error) {
+        setStatus(statusEl, error?.message && !/null|undefined|SQL|database/i.test(error.message) ? error.message : 'Could not add the subject. Check required fields and try again.');
+      }
+    });
+
+    document.getElementById('examForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const statusEl = document.getElementById('examStatus');
+      try {
+        const f = new FormData(event.currentTarget);
+        const grading = String(f.get('grading') || '').split(/\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
+          const [grade, min, max, points, remark] = line.split(':');
+          return { grade, min_marks: Number(min), max_marks: Number(max), points: Number(points), remark: remark || '' };
+        }).filter((rule) => rule.grade && Number.isFinite(rule.min_marks) && Number.isFinite(rule.max_marks));
+        const result = await api('/api/teacher/examinations', {
+          method: 'POST',
+          body: JSON.stringify({
+            title: String(f.get('title')).trim(),
+            class_id: Number(f.get('class_id')),
+            weight: Number(f.get('weight') || 100),
+            max_marks: Number(f.get('max_marks') || 100),
+            grading
+          })
+        });
+        setStatus(statusEl, result.message || 'Examination saved successfully.', true);
+        event.currentTarget.reset();
+        event.currentTarget.elements.grading.value = DEFAULT_GRADING;
+        await loadExams();
+      } catch (error) {
+        setStatus(statusEl, error.message);
+      }
+    });
+
+    async function editExamGrading(id) {
+      const d = await api(`/api/teacher/examinations/${id}/grading`);
+      const text = d.items.map((rule) => `${rule.grade}:${rule.min_marks}:${rule.max_marks}:${rule.points ?? ''}:${rule.remark || ''}`).join('\n');
+      const rules = prompt('Edit grading rules (Grade:Min:Max:Points:Remark)', text);
+      if (rules === null) return;
+      const grading = rules.split(/\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
+        const [grade, min, max, points, remark] = line.split(':');
+        return { grade, min_marks: Number(min), max_marks: Number(max), points: Number(points), remark: remark || '' };
+      }).filter((rule) => rule.grade && Number.isFinite(rule.min_marks) && Number.isFinite(rule.max_marks));
+      const result = await api(`/api/teacher/examinations/${id}/grading`, { method: 'PUT', body: JSON.stringify({ grading }) });
+      alert(result.message || 'Grading updated successfully');
+    }
+
+    function bindPaymentFormOnce() {
+      if (paymentFormBound) return;
+      paymentFormBound = true;
+      document.getElementById('subscriptionPaymentForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const statusEl = document.getElementById('subscriptionPaymentStatus');
+        try {
+          const result = await api('/api/stk-push', { method: 'POST', body: JSON.stringify({ days: Number(form.get('days')), phone_number: form.get('phone') }) });
+          setStatus(statusEl, `Payment prompt sent. Reference: ${result.transaction_id || result.external_reference || '-'}`, true);
+        } catch (error) {
+          setStatus(statusEl, error.message);
+        }
+      });
+    }
+
+    async function loadSubscription() {
+      bindPaymentFormOnce();
+      try {
+        const [subscription, payments] = await Promise.all([api('/api/teacher/subscription'), api('/api/teacher/payments')]);
+        const trial = subscription.trial;
+        const text = subscription.state === 'free_trial' ? `FREE TRIAL - ${trial.remaining_days} day(s) remaining` : `Subscription: ${subscription.state === 'paid' ? 'ACTIVE' : 'NOT ACTIVE'}`;
+        document.getElementById('subscriptionStatus').innerHTML = `<strong>${escapeHtml(text)}</strong><p class="empty-row">Trial ends: ${trial.end ? new Date(trial.end).toLocaleString() : '-'}</p><p class="empty-row">Subscription ends: ${subscription.subscription.end ? new Date(subscription.subscription.end).toLocaleString() : '-'}</p>`;
+        document.getElementById('deviceAllowanceStatus').textContent = `${subscription.devices.allowance} active device(s) allowed`;
+        document.getElementById('paymentHistory').innerHTML = payments.items.length
+          ? `<table><thead><tr><th>Date</th><th>Amount</th><th>Purpose</th><th>Reference</th><th>Status</th></tr></thead><tbody>${payments.items.map((payment) => `<tr><td>${new Date(payment.created_at).toLocaleString()}</td><td>${escapeHtml(payment.amount)}</td><td>${escapeHtml(payment.purpose || '-')}</td><td>${escapeHtml(payment.reference)}</td><td>${escapeHtml(payment.status)}</td></tr>`).join('')}</tbody></table>`
+          : '<p class="empty-row">No payment history</p>';
+      } catch (error) {
+        document.getElementById('subscriptionStatus').textContent = error.message;
+      }
+    }
+
+    document.getElementById('subscriptionDays')?.addEventListener('change', async (event) => {
+      if (!token) return;
+      try {
+        const d = await api('/api/teacher/subscription/calculate', { method: 'POST', body: JSON.stringify({ days: Number(event.target.value) }) });
+        const amount = document.querySelector('#subscriptionPaymentForm [name="amount"]');
+        if (amount) amount.value = d.amount;
+      } catch (error) {
+        setStatus(document.getElementById('subscriptionPaymentStatus'), error.message);
+      }
+    });
+
+    document.getElementById('loadPerformanceBtn').addEventListener('click', async () => {
+      try {
+        const classId = document.getElementById('performanceClass').value;
+        const stream = document.getElementById('performanceStream').value;
+        const examOne = document.getElementById('compareExamOne').value;
+        const examTwo = document.getElementById('compareExamTwo').value;
+        const params = new URLSearchParams();
+        if (classId) params.set('class_id', classId);
+        if (stream) params.set('stream', stream);
+        const compare = [examOne, examTwo].filter(Boolean);
+        if (compare.length) params.set('compare', compare.join(','));
+        const d = await api(`/api/teacher/performance/advanced?${params}`);
+        window.latestPerformance = d;
+        const ranking = d.students.map((student, index) => `<tr><td>${student.class_position || index + 1}</td><td>${escapeHtml(student.name)}</td><td>${escapeHtml(student.stream || '-')}</td><td>${escapeHtml(student.average)}</td><td>${escapeHtml(student.stream_position || '-')}</td></tr>`).join('');
+        const subjects = d.subjects.map((subject) => `<tr><td>${escapeHtml(subject.subject)}</td><td>${escapeHtml(subject.mean)}</td><td>${escapeHtml(subject.highest)}</td><td>${escapeHtml(subject.lowest)}</td></tr>`).join('');
+        const streams = d.streams.map((group) => `<tr><td>${escapeHtml(group.stream)}</td><td>${escapeHtml(group.mean)}</td><td>${group.students.length}</td></tr>`).join('');
+        document.getElementById('performanceSummary').innerHTML = `<div class="form-grid"><article class="panel"><strong>Class mean</strong><h2>${escapeHtml(d.class_mean)}</h2></article><article class="panel"><strong>Highest student</strong><h2>${escapeHtml(d.highest?.name || '-')}</h2><small>${escapeHtml(d.highest?.average || '-')}</small></article><article class="panel span-2"><strong>Lowest student</strong><h2>${escapeHtml(d.lowest?.name || '-')}</h2><small>${escapeHtml(d.lowest?.average || '-')}</small></article></div><h3>Combined merit list</h3><table><thead><tr><th>Position</th><th>Student</th><th>Stream</th><th>Weighted average</th><th>Stream position</th></tr></thead><tbody>${ranking || '<tr><td colspan="5" class="empty-row">No marks</td></tr>'}</tbody></table><h3>Stream comparison</h3><table><thead><tr><th>Stream</th><th>Mean</th><th>Students</th></tr></thead><tbody>${streams || '<tr><td colspan="3" class="empty-row">No data</td></tr>'}</tbody></table><h3>Subject comparison</h3><table><thead><tr><th>Subject</th><th>Mean</th><th>Highest</th><th>Lowest</th></tr></thead><tbody>${subjects || '<tr><td colspan="4" class="empty-row">No data</td></tr>'}</tbody></table>`;
+      } catch (error) {
+        document.getElementById('performanceSummary').textContent = error.message;
+      }
+    });
+
+    document.getElementById('exportPerformancePdfBtn').addEventListener('click', () => {
+      const data = window.latestPerformance;
+      if (!data) return alert('Calculate performance first');
+      openPrintWindow('Performance Report', `<h2>MARK BOOK Performance Report</h2><p>Class mean: ${escapeHtml(data.class_mean)}; Highest: ${escapeHtml(data.highest?.name || '-')}; Lowest: ${escapeHtml(data.lowest?.name || '-')}</p><table><thead><tr><th>Position</th><th>Student</th><th>Stream</th><th>Average</th></tr></thead><tbody>${data.students.map((s) => `<tr><td>${s.class_position}</td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.stream || '-')}</td><td>${escapeHtml(s.average)}</td></tr>`).join('')}</tbody></table>`);
+    });
+
+    if (token) init();
   </script>
 </body>
 </html>
