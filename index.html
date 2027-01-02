@@ -1,556 +1,227 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MARK BOOK | Manage. Assess. Improve.</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARK BOOK — Teacher Portal</title>
   <style>
     :root {
-      --green: #166534;
-      --green-mid: #1f7a4b;
-      --green-soft: #eaf5ee;
-      --ink: #132019;
-      --muted: #5b6d62;
-      --line: #d6e2da;
+      --bg: #f4f7f5;
       --surface: #ffffff;
-      --canvas: #f2f6f4;
+      --ink: #132019;
+      --muted: #58695f;
+      --line: #dce5df;
+      --green: #166534;
+      --green-mid: #1f7a43;
+      --green-soft: #eaf5ee;
       --sidebar: #123324;
-      --sidebar-active: #1f4f38;
-      --danger: #b42318;
-      --danger-soft: #fef3f2;
+      --sidebar-active: #1d4e38;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
       --warn-bg: #fef3c7;
       --warn-ink: #92400e;
-      --radius: 10px;
-      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
-      --shadow-md: 0 10px 25px rgba(18, 51, 36, 0.08);
-      --ring: 0 0 0 3px rgba(31, 122, 75, 0.18);
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px rgba(16, 36, 26, 0.05);
+      --shadow-md: 0 12px 30px rgba(16, 36, 26, 0.12);
     }
 
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      background: var(--canvas);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     .hidden { display: none !important; }
 
     /* Auth */
-    .auth-view {
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at 12% 15%, rgba(31, 122, 75, 0.12), transparent 42%),
-        radial-gradient(circle at 88% 85%, rgba(18, 51, 36, 0.1), transparent 45%),
-        var(--canvas);
-    }
-
+    .auth-view { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
     .auth-panel {
-      width: min(560px, 100%);
-      padding: 32px;
+      width: min(520px, 100%);
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
+      padding: 28px;
       box-shadow: var(--shadow-md);
     }
-
     .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--green), var(--green-mid));
-      color: #fff;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--sidebar); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 1.15rem;
     }
-
-    .eyebrow {
-      color: var(--green-mid);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    .auth-panel h1 { margin: 8px 0 0; font-size: 1.65rem; }
-    .tagline { color: var(--muted); margin: 4px 0 20px; }
+    .eyebrow { margin: 10px 0 2px; color: var(--green); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .auth-panel h1 { margin: 0; font-size: 1.7rem; }
+    .tagline { margin: 4px 0 16px; color: var(--muted); font-size: 0.92rem; }
 
     .auth-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 8px;
-    }
-
-    .auth-tabs button {
-      border: 0;
-      background: none;
-      padding: 11px 14px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-    }
-
-    .auth-tabs button.active {
-      color: var(--green);
-      border-bottom-color: var(--green);
-    }
-
-    /* Entry Fields */
-    label.field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      color: var(--ink);
-    }
-
-    .auth-form { display: grid; gap: 12px; margin-top: 12px; }
-    .auth-form label.field { margin: 0; }
-
-    input, select, textarea {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--ink);
-      background: #fbfdfb;
-      border: 1px solid #c6d5cb;
-      border-radius: 8px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-    }
-
-    input:not([type="checkbox"]), select {
-      min-height: 44px;
-      padding: 10px 12px;
-    }
-
-    textarea {
-      min-height: 96px;
-      padding: 11px 12px;
-      resize: vertical;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      background: var(--surface);
-      border-color: var(--green-mid);
-      box-shadow: var(--ring);
-    }
-
-    input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--green-mid);
-      flex: 0 0 auto;
-    }
-
-    .checkbox-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .form-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .auth-tabs button {
+      min-height: 40px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .auth-tabs button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
     }
 
-    .form-grid .span-2 { grid-column: 1 / -1; }
-
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
+    .auth-form { display: grid; gap: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .span-2 { grid-column: 1 / -1; }
+    .field { display: grid; gap: 5px; font-size: 0.86rem; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
     }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; cursor: pointer; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .form-status { min-height: 20px; margin: 10px 0 0; font-size: 0.88rem; font-weight: 600; color: var(--danger); }
+    .form-status.ok { color: var(--green); }
 
     .primary-btn, .secondary-btn, .text-btn {
-      border: 0;
+      min-height: 42px;
+      padding: 0 16px;
       border-radius: 8px;
-      padding: 11px 16px;
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
     }
+    .primary-btn { border: 0; background: var(--green); color: #fff; }
+    .secondary-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+    .text-btn { border: 0; background: transparent; color: var(--green); padding: 4px 8px; min-height: 32px; }
+    .text-btn.danger, .danger { color: var(--danger); }
+    .compact { min-height: 36px; padding: 0 12px; font-size: 0.84rem; }
 
-    .primary-btn {
-      background: var(--green-mid);
-      color: #fff;
-      box-shadow: var(--shadow-sm);
-    }
-    .primary-btn:hover { background: var(--green); }
-
-    .secondary-btn {
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid #cce3d4;
-    }
-    .secondary-btn:hover { background: #dcf0e3; }
-
-    .text-btn {
-      background: transparent;
-      color: var(--green);
-      padding: 7px 10px;
-      font-size: 0.84rem;
-    }
-    .text-btn:hover { background: var(--green-soft); }
-    .text-btn.danger { color: var(--danger); }
-    .text-btn.danger:hover { background: var(--danger-soft); }
-
-    .compact { min-height: 40px; padding: 9px 14px; }
-
-    .form-status {
-      min-height: 20px;
-      margin: 10px 0 0;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--danger);
-    }
-    .form-status.ok { color: var(--green); }
-
-    button:disabled { opacity: 0.65; cursor: not-allowed; }
-
-    /* Grading Box Editor */
-    .grading-box-wrap {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-      background: #fbfdfb;
-    }
-
-    .grading-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
+    /* Grading boxes */
+    .grading-box-wrap { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #fbfdfb; }
+    .grading-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .grading-rows { display: grid; gap: 8px; }
-
-    .grading-row {
-      display: grid;
-      grid-template-columns: 76px 88px 88px 88px minmax(140px, 1fr) auto;
-      gap: 8px;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px;
-    }
-
-    .grading-row input { min-height: 38px; padding: 7px 9px; font-size: 0.86rem; }
+    .grading-row { display: grid; grid-template-columns: 84px 96px 96px 96px 1fr 36px; gap: 8px; align-items: center; }
+    .grading-row input { min-height: 38px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
 
     /* App Shell */
-    .app-shell {
-      min-height: 100dvh;
-      display: grid;
-      grid-template-columns: 248px minmax(0, 1fr);
-    }
-
+    .app-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100dvh; }
     .sidebar {
-      height: 100dvh;
-      position: sticky;
-      top: 0;
-      padding: 18px 12px;
       background: var(--sidebar);
       color: #fff;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-
     .sidebar-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 4px 8px 20px;
+      padding: 4px 8px 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       margin-bottom: 12px;
     }
-
     .sidebar-brand > span {
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background: var(--green-mid);
-      font-weight: 800;
-      flex: 0 0 auto;
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px;
+      background: var(--green-mid); font-weight: 800; flex: 0 0 auto;
     }
-
     .sidebar-brand small { display: block; color: #b7cfc1; font-size: 0.76rem; }
-
     .sidebar nav { display: grid; gap: 3px; }
-
     .nav-item {
-      min-height: 42px;
-      border: 0;
-      border-left: 3px solid transparent;
-      border-radius: 0 8px 8px 0;
-      background: none;
-      color: #cde0d5;
-      text-align: left;
-      padding: 0 12px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
+      min-height: 42px; border: 0; border-left: 3px solid transparent; border-radius: 0 8px 8px 0;
+      background: none; color: #cde0d5; text-align: left; padding: 0 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
     }
-
     .nav-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
-    .nav-item.active {
-      background: var(--sidebar-active);
-      color: #fff;
-      border-left-color: #6ee7b7;
-    }
-
+    .nav-item.active { background: var(--sidebar-active); color: #fff; border-left-color: #6ee7b7; }
     .logout-btn {
-      margin-top: auto;
-      min-height: 42px;
-      width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
+      margin-top: auto; min-height: 42px; width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06); color: #fff; font-weight: 700; cursor: pointer;
     }
 
     .workspace { min-width: 0; display: flex; flex-direction: column; }
-
     .topbar {
-      height: 66px;
-      padding: 0 24px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      height: 66px; padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20;
     }
-
     .topbar > div { margin-right: auto; min-width: 0; }
     .topbar small { display: block; color: var(--muted); font-size: 0.78rem; }
 
     .badge {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
+      padding: 5px 11px; border-radius: 999px; background: var(--warn-bg); color: var(--warn-ink);
+      font-size: 0.78rem; font-weight: 700; white-space: nowrap;
     }
     .badge.ok { background: var(--green-soft); color: var(--green); }
     .badge.fail { background: var(--danger-soft); color: var(--danger); }
 
     .view { display: none; padding: 24px; }
     .view.active { display: block; }
-
-    .view-heading {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .view-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
     .view-heading h2 { margin: 2px 0 0; font-size: 1.45rem; }
 
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
+    .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .panel, .class-card, .metric-grid article {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm);
     }
-
     .metric-grid strong { display: block; font-size: 2rem; margin: 4px 0 2px; }
     .metric-grid span, .metric-grid small { color: var(--muted); font-size: 0.82rem; }
 
-    .dashboard-grid, .sms-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .dashboard-grid, .sms-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 14px; margin-top: 14px; }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
     .panel-head h3, .panel > h3 { margin: 0 0 12px; font-size: 1.05rem; }
 
-    .table-tools {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .table-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .table-tools input { max-width: 300px; }
-
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; min-width: 640px; }
-    th, td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-      font-size: 0.88rem;
-      vertical-align: middle;
-    }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; font-size: 0.88rem; vertical-align: middle; }
     th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
-
     .action-group { display: flex; flex-wrap: wrap; gap: 4px; }
-
     .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 
-    .attendance-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 4px;
-      border-bottom: 1px solid var(--line);
-    }
+    .attendance-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 4px; border-bottom: 1px solid var(--line); }
     .attendance-row small { color: var(--muted); display: block; }
-
     .attendance-actions { display: flex; gap: 6px; }
-    .attendance-actions button {
-      padding: 7px 12px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: var(--surface);
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .attendance-actions button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); font-weight: 700; cursor: pointer; }
     .attendance-actions button.selected.present { background: #dcfce7; border-color: #86efac; color: #166534; }
     .attendance-actions button.selected.absent { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
 
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 8px;
-    }
-
-    .student-checklist {
-      max-height: 340px;
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      margin: 10px 0;
-    }
-    .sms-student {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--line);
-      cursor: pointer;
-    }
+    .meta-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
+    .student-checklist { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin: 10px 0; }
+    .sms-student { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
     .sms-student:last-child { border-bottom: 0; }
     .sms-student small { display: block; color: var(--muted); }
-
-    .checks-box {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 12px;
-      background: #fbfdfb;
-      max-height: 220px;
-      overflow: auto;
-    }
-
+    .checks-box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #fbfdfb; max-height: 220px; overflow: auto; }
     .empty-row { color: var(--muted); padding: 14px 4px; margin: 0; }
 
-    /* Dialogs */
     dialog {
-      width: min(720px, calc(100% - 24px));
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: var(--shadow-md);
-      background: var(--surface);
-      color: var(--ink);
+      width: min(720px, calc(100% - 24px)); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px; box-shadow: var(--shadow-md); background: var(--surface); color: var(--ink);
     }
     dialog::backdrop { background: rgba(15, 35, 25, 0.45); backdrop-filter: blur(2px); }
-    .dialog-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-    }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
     .dialog-head h3 { margin: 0; }
-    .dialog-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
 
-    /* Mobile Drawer */
     .menu-toggle {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 4px;
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--sidebar);
-      cursor: pointer;
-      flex: 0 0 42px;
+      display: none; align-items: center; justify-content: center; flex-direction: column; gap: 4px;
+      width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--surface); color: var(--sidebar); cursor: pointer; flex: 0 0 42px;
     }
     .menu-toggle span { display: block; width: 19px; height: 2px; border-radius: 2px; background: currentColor; }
     .sidebar-backdrop { display: none; }
@@ -558,31 +229,14 @@
     @media (max-width: 900px) {
       .app-shell { display: block; }
       .sidebar {
-        position: fixed;
-        inset: 0 auto 0 0;
-        width: min(280px, 84vw);
-        height: 100dvh;
-        z-index: 100;
-        transform: translateX(-105%);
-        transition: transform 0.2s ease;
+        position: fixed; inset: 0 auto 0 0; width: min(280px, 84vw); height: 100dvh; z-index: 100;
+        transform: translateX(-105%); transition: transform 0.2s ease;
       }
       .sidebar.open { transform: translateX(0); }
-      .sidebar-backdrop.open {
-        display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 90;
-        border: 0;
-        background: rgba(15, 35, 25, 0.45);
-      }
+      .sidebar-backdrop.open { display: block; position: fixed; inset: 0; z-index: 90; border: 0; background: rgba(15, 35, 25, 0.45); }
       .menu-toggle { display: inline-flex; }
       .topbar { padding: 0 14px; }
-      .topbar > div strong, .topbar > div small {
-        max-width: 46vw;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
+      .topbar > div strong, .topbar > div small { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .view { padding: 18px 14px; }
       .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .dashboard-grid, .sms-layout { grid-template-columns: minmax(0, 1fr); }
@@ -611,7 +265,7 @@
       <div class="auth-tabs" role="tablist">
         <button type="button" class="active" data-auth-tab="login">Sign in</button>
         <button type="button" data-auth-tab="register">Create account</button>
-        <button id="forgotPasswordBtn" type="button" data-auth-tab="forgot">Forgot password</button>
+        <button type="button" data-auth-tab="forgot">Forgot password</button>
       </div>
 
       <form id="loginForm" class="auth-form">
@@ -666,8 +320,7 @@
         <button type="button" class="nav-item" data-view="subjects">Subjects</button>
         <button type="button" class="nav-item" data-view="classes">Classes & Streams</button>
         <button type="button" class="nav-item" data-view="attendance">Daily Attendance</button>
-        <button type="button" class="nav-item" data-view="examinations">Examinations</button>
-        <button type="button" class="nav-item" data-view="performance">Performance</button>
+        <button type="button" class="nav-item" data-view="examinations">Exams & Performance</button>
         <button type="button" class="nav-item" data-view="sms">Bulk SMS</button>
         <button type="button" class="nav-item" data-view="recycle">Trash</button>
         <button type="button" class="nav-item" data-view="payment">Subscription</button>
@@ -710,7 +363,21 @@
       <section id="studentsView" class="view">
         <div class="view-heading">
           <div><p class="eyebrow">Records</p><h2>Students</h2></div>
-          <button id="addStudentBtn" type="button" class="primary-btn compact">Add student</button>
+          <div class="action-group">
+            <button id="toggleStudentSubjectsBtn" type="button" class="secondary-btn compact">Add subject to student</button>
+            <button id="addStudentBtn" type="button" class="primary-btn compact">Add student</button>
+          </div>
+        </div>
+        <div class="panel hidden" id="studentSubjectsPanel" style="margin-bottom:14px">
+          <div class="panel-head">
+            <h3>Assign subjects to student</h3>
+            <button id="closeStudentSubjectsBtn" type="button" class="text-btn">Hide</button>
+          </div>
+          <div class="form-grid">
+            <label class="field">Selected student<select id="subjectStudentSelect"><option value="">Select student</option></select></label>
+            <div class="field"><span>Assign subjects</span><div id="studentSubjectChecks" class="checks-box">Select a student</div></div>
+          </div>
+          <div class="form-actions"><button id="saveStudentSubjectsBtn" type="button" class="primary-btn compact">Save subjects</button></div>
         </div>
         <div class="panel">
           <div class="table-tools">
@@ -719,18 +386,10 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Admission</th><th>Name</th><th>Gender</th><th>Guardian</th><th>Status</th><th>Actions</th></tr></thead>
+              <thead><tr><th>Admission</th><th>Name</th><th>Stream</th><th>Gender</th><th>Guardian</th><th>Actions</th></tr></thead>
               <tbody id="studentsTable"><tr><td colspan="6" class="empty-row">No students found</td></tr></tbody>
             </table>
           </div>
-        </div>
-        <div class="panel" id="studentSubjectsPanel" style="margin-top:14px">
-          <h3>Student subjects</h3>
-          <div class="form-grid">
-            <label class="field">Selected student<select id="subjectStudentSelect"><option value="">Select student</option></select></label>
-            <div class="field"><span>Assign subjects</span><div id="studentSubjectChecks" class="checks-box">Select a student</div></div>
-          </div>
-          <div class="form-actions"><button id="saveStudentSubjectsBtn" type="button" class="primary-btn compact">Save subjects</button></div>
         </div>
       </section>
 
@@ -760,7 +419,10 @@
       <section id="attendanceView" class="view">
         <div class="view-heading">
           <div><p class="eyebrow">Daily register</p><h2>Attendance</h2></div>
-          <button id="exportAttendancePdfBtn" type="button" class="secondary-btn">Export PDF</button>
+          <div class="action-group">
+            <button id="viewAttendanceBtn" type="button" class="secondary-btn compact">View marked register</button>
+            <button id="exportAttendancePdfBtn" type="button" class="secondary-btn compact">Export PDF</button>
+          </div>
         </div>
         <div class="panel">
           <div class="form-grid">
@@ -772,15 +434,17 @@
         </div>
         <div class="panel" style="margin-top:14px">
           <h3>Marked attendance</h3>
-          <button id="viewAttendanceBtn" type="button" class="secondary-btn">View marked register</button>
           <div id="attendanceHistory" class="table-wrap" style="margin-top:12px"></div>
         </div>
       </section>
 
       <section id="examinationsView" class="view">
         <div class="view-heading">
-          <div><p class="eyebrow">Assessments</p><h2>Examinations</h2></div>
-          <button id="toggleCreateExamBtn" type="button" class="primary-btn compact">Create exam</button>
+          <div><p class="eyebrow">Assessments & Analytics</p><h2>Examinations & Performance</h2></div>
+          <div class="action-group">
+            <button id="openReportFormsBtn" type="button" class="secondary-btn compact">Report forms (PDF / Picture)</button>
+            <button id="toggleCreateExamBtn" type="button" class="primary-btn compact">Create exam</button>
+          </div>
         </div>
 
         <div id="createExamPanel" class="panel hidden" style="margin-bottom:14px">
@@ -806,16 +470,14 @@
           </form>
         </div>
 
-        <div class="panel">
+        <div class="panel" style="margin-bottom:14px">
           <div class="panel-head"><h3>Created examinations</h3></div>
           <p id="examStatus" class="form-status" role="status"></p>
           <div id="examList"></div>
         </div>
-      </section>
 
-      <section id="performanceView" class="view">
-        <div class="view-heading"><div><p class="eyebrow">Analytics</p><h2>Performance (Class & Streams)</h2></div></div>
         <div class="panel">
+          <div class="panel-head"><h3>Class & Stream Performance Comparison</h3></div>
           <div class="form-grid">
             <label class="field">Class (required)<select id="performanceClass"><option value="">Select class</option></select></label>
             <label class="field">Stream<select id="performanceStream" disabled><option value="">All streams in class</option></select></label>
@@ -824,7 +486,7 @@
           </div>
           <div class="form-actions">
             <button id="loadPerformanceBtn" type="button" class="primary-btn compact">Calculate & compare performance</button>
-            <button id="exportPerformancePdfBtn" type="button" class="secondary-btn">Export PDF</button>
+            <button id="exportPerformancePdfBtn" type="button" class="secondary-btn compact">Export PDF</button>
           </div>
           <p id="performanceStatus" class="form-status" role="status"></p>
           <div id="performanceSummary" class="table-wrap" style="margin-top:16px"></div>
@@ -888,6 +550,35 @@
     </main>
   </div>
 
+  <dialog id="reportFormsDialog">
+    <form id="reportFormsForm">
+      <div class="dialog-head"><h3>Download student report forms</h3><button type="button" class="text-btn" onclick="document.getElementById('reportFormsDialog').close()">Close</button></div>
+      <div class="form-grid">
+        <label class="field">Format
+          <select id="reportFormat">
+            <option value="pdf">PDF document</option>
+            <option value="image">Picture (PNG)</option>
+          </select>
+        </label>
+        <label class="field">Scope
+          <select id="reportScope">
+            <option value="student">Specific student</option>
+            <option value="stream">Specific stream</option>
+            <option value="all_class">All class report forms at once</option>
+          </select>
+        </label>
+        <label class="field hidden" id="reportClassWrap">Class<select id="reportClass"></select></label>
+        <label class="field hidden" id="reportStreamWrap">Stream<select id="reportStream"></select></label>
+        <label class="field span-2" id="reportStudentWrap">Student<select id="reportStudent"></select></label>
+      </div>
+      <p id="reportFormsStatus" class="form-status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-btn" onclick="document.getElementById('reportFormsDialog').close()">Cancel</button>
+        <button id="downloadReportFormsBtn" type="submit" class="primary-btn compact">Download</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="marksDialog">
     <form id="marksForm">
       <div class="dialog-head"><h3>Enter subject marks</h3><button type="button" class="text-btn" onclick="document.getElementById('marksDialog').close()">Close</button></div>
@@ -936,12 +627,8 @@
             <option value="student">Specific student</option>
           </select>
         </label>
-        <label class="field" id="disburseStreamWrap">Stream
-          <select id="disburseStream"><option value="">All streams</option></select>
-        </label>
-        <label class="field span-2" id="disburseStudentWrap">Student
-          <select id="disburseStudent"></select>
-        </label>
+        <label class="field" id="disburseStreamWrap">Stream<select id="disburseStream"><option value="">All streams</option></select></label>
+        <label class="field span-2" id="disburseStudentWrap">Student<select id="disburseStudent"></select></label>
       </div>
       <div class="meta-row" style="justify-content:flex-start;margin-top:12px">
         <span id="disburseRecipientsCount">Recipients: 0</span>
@@ -965,7 +652,7 @@
         <label class="field">Full name<input name="name" required></label>
         <label class="field">Gender<select name="gender"><option value="">Select</option><option>Female</option><option>Male</option></select></label>
         <label class="field">Class<select id="studentClass" name="class_id" required></select></label>
-        <label class="field">Stream<select id="studentStream" name="stream" required><option value="">Select stream</option></select></label>
+        <label class="field">Stream (required)<select id="studentStream" name="stream" required><option value="">Select stream</option></select></label>
         <label class="field">Guardian name<input name="guardian_name"></label>
         <label class="field">Guardian ID<input name="guardian_id"></label>
         <label class="field">Guardian / parent phone<input name="guardian_phone" type="tel" required></label>
@@ -982,7 +669,7 @@
       <div class="dialog-head"><h3>Add class</h3><button type="button" class="text-btn" onclick="document.getElementById('classDialog').close()">Close</button></div>
       <div class="form-grid">
         <label class="field">Class name<input name="name" placeholder="Grade 5" required></label>
-        <label class="field">Streams (one per line or comma-separated)<textarea name="streams" rows="5" placeholder="Red&#10;Blue&#10;Green"></textarea></label>
+        <label class="field">Streams (at least one required)<textarea name="streams" rows="5" placeholder="Red&#10;Blue&#10;Green" required></textarea></label>
       </div>
       <div class="dialog-actions">
         <button type="button" class="secondary-btn" onclick="document.getElementById('classDialog').close()">Cancel</button>
@@ -1016,6 +703,15 @@
     const examAnalysisCache = new Map();
     const processingActionStates = new Map();
 
+    function sanitizeStatusMessage(text) {
+      const raw = String(text || '');
+      if (!raw) return '';
+      if (/session\s*expired|token\s*expired|invalid\s*session|jwt\s*expired/i.test(raw)) {
+        return 'Could not complete request. Sign in again if needed.';
+      }
+      return raw;
+    }
+
     function escapeHtml(value) {
       const el = document.createElement('span');
       el.textContent = value ?? '';
@@ -1024,7 +720,7 @@
 
     function setStatus(el, text, ok = false) {
       if (!el) return;
-      el.textContent = text || '';
+      el.textContent = sanitizeStatusMessage(text);
       el.classList.toggle('ok', Boolean(ok));
     }
 
@@ -1034,20 +730,91 @@
         alert('Popup blocked. Allow popups in your browser to export PDF.');
         return;
       }
-      win.document.write(`<html><head><title>${escapeHtml(title)}</title><style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:7px;text-align:left}</style></head><body>${bodyHtml}<script>window.onload=()=>window.print()<\/script></body></html>`);
+      win.document.write(`<html><head><title>${escapeHtml(title)}</title><style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:7px;text-align:left}.card{border:1px solid #ccc;padding:16px;margin-bottom:18px;page-break-after:always}</style></head><body>${bodyHtml}<script>window.onload=()=>window.print()<\/script></body></html>`);
       win.document.close();
+    }
+
+    function downloadReportCardPng(reportData) {
+      const student = reportData.student || {};
+      const marks = reportData.marks || [];
+      const canvas = document.createElement('canvas');
+      const width = 900;
+      const height = Math.max(460, 230 + marks.length * 42);
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = '#123324';
+      ctx.fillRect(0, 0, width, 86);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 24px Arial, sans-serif';
+      ctx.fillText('MARK BOOK - STUDENT REPORT FORM', 28, 42);
+      ctx.font = '14px Arial, sans-serif';
+      ctx.fillText(document.getElementById('schoolName').textContent || 'School', 28, 68);
+
+      ctx.fillStyle = '#132019';
+      ctx.font = 'bold 18px Arial, sans-serif';
+      ctx.fillText(`Student: ${student.name || '-'} (Adm: ${student.admission_number || '-'})`, 28, 124);
+      ctx.font = '14px Arial, sans-serif';
+      ctx.fillText(`Class: ${student.class_name || '-'}  |  Stream: ${student.stream || '-'}`, 28, 150);
+      ctx.fillText(`Average: ${reportData.average ?? '-'}  |  Grade: ${reportData.grade || '-'}`, 28, 174);
+      ctx.fillText(`Comment: ${reportData.comment || '-'}`, 28, 198);
+
+      let y = 236;
+      ctx.fillStyle = '#eaf5ee';
+      ctx.fillRect(28, y - 22, width - 56, 32);
+      ctx.fillStyle = '#166534';
+      ctx.font = 'bold 13px Arial, sans-serif';
+      ctx.fillText('Exam', 36, y);
+      ctx.fillText('Subject', 290, y);
+      ctx.fillText('Score', 540, y);
+      ctx.fillText('CBC / Comment', 640, y);
+
+      ctx.font = '13px Arial, sans-serif';
+      ctx.fillStyle = '#132019';
+      marks.forEach((row) => {
+        y += 34;
+        ctx.fillText(String(row.examination_title || '-').slice(0, 28), 36, y);
+        ctx.fillText(String(row.subject_name || '-').slice(0, 26), 290, y);
+        ctx.fillText(String(row.percentage ?? row.marks ?? '-'), 540, y);
+        ctx.fillText(String(row.cbc_rating || row.teacher_comment || '-').slice(0, 32), 640, y);
+      });
+
+      const link = document.createElement('a');
+      const safeName = String(student.name || 'student').replace(/[^a-z0-9]+/gi, '_').toLowerCase();
+      link.download = `${safeName}_report_form.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function flashProcessingButton(button, ms = 450) {
+      if (!button) return;
+      const prev = button.dataset.origLabel || button.textContent;
+      button.dataset.origLabel = prev;
+      button.textContent = 'Processing...';
+      clearTimeout(button._flashTimer);
+      button._flashTimer = setTimeout(() => {
+        if (!processingActionStates.has(button)) {
+          button.textContent = button.dataset.origLabel || prev;
+        }
+      }, ms);
     }
 
     function rememberActionButton(button) {
       clickedActionButton = button;
+      flashProcessingButton(button, 900);
       setTimeout(() => { if (clickedActionButton === button) clickedActionButton = null; }, 0);
     }
 
     document.addEventListener('click', (event) => {
       const button = event.target.closest('button');
-      if (!button || button.matches('.menu-toggle,.nav-item,[data-auth-tab],[data-view-link],.class-box-toggle,#addStudentBtn,#addClassBtn,#quickSms,#toggleCreateExamBtn,#cancelCreateExamBtn,.add-grade-row,.remove-grade-row')) return;
+      if (!button) return;
       rememberActionButton(button);
     }, true);
+
     document.addEventListener('submit', (event) => {
       if (event.submitter) rememberActionButton(event.submitter);
     }, true);
@@ -1061,7 +828,7 @@
       let state = processingActionStates.get(button);
       if (!state) {
         if (button.disabled) return null;
-        state = { text: button.textContent, pending: 0, timer: null };
+        state = { text: button.dataset.origLabel || button.textContent, pending: 0, timer: null };
         processingActionStates.set(button, state);
         button.disabled = true;
         button.textContent = 'Processing...';
@@ -1110,11 +877,11 @@
           const data = await response.json().catch(() => ({}));
           if (response.status < 500) activeApiBase = base;
           if (response.status >= 500) {
-            lastError = new Error(data.message || data.error || 'Backend request failed');
+            lastError = new Error(sanitizeStatusMessage(data.message || data.error || 'Backend request failed'));
             continue;
           }
           if (!response.ok) {
-            const error = new Error(data.message || data.error || 'Request failed.');
+            const error = new Error(sanitizeStatusMessage(data.message || data.error || 'Request failed.'));
             error.code = data.code || '';
             error.status = response.status;
             throw error;
@@ -1127,7 +894,7 @@
       }
     }
 
-    /* SMS Segment Counter (GSM-7 + extended 2-unit chars + Unicode) */
+    /* SMS Segment Counter */
     function countSms(message) {
       const text = String(message || '');
       const basic = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞ ÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -1210,6 +977,13 @@
       document.getElementById('createExamPanel').classList.add('hidden');
     });
 
+    document.getElementById('toggleStudentSubjectsBtn').addEventListener('click', () => {
+      document.getElementById('studentSubjectsPanel').classList.toggle('hidden');
+    });
+    document.getElementById('closeStudentSubjectsBtn').addEventListener('click', () => {
+      document.getElementById('studentSubjectsPanel').classList.add('hidden');
+    });
+
     /* Auth */
     const authView = document.getElementById('authView');
     const appView = document.getElementById('appView');
@@ -1246,6 +1020,7 @@
       const phone = document.getElementById('forgotPasswordForm').elements.phone.value;
       if (!phone) return setStatus(authStatus, 'Enter your registered phone number.');
       button.disabled = true;
+      button.textContent = 'Processing...';
       try {
         await api('/api/teacher/password/reset/request', { method: 'POST', body: JSON.stringify({ phone }) });
         document.getElementById('resetOtpField').classList.remove('hidden');
@@ -1267,6 +1042,7 @@
       const otp = form.elements.otp.value;
       if (!/^\d{6}$/.test(otp || '')) return setStatus(authStatus, 'Enter the 6-digit reset OTP.');
       button.disabled = true;
+      button.textContent = 'Processing...';
       try {
         const verified = await api('/api/teacher/password/reset/verify', { method: 'POST', body: JSON.stringify({ phone, code: otp }) });
         resetToken = verified.reset_token;
@@ -1288,6 +1064,7 @@
       const otp = form.elements.otp.value;
       if (!resetToken) {
         button.disabled = true;
+        button.textContent = 'Processing...';
         try {
           const verified = await api('/api/teacher/password/reset/verify', { method: 'POST', body: JSON.stringify({ phone: form.elements.phone.value, code: otp }) });
           resetToken = verified.reset_token;
@@ -1297,6 +1074,7 @@
           setStatus(authStatus, error.message);
         } finally {
           button.disabled = false;
+          button.textContent = 'Set new password';
         }
         return;
       }
@@ -1305,6 +1083,7 @@
       if (password.length < 8) return setStatus(authStatus, 'Password must be at least 8 characters.');
       if (password !== confirm) return setStatus(authStatus, 'Passwords do not match.');
       button.disabled = true;
+      button.textContent = 'Processing...';
       try {
         await api('/api/teacher/password/reset/set', { method: 'POST', body: JSON.stringify({ phone: form.elements.phone.value, reset_token: resetToken, password, password_confirm: confirm }) });
         resetToken = '';
@@ -1315,6 +1094,7 @@
         setStatus(authStatus, error.message);
       } finally {
         button.disabled = false;
+        button.textContent = 'Set new password';
       }
     });
 
@@ -1344,6 +1124,7 @@
       const button = document.getElementById('sendLoginOtpBtn');
       if (button.disabled) return;
       button.disabled = true;
+      button.textContent = 'Processing...';
       try {
         const result = await api('/api/teacher/login/otp/send', { method: 'POST', body: JSON.stringify({ phone, password }) });
         if (result.otp_required === false) {
@@ -1378,6 +1159,7 @@
       const otp = String(form.get('otp') || '');
       if (!phone || !password) return setStatus(authStatus, 'Enter your phone number and password.');
       button.disabled = true;
+      button.textContent = 'Processing...';
       try {
         const endpoint = otp ? '/api/teacher/login/otp/verify' : '/api/teacher/login';
         const payload = otp
@@ -1412,6 +1194,7 @@
       if (button.disabled) return;
       const f = new FormData(event.currentTarget);
       button.disabled = true;
+      button.textContent = 'Processing...';
       try {
         otpPhone = String(f.get('phone')).replace(/[^0-9]/g, '');
         const code = f.get('registration_otp');
@@ -1451,6 +1234,7 @@
       if (name === 'recycle') loadRecycle();
       if (name === 'payment') loadSubscription();
       if (name === 'examinations') document.getElementById('createExamPanel').classList.add('hidden');
+      if (name === 'students') document.getElementById('studentSubjectsPanel').classList.add('hidden');
       document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
       document.querySelectorAll('[data-view]').forEach((v) => v.classList.toggle('active', v.dataset.view === name));
       document.getElementById(name + 'View')?.classList.add('active');
@@ -1482,8 +1266,6 @@
         appView.classList.add('hidden');
         authView.classList.remove('hidden');
         setStatus(authStatus, error.message || 'Could not open teacher portal.');
-        token = null;
-        localStorage.removeItem('markbook_token');
         return false;
       }
     }
@@ -1564,11 +1346,11 @@
     function renderStudentsTable(query = '') {
       const q = query.trim().toLowerCase();
       const filtered = q
-        ? teacherStudents.filter((s) => `${s.name} ${s.admission_number || ''} ${s.guardian_phone || ''}`.toLowerCase().includes(q))
+        ? teacherStudents.filter((s) => `${s.name} ${s.admission_number || ''} ${s.stream || ''} ${s.guardian_phone || ''}`.toLowerCase().includes(q))
         : teacherStudents;
       document.getElementById('studentCount').textContent = `${filtered.length} record${filtered.length === 1 ? '' : 's'}`;
       document.getElementById('studentsTable').innerHTML = filtered.length
-        ? filtered.map((s) => `<tr><td>${escapeHtml(s.admission_number || '-')}</td><td><strong>${escapeHtml(s.name)}</strong></td><td>${escapeHtml(s.gender || '-')}</td><td>${escapeHtml(s.guardian_name || '-')}<br><small>${escapeHtml(s.guardian_phone || '')}</small></td><td><span class="badge ok">Active</span></td><td><div class="action-group"><button type="button" class="text-btn" onclick="editStudent(${s.id})">Edit</button><button type="button" class="text-btn" onclick="exportStudentReport(${s.id})">Result</button><button type="button" class="text-btn danger" onclick="deleteStudent(${s.id})">Delete</button></div></td></tr>`).join('')
+        ? filtered.map((s) => `<tr><td>${escapeHtml(s.admission_number || '-')}</td><td><strong>${escapeHtml(s.name)}</strong></td><td>${escapeHtml(s.stream || '-')}</td><td>${escapeHtml(s.gender || '-')}</td><td>${escapeHtml(s.guardian_name || '-')}<br><small>${escapeHtml(s.guardian_phone || '')}</small></td><td><div class="action-group"><button type="button" class="text-btn" onclick="editStudent(${s.id})">Edit</button><button type="button" class="text-btn" onclick="exportStudentReport(${s.id})">Result</button><button type="button" class="text-btn danger" onclick="deleteStudent(${s.id})">Delete</button></div></td></tr>`).join('')
         : '<tr><td colspan="6" class="empty-row">No students found</td></tr>';
     }
 
@@ -1577,14 +1359,14 @@
       teacherStudents = d.items || [];
       renderStudentsTable(document.getElementById('studentSearch').value);
       document.getElementById('recentStudents').innerHTML = teacherStudents.length
-        ? teacherStudents.slice(0, 5).map((s) => `<div class="attendance-row"><div><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.admission_number || 'No adm')}</small></div><small>${escapeHtml(s.guardian_phone || '')}</small></div>`).join('')
+        ? teacherStudents.slice(0, 5).map((s) => `<div class="attendance-row"><div><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.admission_number || 'No adm')} · ${escapeHtml(s.stream || 'No stream')}</small></div><small>${escapeHtml(s.guardian_phone || '')}</small></div>`).join('')
         : '<p class="empty-row">No student records yet</p>';
       document.getElementById('subjectStudentSelect').innerHTML = '<option value="">Select student</option>' + teacherStudents.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
     }
 
     document.getElementById('studentSearch').addEventListener('input', (event) => renderStudentsTable(event.target.value));
 
-    /* Classes */
+    /* Classes (Streams mandatory) */
     async function loadClasses() {
       const d = await api('/api/teacher/classes');
       teacherClasses = d.items || [];
@@ -1596,6 +1378,7 @@
       document.getElementById('attendanceClass').innerHTML = '<option value="">Select class</option>' + options;
       document.getElementById('examClass').innerHTML = '<option value="">Select class</option>' + options;
       document.getElementById('performanceClass').innerHTML = '<option value="">Select class</option>' + options;
+      document.getElementById('reportClass').innerHTML = '<option value="">Select class</option>' + options;
     }
 
     function updateStudentStreams() {
@@ -1605,7 +1388,7 @@
       const streamSelect = document.getElementById('studentStream');
       streamSelect.innerHTML = streams.length
         ? '<option value="">Select stream</option>' + streams.map((stream) => `<option value="${escapeHtml(stream)}">${escapeHtml(stream)}</option>`).join('')
-        : '<option value="">No stream (class only)</option>';
+        : '<option value="">No streams in class</option>';
       streamSelect.disabled = !streams.length;
     }
     document.getElementById('studentClass').addEventListener('change', updateStudentStreams);
@@ -1619,6 +1402,7 @@
       const card = event.target.closest('.class-card');
       if (!card) return;
       const classId = Number(card.querySelector('.class-box-toggle').dataset.classId);
+      const classObj = teacherClasses.find((c) => Number(c.id) === classId);
       const selected = card.querySelector('.stream-selector')?.value || '';
       try {
         if (event.target.closest('.add-stream-btn')) {
@@ -1634,6 +1418,7 @@
           await loadClasses();
         } else if (event.target.closest('.remove-stream-btn')) {
           if (!selected) return alert('Select a stream');
+          if ((classObj?.streams || []).length <= 1) return alert('Each class must keep at least one stream.');
           if (!confirm(`Remove stream ${selected}?`)) return;
           await api(`/api/teacher/classes/${classId}/streams/${encodeURIComponent(selected)}`, { method: 'DELETE' });
           await loadClasses();
@@ -1706,6 +1491,7 @@
       event.preventDefault();
       const f = new FormData(event.currentTarget);
       const payload = Object.fromEntries(f);
+      if (!payload.stream) return alert('Each student must be placed in a stream.');
       const id = payload.student_id;
       delete payload.student_id;
       try {
@@ -1726,6 +1512,7 @@
       event.preventDefault();
       const f = new FormData(event.currentTarget);
       const streams = String(f.get('streams')).split(/[,\n;]/).map((v) => v.trim()).filter(Boolean);
+      if (!streams.length) return alert('Add at least one stream for this class.');
       try {
         await api('/api/teacher/classes', { method: 'POST', body: JSON.stringify({ name: f.get('name'), streams }) });
         document.getElementById('classDialog').close();
@@ -1818,7 +1605,7 @@
       const d = await api('/api/teacher/students');
       document.getElementById('attendanceRows').innerHTML = (d.items || [])
         .filter((s) => String(s.class_id || '') === event.target.value)
-        .map((s) => `<div class="attendance-row" data-student="${s.id}"><strong>${escapeHtml(s.name)}</strong><div class="attendance-actions"><button type="button" data-status="present">Present</button><button type="button" data-status="absent">Absent</button></div></div>`)
+        .map((s) => `<div class="attendance-row" data-student="${s.id}"><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.stream || '-')}</small><div class="attendance-actions"><button type="button" data-status="present">Present</button><button type="button" data-status="absent">Absent</button></div></div>`)
         .join('') || '<p class="empty-row">No students in this class</p>';
     });
 
@@ -2004,7 +1791,6 @@
       }
     });
 
-    /* Exam Results Analysis */
     function resolveGradeRule(avg, rules) {
       const list = (rules && rules.length ? rules : DEFAULT_GRADING_RULES)
         .slice()
@@ -2144,7 +1930,82 @@
       openPrintWindow(`${analysis.title} Results`, `<h2>${escapeHtml(analysis.title)} — Analysed Results</h2><table><thead><tr><th>Pos</th><th>Admission</th><th>Student</th>${subjHeaders}<th>Total</th><th>Mean</th><th>Grade</th><th>Comment</th></tr></thead><tbody>${rowsHtml}</tbody></table>`);
     }
 
-    /* Disburse Results to Parents via SMS */
+    function updateReportFormsScope() {
+      const scope = document.getElementById('reportScope').value;
+      const classWrap = document.getElementById('reportClassWrap');
+      const streamWrap = document.getElementById('reportStreamWrap');
+      const studentWrap = document.getElementById('reportStudentWrap');
+
+      classWrap.classList.toggle('hidden', scope === 'student');
+      streamWrap.classList.toggle('hidden', scope !== 'stream');
+      studentWrap.classList.toggle('hidden', scope !== 'student');
+
+      const classId = Number(document.getElementById('reportClass').value);
+      const selectedClass = teacherClasses.find((c) => Number(c.id) === classId);
+      const streams = selectedClass?.streams || [];
+      document.getElementById('reportStream').innerHTML = streams.length
+        ? streams.map((st) => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('')
+        : '<option value="">No streams</option>';
+    }
+
+    document.getElementById('openReportFormsBtn').addEventListener('click', () => {
+      setStatus(document.getElementById('reportFormsStatus'), '');
+      document.getElementById('reportStudent').innerHTML = teacherStudents.map((s) => `<option value="${s.id}">${escapeHtml(s.name)} (${escapeHtml(s.admission_number || '-')} · ${escapeHtml(s.stream || '-')})</option>`).join('');
+      document.getElementById('reportScope').value = 'student';
+      updateReportFormsScope();
+      document.getElementById('reportFormsDialog').showModal();
+    });
+
+    document.getElementById('reportScope').addEventListener('change', updateReportFormsScope);
+    document.getElementById('reportClass').addEventListener('change', updateReportFormsScope);
+
+    document.getElementById('reportFormsForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const statusEl = document.getElementById('reportFormsStatus');
+      const format = document.getElementById('reportFormat').value;
+      const scope = document.getElementById('reportScope').value;
+
+      let targets = [];
+      if (scope === 'student') {
+        const sid = Number(document.getElementById('reportStudent').value);
+        targets = teacherStudents.filter((s) => Number(s.id) === sid);
+      } else {
+        const classId = Number(document.getElementById('reportClass').value);
+        if (!classId) return setStatus(statusEl, 'Select a class first.');
+        targets = teacherStudents.filter((s) => Number(s.class_id) === classId);
+        if (scope === 'stream') {
+          const stream = document.getElementById('reportStream').value;
+          if (!stream) return setStatus(statusEl, 'Select a stream first.');
+          targets = targets.filter((s) => String(s.stream || '') === stream);
+        }
+      }
+
+      if (!targets.length) return setStatus(statusEl, 'No students match the selected scope.');
+
+      try {
+        const reports = [];
+        for (const s of targets) {
+          const d = await api(`/api/teacher/students/${s.id}/report`);
+          reports.push(d);
+        }
+
+        if (format === 'image') {
+          for (const rep of reports) downloadReportCardPng(rep);
+          setStatus(statusEl, `Downloaded ${reports.length} report picture(s) (PNG).`, true);
+        } else {
+          const cardsHtml = reports.map((d) => {
+            const st = d.student || {};
+            const rows = (d.marks || []).map((row) => `<tr><td>${escapeHtml(row.examination_title)}</td><td>${escapeHtml(row.subject_name)}</td><td>${escapeHtml(row.percentage ?? row.marks)}</td><td>${escapeHtml(row.cbc_rating || '-')}</td><td>${escapeHtml(row.teacher_comment || '-')}</td></tr>`).join('');
+            return `<div class="card"><h2>${escapeHtml(st.name || '-')}</h2><p>Adm: ${escapeHtml(st.admission_number || '-')} | Class: ${escapeHtml(st.class_name || '-')} | Stream: ${escapeHtml(st.stream || '-')} | Average: ${escapeHtml(d.average ?? '-')} | Grade: ${escapeHtml(d.grade || '-')} | Comment: ${escapeHtml(d.comment || '-')}</p><table><thead><tr><th>Exam</th><th>Subject</th><th>Score</th><th>CBC</th><th>Comment</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+          }).join('');
+          openPrintWindow('Student Report Forms', cardsHtml);
+          setStatus(statusEl, `Opened ${reports.length} report form(s) for PDF export.`, true);
+        }
+      } catch (error) {
+        setStatus(statusEl, error.message);
+      }
+    });
+
     function formatDisburseMessage(examTitle, student) {
       const subjPart = Object.entries(student.scores || {}).map(([k, v]) => `${k}:${v}`).join(', ');
       return `${examTitle} - ${student.name} (Adm:${student.admission_number}): Pos ${student.position}, Total ${student.total}, Mean ${student.average}, Grade ${student.grade}. ${subjPart ? subjPart + '. ' : ''}${student.comment}`;
@@ -2220,30 +2081,18 @@
       let failedCount = 0;
 
       try {
-        if (withIds.length === 1) {
-          const s = withIds[0];
+        for (const s of withIds) {
           const msg = formatDisburseMessage(analysis.title, s);
           const segs = countSms(msg).segments;
-          const res = await api('/api/send-sms', {
-            method: 'POST',
-            body: JSON.stringify({ student_id: Number(s.student_id), message: msg, segments: segs })
-          });
-          totalSegmentsUsed = Number(res.segments_used ?? res.sms_used ?? res.credits_used ?? segs);
-          sentCount = 1;
-        } else {
-          for (const s of withIds) {
-            const msg = formatDisburseMessage(analysis.title, s);
-            const segs = countSms(msg).segments;
-            try {
-              const res = await api('/api/send-sms', {
-                method: 'POST',
-                body: JSON.stringify({ student_id: Number(s.student_id), message: msg, segments: segs })
-              });
-              totalSegmentsUsed += Number(res.segments_used ?? res.sms_used ?? res.credits_used ?? segs);
-              sentCount += 1;
-            } catch {
-              failedCount += 1;
-            }
+          try {
+            const res = await api('/api/send-sms', {
+              method: 'POST',
+              body: JSON.stringify({ student_id: Number(s.student_id), message: msg, segments: segs })
+            });
+            totalSegmentsUsed += Number(res.segments_used ?? res.sms_used ?? res.credits_used ?? segs);
+            sentCount += 1;
+          } catch {
+            failedCount += 1;
           }
         }
         setStatus(statusEl, `Disbursed to ${sentCount} student(s)${failedCount ? `, failed ${failedCount}` : ''}. Total SMS used: ${totalSegmentsUsed}.`, true);
