@@ -87,6 +87,7 @@
 
     .auth-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 4px;
       border-bottom: 1px solid var(--line);
       margin-bottom: 8px;
@@ -95,7 +96,7 @@
     .auth-tabs button {
       border: 0;
       background: none;
-      padding: 11px 16px;
+      padding: 11px 14px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -411,6 +412,7 @@
 
     .panel-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
@@ -507,7 +509,7 @@
 
     /* Dialogs */
     dialog {
-      width: min(680px, calc(100% - 24px));
+      width: min(720px, calc(100% - 24px));
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 22px;
@@ -609,6 +611,7 @@
       <div class="auth-tabs" role="tablist">
         <button type="button" class="active" data-auth-tab="login">Sign in</button>
         <button type="button" data-auth-tab="register">Create account</button>
+        <button id="forgotPasswordBtn" type="button" data-auth-tab="forgot">Forgot password</button>
       </div>
 
       <form id="loginForm" class="auth-form">
@@ -617,7 +620,6 @@
         <button id="sendLoginOtpBtn" type="button" class="secondary-btn hidden">Send OTP to phone</button>
         <label id="loginOtpField" class="field hidden">Enter login OTP<input name="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"></label>
         <button id="resendLoginOtpBtn" type="button" class="secondary-btn hidden">Resend OTP</button>
-        <button id="forgotPasswordBtn" type="button" class="text-btn">Forgot password</button>
         <button id="loginSubmitBtn" type="submit" class="primary-btn">Open portal</button>
       </form>
 
@@ -812,11 +814,11 @@
       </section>
 
       <section id="performanceView" class="view">
-        <div class="view-heading"><div><p class="eyebrow">Analytics</p><h2>Performance</h2></div></div>
+        <div class="view-heading"><div><p class="eyebrow">Analytics</p><h2>Performance (Class & Streams)</h2></div></div>
         <div class="panel">
           <div class="form-grid">
-            <label class="field">Class<select id="performanceClass"><option value="">All classes</option></select></label>
-            <label class="field">Stream<select id="performanceStream"><option value="">All streams</option></select></label>
+            <label class="field">Class (required)<select id="performanceClass"><option value="">Select class</option></select></label>
+            <label class="field">Stream<select id="performanceStream" disabled><option value="">All streams in class</option></select></label>
             <label class="field">Examination 1<select id="compareExamOne"><option value="">Select exam</option></select></label>
             <label class="field">Examination 2<select id="compareExamTwo"><option value="">Optional comparison exam</option></select></label>
           </div>
@@ -824,6 +826,7 @@
             <button id="loadPerformanceBtn" type="button" class="primary-btn compact">Calculate & compare performance</button>
             <button id="exportPerformancePdfBtn" type="button" class="secondary-btn">Export PDF</button>
           </div>
+          <p id="performanceStatus" class="form-status" role="status"></p>
           <div id="performanceSummary" class="table-wrap" style="margin-top:16px"></div>
         </div>
       </section>
@@ -921,6 +924,38 @@
     </form>
   </dialog>
 
+  <dialog id="disburseDialog">
+    <form id="disburseForm">
+      <div class="dialog-head"><h3 id="disburseTitle">Disburse results via SMS</h3><button type="button" class="text-btn" onclick="document.getElementById('disburseDialog').close()">Close</button></div>
+      <input type="hidden" name="examination_id">
+      <div class="form-grid">
+        <label class="field">Recipient scope
+          <select id="disburseScope">
+            <option value="all_class">All students in exam class</option>
+            <option value="stream">Specific stream</option>
+            <option value="student">Specific student</option>
+          </select>
+        </label>
+        <label class="field" id="disburseStreamWrap">Stream
+          <select id="disburseStream"><option value="">All streams</option></select>
+        </label>
+        <label class="field span-2" id="disburseStudentWrap">Student
+          <select id="disburseStudent"></select>
+        </label>
+      </div>
+      <div class="meta-row" style="justify-content:flex-start;margin-top:12px">
+        <span id="disburseRecipientsCount">Recipients: 0</span>
+        <span id="disburseSegmentsPerMsg">SMS/student: 0</span>
+        <span id="disburseTotalSms">Estimated total SMS: 0</span>
+      </div>
+      <p id="disburseStatus" class="form-status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-btn" onclick="document.getElementById('disburseDialog').close()">Close</button>
+        <button id="confirmDisburseBtn" type="submit" class="primary-btn compact">Send results SMS</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="studentDialog">
     <form id="studentForm">
       <div class="dialog-head"><h3 id="studentDialogTitle">Add student</h3><button type="button" class="text-btn" onclick="document.getElementById('studentDialog').close()">Close</button></div>
@@ -959,11 +994,11 @@
   <script>
     const API_BASES = ['https://cbc-qcnz.onrender.com', 'https://cbc-black.vercel.app'];
     const DEFAULT_GRADING_RULES = [
-      { grade: 'A', min_marks: 80, max_marks: 100, points: 12, remark: 'Excellent' },
-      { grade: 'B', min_marks: 70, max_marks: 79, points: 10, remark: 'Very Good' },
-      { grade: 'C', min_marks: 60, max_marks: 69, points: 8, remark: 'Good' },
-      { grade: 'D', min_marks: 50, max_marks: 59, points: 6, remark: 'Fair / Average' },
-      { grade: 'E', min_marks: 0, max_marks: 49, points: 2, remark: 'Needs Improvement' }
+      { grade: 'A', min_marks: 80, max_marks: 100, points: 12, remark: 'Excellent performance' },
+      { grade: 'B', min_marks: 70, max_marks: 79, points: 10, remark: 'Very good performance' },
+      { grade: 'C', min_marks: 60, max_marks: 69, points: 8, remark: 'Good steady progress' },
+      { grade: 'D', min_marks: 50, max_marks: 59, points: 6, remark: 'Fair; needs more practice' },
+      { grade: 'E', min_marks: 0, max_marks: 49, points: 2, remark: 'Below average; urgent support needed' }
     ];
 
     let activeApiBase = API_BASES[0];
@@ -977,6 +1012,8 @@
     let teacherSubjects = [];
     let teacherClasses = [];
     let teacherExams = [];
+    const examGradingCache = new Map();
+    const examAnalysisCache = new Map();
     const processingActionStates = new Map();
 
     function escapeHtml(value) {
@@ -1008,7 +1045,7 @@
 
     document.addEventListener('click', (event) => {
       const button = event.target.closest('button');
-      if (!button || button.matches('.menu-toggle,.nav-item,[data-auth-tab],[data-view-link],.class-box-toggle,#addStudentBtn,#addClassBtn,#quickSms,#forgotPasswordBtn,#toggleCreateExamBtn,#cancelCreateExamBtn,.add-grade-row,.remove-grade-row')) return;
+      if (!button || button.matches('.menu-toggle,.nav-item,[data-auth-tab],[data-view-link],.class-box-toggle,#addStudentBtn,#addClassBtn,#quickSms,#toggleCreateExamBtn,#cancelCreateExamBtn,.add-grade-row,.remove-grade-row')) return;
       rememberActionButton(button);
     }, true);
     document.addEventListener('submit', (event) => {
@@ -1090,6 +1127,27 @@
       }
     }
 
+    /* SMS Segment Counter (GSM-7 + extended 2-unit chars + Unicode) */
+    function countSms(message) {
+      const text = String(message || '');
+      const basic = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞ ÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+      const extended = "^{}\\[~]|€";
+      let units = 0;
+      let gsm = true;
+      for (const ch of text) {
+        if (basic.includes(ch)) units += 1;
+        else if (extended.includes(ch)) units += 2;
+        else { gsm = false; break; }
+      }
+      if (!gsm) {
+        const chars = [...text].length;
+        const segments = chars === 0 ? 0 : (chars <= 70 ? 1 : Math.ceil(chars / 67));
+        return { encoding: 'Unicode', segments, units: chars };
+      }
+      const segments = units === 0 ? 0 : (units <= 160 ? 1 : Math.ceil(units / 153));
+      return { encoding: 'GSM-7', segments, units };
+    }
+
     /* Grading Box Editor Helpers */
     function renderGradingBoxes(container, rules = DEFAULT_GRADING_RULES) {
       const list = rules.length ? rules : DEFAULT_GRADING_RULES;
@@ -1099,7 +1157,7 @@
           <input class="grade-min" type="number" step="0.01" placeholder="Min %" value="${escapeHtml(r.min_marks ?? '')}" required>
           <input class="grade-max" type="number" step="0.01" placeholder="Max %" value="${escapeHtml(r.max_marks ?? '')}" required>
           <input class="grade-points" type="number" step="0.01" placeholder="Points" value="${escapeHtml(r.points ?? '')}">
-          <input class="grade-remark remark-input" type="text" placeholder="Remark (e.g. Excellent)" value="${escapeHtml(r.remark ?? '')}">
+          <input class="grade-remark remark-input" type="text" placeholder="Remark" value="${escapeHtml(r.remark ?? '')}">
           <button type="button" class="text-btn danger remove-grade-row" title="Remove row">✕</button>
         </div>
       `).join('');
@@ -1125,11 +1183,9 @@
       current.push({ grade: '', min_marks: 0, max_marks: 0, points: 0, remark: '' });
       renderGradingBoxes(box, current);
     });
-
     document.getElementById('createGradingBoxes').addEventListener('click', (e) => {
-      if (e.target.closest('.remove-grade-row')) {
-        const rows = document.querySelectorAll('#createGradingBoxes .grading-row');
-        if (rows.length > 1) e.target.closest('.grading-row').remove();
+      if (e.target.closest('.remove-grade-row') && document.querySelectorAll('#createGradingBoxes .grading-row').length > 1) {
+        e.target.closest('.grading-row').remove();
       }
     });
 
@@ -1139,22 +1195,17 @@
       current.push({ grade: '', min_marks: 0, max_marks: 0, points: 0, remark: '' });
       renderGradingBoxes(box, current);
     });
-
     document.getElementById('editGradingBoxes').addEventListener('click', (e) => {
-      if (e.target.closest('.remove-grade-row')) {
-        const rows = document.querySelectorAll('#editGradingBoxes .grading-row');
-        if (rows.length > 1) e.target.closest('.grading-row').remove();
+      if (e.target.closest('.remove-grade-row') && document.querySelectorAll('#editGradingBoxes .grading-row').length > 1) {
+        e.target.closest('.grading-row').remove();
       }
     });
 
     document.getElementById('toggleCreateExamBtn').addEventListener('click', () => {
       const panel = document.getElementById('createExamPanel');
       panel.classList.toggle('hidden');
-      if (!panel.classList.contains('hidden')) {
-        document.querySelector('#examForm [name="title"]')?.focus();
-      }
+      if (!panel.classList.contains('hidden')) document.querySelector('#examForm [name="title"]')?.focus();
     });
-
     document.getElementById('cancelCreateExamBtn').addEventListener('click', () => {
       document.getElementById('createExamPanel').classList.add('hidden');
     });
@@ -1166,12 +1217,13 @@
 
     document.querySelectorAll('[data-auth-tab]').forEach((button) => {
       button.addEventListener('click', () => {
+        const tab = button.dataset.authTab;
         document.querySelectorAll('[data-auth-tab]').forEach((item) => item.classList.remove('active'));
         button.classList.add('active');
-        document.getElementById('forgotPasswordForm').classList.add('hidden');
-        document.getElementById('loginForm').classList.toggle('hidden', button.dataset.authTab !== 'login');
-        document.getElementById('registerForm').classList.toggle('hidden', button.dataset.authTab !== 'register');
-        setStatus(authStatus, '');
+        document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+        document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+        document.getElementById('forgotPasswordForm').classList.toggle('hidden', tab !== 'forgot');
+        setStatus(authStatus, tab === 'forgot' ? 'Enter your registered phone number.' : '');
       });
     });
 
@@ -1188,13 +1240,6 @@
     });
 
     let resetToken = '';
-    document.getElementById('forgotPasswordBtn').addEventListener('click', () => {
-      document.getElementById('loginForm').classList.add('hidden');
-      document.getElementById('registerForm').classList.add('hidden');
-      document.getElementById('forgotPasswordForm').classList.remove('hidden');
-      setStatus(authStatus, 'Enter your registered phone number.');
-    });
-
     document.getElementById('sendResetOtpBtn').addEventListener('click', async () => {
       const button = document.getElementById('sendResetOtpBtn');
       if (button.disabled) return;
@@ -1491,14 +1536,13 @@
         await loadSubjects();
         await loadStudentSubjectControls(document.getElementById('subjectStudentSelect').value);
       } catch (error) {
-        // Re-check list in case backend saved despite a non-standard response
         await loadSubjects().catch(() => {});
         const exists = teacherSubjects.some((s) => String(s.code || '').toUpperCase() === payload.code || String(s.name || '').toLowerCase() === payload.name.toLowerCase());
         if (exists) {
           setStatus(statusEl, `Subject ${payload.name} (${payload.code}) saved.`, true);
           formEl.reset();
         } else {
-          setStatus(statusEl, error?.message || 'Could not add the subject. Check required fields and try again.');
+          setStatus(statusEl, error?.message || 'Could not add the subject.');
         }
       }
     });
@@ -1551,7 +1595,7 @@
       document.getElementById('studentClass').innerHTML = '<option value="">Select class</option>' + options;
       document.getElementById('attendanceClass').innerHTML = '<option value="">Select class</option>' + options;
       document.getElementById('examClass').innerHTML = '<option value="">Select class</option>' + options;
-      document.getElementById('performanceClass').innerHTML = '<option value="">All classes</option>' + options;
+      document.getElementById('performanceClass').innerHTML = '<option value="">Select class</option>' + options;
     }
 
     function updateStudentStreams() {
@@ -1601,8 +1645,16 @@
 
     document.getElementById('performanceClass').addEventListener('change', () => {
       const id = Number(document.getElementById('performanceClass').value);
+      const streamSelect = document.getElementById('performanceStream');
+      if (!id) {
+        streamSelect.innerHTML = '<option value="">All streams in class</option>';
+        streamSelect.disabled = true;
+        return;
+      }
       const selected = teacherClasses.find((c) => Number(c.id) === id);
-      document.getElementById('performanceStream').innerHTML = '<option value="">All streams</option>' + ((selected?.streams || []).map((stream) => `<option value="${escapeHtml(stream)}">${escapeHtml(stream)}</option>`).join(''));
+      const streams = selected?.streams || [];
+      streamSelect.innerHTML = '<option value="">All streams in class</option>' + streams.map((stream) => `<option value="${escapeHtml(stream)}">${escapeHtml(stream)}</option>`).join('');
+      streamSelect.disabled = !streams.length;
     });
 
     async function deleteStudent(id) {
@@ -1718,41 +1770,29 @@
         ids = [...document.querySelectorAll('#smsStudentList input:checked')].map((i) => Number(i.value));
       }
       if (!ids.length) return setStatus(statusEl, 'Select students.');
+      const segs = countSms(message).segments;
+      const estTotal = segs * ids.length;
       try {
         const preview = await api('/api/teacher/sms/preview', { method: 'POST', body: JSON.stringify({ message, student_ids: ids }) });
-        if (!preview.sufficient) return setStatus(statusEl, `Insufficient balance. Needs ${preview.required} SMS; balance is ${preview.balance}.`);
-        if (!confirm(`Send ${preview.segments} SMS per recipient to ${ids.length} student(s)? Total cost: ${preview.required}.`)) return;
+        const required = Math.max(Number(preview.required || 0), estTotal);
+        if (!preview.sufficient) return setStatus(statusEl, `Insufficient balance. Needs ${required} SMS; balance is ${preview.balance}.`);
+        if (!confirm(`Send ${segs} SMS per recipient to ${ids.length} student(s)? Total: ${required} SMS.`)) return;
         const d = ids.length === 1
-          ? await api('/api/send-sms', { method: 'POST', body: JSON.stringify({ student_id: ids[0], message }) })
-          : await api('/api/send-sms/bulk', { method: 'POST', body: JSON.stringify({ student_ids: ids, message }) });
-        setStatus(statusEl, d.sent !== undefined ? `Sent ${d.sent}; failed ${d.failed}; balance ${d.balance}.` : `Sent to ${d.student}. Balance: ${d.balance}.`, true);
+          ? await api('/api/send-sms', { method: 'POST', body: JSON.stringify({ student_id: ids[0], message, segments: segs }) })
+          : await api('/api/send-sms/bulk', { method: 'POST', body: JSON.stringify({ student_ids: ids, message, segments: segs }) });
+        const used = d.segments_used ?? d.sms_used ?? d.credits_used ?? required;
+        setStatus(statusEl, d.sent !== undefined ? `Sent ${d.sent}; failed ${d.failed}; SMS used: ${used}; balance ${d.balance}.` : `Sent to ${d.student}. SMS used: ${used}. Balance: ${d.balance}.`, true);
         await loadSms();
       } catch (error) {
         setStatus(statusEl, error.message);
       }
     });
 
-    function countSms(message) {
-      const basic = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞ ÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-      const extended = "^{}\\[~]|€";
-      let units = 0, gsm = true;
-      for (const ch of message) {
-        if (basic.includes(ch)) units++;
-        else if (extended.includes(ch)) units += 2;
-        else { gsm = false; break; }
-      }
-      if (!gsm) {
-        const chars = [...message].length;
-        return { encoding: 'Unicode', segments: chars <= 70 ? 1 : Math.ceil(chars / 67) };
-      }
-      return { encoding: 'GSM-7', segments: units <= 160 ? 1 : Math.ceil(units / 153) };
-    }
-
     document.getElementById('smsMessage').addEventListener('input', (event) => {
       const result = countSms(event.target.value);
       document.getElementById('smsCharCount').textContent = `${event.target.value.length} / 480`;
       document.getElementById('smsEncoding').textContent = result.encoding;
-      document.getElementById('smsSegments').textContent = `${result.segments} segment${result.segments === 1 ? '' : 's'}`;
+      document.getElementById('smsSegments').textContent = `${result.segments} SMS (${result.encoding})`;
     });
 
     document.getElementById('subjectStudentSelect').addEventListener('change', (event) => loadStudentSubjectControls(event.target.value));
@@ -1842,7 +1882,7 @@
       document.getElementById('compareExamOne').innerHTML = '<option value="">Select exam</option>' + examOptions;
       document.getElementById('compareExamTwo').innerHTML = '<option value="">Optional comparison exam</option>' + examOptions;
       document.getElementById('examList').innerHTML = teacherExams.length
-        ? teacherExams.map((e) => `<div class="attendance-row"><div><strong>${escapeHtml(e.title)}</strong><small>${escapeHtml(e.class_name || '')}</small></div><div class="action-group"><button type="button" class="text-btn" onclick="openMarks(${e.id})">Enter marks</button><button type="button" class="text-btn" onclick="viewExamResults(${e.id})">Results</button><button type="button" class="text-btn" onclick="scanMarks(${e.id})">Scan missing marks</button><button type="button" class="text-btn" onclick="editExamGrading(${e.id})">Grading</button><button type="button" class="text-btn danger" onclick="deleteExam(${e.id})">Delete</button></div></div>`).join('')
+        ? teacherExams.map((e) => `<div class="attendance-row"><div><strong>${escapeHtml(e.title)}</strong><small>${escapeHtml(e.class_name || '')}</small></div><div class="action-group"><button type="button" class="text-btn" onclick="openMarks(${e.id})">Enter marks</button><button type="button" class="text-btn" onclick="viewExamResults(${e.id})">Results</button><button type="button" class="text-btn" onclick="openDisburseDialog(${e.id})">Disburse results</button><button type="button" class="text-btn" onclick="scanMarks(${e.id})">Scan missing marks</button><button type="button" class="text-btn" onclick="editExamGrading(${e.id})">Grading</button><button type="button" class="text-btn danger" onclick="deleteExam(${e.id})">Delete</button></div></div>`).join('')
         : '<p class="empty-row">No examinations created</p>';
     }
 
@@ -1851,25 +1891,27 @@
       const statusEl = document.getElementById('examStatus');
       const formEl = event.currentTarget;
       const f = new FormData(formEl);
+      const grading = readGradingBoxes(document.getElementById('createGradingBoxes'));
       const payload = {
         title: String(f.get('title') || '').trim(),
         class_id: Number(f.get('class_id')),
         weight: Number(f.get('weight') || 100),
         max_marks: Number(f.get('max_marks') || 100),
-        grading: readGradingBoxes(document.getElementById('createGradingBoxes'))
+        grading
       };
       try {
         const result = await api('/api/teacher/examinations', { method: 'POST', body: JSON.stringify(payload) });
+        if (result?.id) examGradingCache.set(Number(result.id), grading);
         setStatus(statusEl, result.message || 'Examination saved successfully.', true);
         formEl.reset();
         renderGradingBoxes(document.getElementById('createGradingBoxes'), DEFAULT_GRADING_RULES);
         document.getElementById('createExamPanel').classList.add('hidden');
         await loadExams();
       } catch (error) {
-        // Re-check created exams in case the backend saved despite a non-JSON or 207-like response
         await loadExams().catch(() => {});
-        const created = teacherExams.some((e) => String(e.title || '').trim().toLowerCase() === payload.title.toLowerCase());
+        const created = teacherExams.find((e) => String(e.title || '').trim().toLowerCase() === payload.title.toLowerCase());
         if (created) {
+          examGradingCache.set(Number(created.id), grading);
           setStatus(statusEl, 'Examination saved successfully.', true);
           formEl.reset();
           renderGradingBoxes(document.getElementById('createGradingBoxes'), DEFAULT_GRADING_RULES);
@@ -1884,22 +1926,23 @@
       const statusEl = document.getElementById('gradingStatus');
       setStatus(statusEl, '');
       document.querySelector('#gradingForm [name="examination_id"]').value = id;
+      let rules = examGradingCache.get(Number(id));
       try {
         const d = await api(`/api/teacher/examinations/${id}/grading`);
-        renderGradingBoxes(document.getElementById('editGradingBoxes'), d.items || DEFAULT_GRADING_RULES);
-      } catch {
-        renderGradingBoxes(document.getElementById('editGradingBoxes'), DEFAULT_GRADING_RULES);
-      }
+        if (Array.isArray(d.items) && d.items.length) rules = d.items;
+      } catch {}
+      renderGradingBoxes(document.getElementById('editGradingBoxes'), rules || DEFAULT_GRADING_RULES);
       document.getElementById('gradingDialog').showModal();
     }
 
     document.getElementById('gradingForm').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const examId = document.querySelector('#gradingForm [name="examination_id"]').value;
+      const examId = Number(document.querySelector('#gradingForm [name="examination_id"]').value);
       const grading = readGradingBoxes(document.getElementById('editGradingBoxes'));
       const statusEl = document.getElementById('gradingStatus');
       try {
         const result = await api(`/api/teacher/examinations/${examId}/grading`, { method: 'PUT', body: JSON.stringify({ grading }) });
+        examGradingCache.set(examId, grading);
         setStatus(statusEl, result.message || 'Grading updated.', true);
         document.getElementById('gradingDialog').close();
       } catch (error) {
@@ -1961,25 +2004,262 @@
       }
     });
 
+    /* Exam Results Analysis */
+    function resolveGradeRule(avg, rules) {
+      const list = (rules && rules.length ? rules : DEFAULT_GRADING_RULES)
+        .slice()
+        .sort((a, b) => Number(b.min_marks) - Number(a.min_marks));
+      const matched = list.find((r) => avg >= Number(r.min_marks) && avg <= Number(r.max_marks));
+      return matched || { grade: '-', remark: 'No remark available' };
+    }
+
+    async function buildExamAnalysis(examId) {
+      const d = await api(`/api/teacher/examinations/${examId}/results`);
+      let rules = d.grading || examGradingCache.get(Number(examId));
+      if (!rules) {
+        try {
+          const g = await api(`/api/teacher/examinations/${examId}/grading`);
+          rules = g.items;
+        } catch {
+          rules = DEFAULT_GRADING_RULES;
+        }
+      }
+
+      const subjectsSet = new Set();
+      const studentMap = new Map();
+
+      for (const row of (d.items || [])) {
+        const subj = row.subject_name || 'Subject';
+        subjectsSet.add(subj);
+        const key = String(row.student_id ?? `${row.admission_number || ''}|${row.student_name}`);
+        if (!studentMap.has(key)) {
+          studentMap.set(key, {
+            student_id: row.student_id,
+            name: row.student_name || '-',
+            admission_number: row.admission_number || '-',
+            stream: row.stream || '-',
+            scores: {},
+            total: 0,
+            count: 0,
+            comments: []
+          });
+        }
+        const entry = studentMap.get(key);
+        const val = Number(row.percentage ?? row.marks);
+        if (Number.isFinite(val)) {
+          entry.scores[subj] = val;
+          entry.total += val;
+          entry.count += 1;
+        }
+        if (row.teacher_comment) entry.comments.push(row.teacher_comment);
+      }
+
+      const subjects = [...subjectsSet];
+      const students = [...studentMap.values()].map((s) => {
+        const avg = s.count ? Number((s.total / s.count).toFixed(2)) : 0;
+        const rule = resolveGradeRule(avg, rules);
+        return {
+          ...s,
+          total: Number(s.total.toFixed(2)),
+          average: avg,
+          grade: rule.grade,
+          comment: s.comments.length ? s.comments[s.comments.length - 1] : (rule.remark || '-')
+        };
+      });
+
+      students.sort((a, b) => b.average - a.average || b.total - a.total || a.name.localeCompare(b.name));
+      let lastAvg = null;
+      let lastPos = 0;
+      students.forEach((s, idx) => {
+        if (s.average === lastAvg) {
+          s.position = lastPos;
+        } else {
+          lastPos = idx + 1;
+          lastAvg = s.average;
+          s.position = lastPos;
+        }
+      });
+
+      const analysis = {
+        examId: Number(examId),
+        title: d.examination?.title || 'Examination',
+        classId: d.examination?.class_id,
+        subjects,
+        students
+      };
+      examAnalysisCache.set(Number(examId), analysis);
+      return analysis;
+    }
+
+    async function viewExamResults(id) {
+      const analysis = await buildExamAnalysis(id);
+      document.getElementById('examResultsPanel')?.remove();
+
+      const subjHeaders = analysis.subjects.map((subj) => `<th>${escapeHtml(subj)}</th>`).join('');
+      const rowsHtml = analysis.students.length
+        ? analysis.students.map((s) => {
+            const subjCells = analysis.subjects.map((subj) => `<td>${s.scores[subj] !== undefined ? escapeHtml(s.scores[subj]) : '-'}</td>`).join('');
+            return `<tr><td><strong>${s.position}</strong></td><td>${escapeHtml(s.admission_number)}</td><td><strong>${escapeHtml(s.name)}</strong></td>${subjCells}<td><strong>${escapeHtml(s.total)}</strong></td><td><strong>${escapeHtml(s.average)}</strong></td><td><span class="badge ok">${escapeHtml(s.grade)}</span></td><td>${escapeHtml(s.comment)}</td></tr>`;
+          }).join('')
+        : `<tr><td colspan="${7 + analysis.subjects.length}" class="empty-row">No marks recorded</td></tr>`;
+
+      const html = `
+        <div id="examResultsPanel" class="panel" style="margin-top:14px">
+          <div class="panel-head">
+            <h3>${escapeHtml(analysis.title)} — Analysed Results</h3>
+            <div class="action-group">
+              <button type="button" class="secondary-btn compact" onclick="openDisburseDialog(${id})">Disburse results</button>
+              <button type="button" class="secondary-btn compact" onclick="exportAnalysedResultsPdf(${id})">Export PDF</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pos</th>
+                  <th>Admission</th>
+                  <th>Student</th>
+                  ${subjHeaders}
+                  <th>Total</th>
+                  <th>Mean</th>
+                  <th>Grade</th>
+                  <th>Comment</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('examList').closest('.panel').insertAdjacentHTML('afterend', html);
+    }
+
+    async function exportAnalysedResultsPdf(id) {
+      const analysis = examAnalysisCache.get(Number(id)) || await buildExamAnalysis(id);
+      const subjHeaders = analysis.subjects.map((subj) => `<th>${escapeHtml(subj)}</th>`).join('');
+      const rowsHtml = analysis.students.map((s) => {
+        const subjCells = analysis.subjects.map((subj) => `<td>${s.scores[subj] !== undefined ? escapeHtml(s.scores[subj]) : '-'}</td>`).join('');
+        return `<tr><td>${s.position}</td><td>${escapeHtml(s.admission_number)}</td><td>${escapeHtml(s.name)}</td>${subjCells}<td>${escapeHtml(s.total)}</td><td>${escapeHtml(s.average)}</td><td>${escapeHtml(s.grade)}</td><td>${escapeHtml(s.comment)}</td></tr>`;
+      }).join('');
+      openPrintWindow(`${analysis.title} Results`, `<h2>${escapeHtml(analysis.title)} — Analysed Results</h2><table><thead><tr><th>Pos</th><th>Admission</th><th>Student</th>${subjHeaders}<th>Total</th><th>Mean</th><th>Grade</th><th>Comment</th></tr></thead><tbody>${rowsHtml}</tbody></table>`);
+    }
+
+    /* Disburse Results to Parents via SMS */
+    function formatDisburseMessage(examTitle, student) {
+      const subjPart = Object.entries(student.scores || {}).map(([k, v]) => `${k}:${v}`).join(', ');
+      return `${examTitle} - ${student.name} (Adm:${student.admission_number}): Pos ${student.position}, Total ${student.total}, Mean ${student.average}, Grade ${student.grade}. ${subjPart ? subjPart + '. ' : ''}${student.comment}`;
+    }
+
+    function getDisburseTargets(analysis) {
+      const scope = document.getElementById('disburseScope').value;
+      const streamVal = document.getElementById('disburseStream').value;
+      if (scope === 'student') {
+        const studentId = document.getElementById('disburseStudent').value;
+        return analysis.students.filter((s) => String(s.student_id) === studentId);
+      }
+      if (scope === 'stream' && streamVal) {
+        return analysis.students.filter((s) => String(s.stream || '') === streamVal);
+      }
+      return analysis.students;
+    }
+
+    function updateDisbursePreview() {
+      const examId = Number(document.querySelector('#disburseForm [name="examination_id"]').value);
+      const analysis = examAnalysisCache.get(examId);
+      const scope = document.getElementById('disburseScope').value;
+      document.getElementById('disburseStreamWrap').classList.toggle('hidden', scope !== 'stream');
+      document.getElementById('disburseStudentWrap').classList.toggle('hidden', scope !== 'student');
+
+      if (!analysis) return;
+      const targets = getDisburseTargets(analysis);
+      const perMsgList = targets.map((s) => countSms(formatDisburseMessage(analysis.title, s)).segments);
+      const totalSms = perMsgList.reduce((a, b) => a + b, 0);
+      const maxSegs = targets.length ? Math.max(...perMsgList) : 0;
+
+      document.getElementById('disburseRecipientsCount').textContent = `Recipients: ${targets.length}`;
+      document.getElementById('disburseSegmentsPerMsg').textContent = `SMS/student: ${maxSegs}`;
+      document.getElementById('disburseTotalSms').textContent = `Estimated total SMS: ${totalSms}`;
+    }
+
+    async function openDisburseDialog(examId) {
+      setStatus(document.getElementById('disburseStatus'), '');
+      const exam = teacherExams.find((e) => Number(e.id) === Number(examId));
+      const analysis = examAnalysisCache.get(Number(examId)) || await buildExamAnalysis(examId);
+      document.querySelector('#disburseForm [name="examination_id"]').value = examId;
+      document.getElementById('disburseTitle').textContent = `Disburse "${exam?.title || analysis.title}" via SMS`;
+
+      const streams = [...new Set(analysis.students.map((s) => s.stream).filter((st) => st && st !== '-'))];
+      const streamSelect = document.getElementById('disburseStream');
+      streamSelect.innerHTML = '<option value="">Select stream</option>' + streams.map((st) => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('');
+
+      const studentSelect = document.getElementById('disburseStudent');
+      studentSelect.innerHTML = analysis.students.map((s) => `<option value="${escapeHtml(s.student_id)}">${escapeHtml(s.name)} (Pos ${s.position}${s.stream && s.stream !== '-' ? ` · ${escapeHtml(s.stream)}` : ''})</option>`).join('');
+
+      document.getElementById('disburseScope').value = 'all_class';
+      updateDisbursePreview();
+      document.getElementById('disburseDialog').showModal();
+    }
+
+    document.getElementById('disburseScope').addEventListener('change', updateDisbursePreview);
+    document.getElementById('disburseStream').addEventListener('change', updateDisbursePreview);
+    document.getElementById('disburseStudent').addEventListener('change', updateDisbursePreview);
+
+    document.getElementById('disburseForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const statusEl = document.getElementById('disburseStatus');
+      const examId = Number(document.querySelector('#disburseForm [name="examination_id"]').value);
+      const analysis = examAnalysisCache.get(examId);
+      if (!analysis || !analysis.students.length) return setStatus(statusEl, 'No analysed student results to disburse.');
+
+      const targets = getDisburseTargets(analysis);
+      const withIds = targets.filter((s) => s.student_id);
+      if (!withIds.length) return setStatus(statusEl, 'No student IDs available for disbursement.');
+
+      let totalSegmentsUsed = 0;
+      let sentCount = 0;
+      let failedCount = 0;
+
+      try {
+        if (withIds.length === 1) {
+          const s = withIds[0];
+          const msg = formatDisburseMessage(analysis.title, s);
+          const segs = countSms(msg).segments;
+          const res = await api('/api/send-sms', {
+            method: 'POST',
+            body: JSON.stringify({ student_id: Number(s.student_id), message: msg, segments: segs })
+          });
+          totalSegmentsUsed = Number(res.segments_used ?? res.sms_used ?? res.credits_used ?? segs);
+          sentCount = 1;
+        } else {
+          for (const s of withIds) {
+            const msg = formatDisburseMessage(analysis.title, s);
+            const segs = countSms(msg).segments;
+            try {
+              const res = await api('/api/send-sms', {
+                method: 'POST',
+                body: JSON.stringify({ student_id: Number(s.student_id), message: msg, segments: segs })
+              });
+              totalSegmentsUsed += Number(res.segments_used ?? res.sms_used ?? res.credits_used ?? segs);
+              sentCount += 1;
+            } catch {
+              failedCount += 1;
+            }
+          }
+        }
+        setStatus(statusEl, `Disbursed to ${sentCount} student(s)${failedCount ? `, failed ${failedCount}` : ''}. Total SMS used: ${totalSegmentsUsed}.`, true);
+        await loadSms().catch(() => {});
+        await loadDashboard().catch(() => {});
+      } catch (error) {
+        setStatus(statusEl, error.message);
+      }
+    });
+
     document.getElementById('loadSmsFailuresBtn').addEventListener('click', async () => {
       const d = await api('/api/teacher/sms/failures');
       document.getElementById('smsFailuresList').innerHTML = d.items.length
         ? d.items.map((item) => `<div class="attendance-row"><div><strong>${escapeHtml(item.student_name || 'Unknown')}</strong><small>${escapeHtml(item.recipient || 'Invalid number')}</small></div><small>${escapeHtml(item.reason)}</small></div>`).join('')
         : '<p class="empty-row">No failed SMS</p>';
     });
-
-    async function viewExamResults(id) {
-      const d = await api(`/api/teacher/examinations/${id}/results`);
-      document.getElementById('examResultsPanel')?.remove();
-      const html = `<div id="examResultsPanel" class="panel" style="margin-top:14px"><div class="panel-head"><h3>${escapeHtml(d.examination.title)} - All marks</h3><button type="button" class="secondary-btn compact" onclick="exportAllExamResults(${id})">Export PDF</button></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Admission</th><th>Stream</th><th>Subject</th><th>Score</th><th>CBC</th><th>Comment</th></tr></thead><tbody>${d.items.map((row) => `<tr><td>${escapeHtml(row.student_name)}</td><td>${escapeHtml(row.admission_number || '-')}</td><td>${escapeHtml(row.stream || '-')}</td><td>${escapeHtml(row.subject_name)}</td><td>${row.percentage ?? row.marks}</td><td>${escapeHtml(row.cbc_rating || '-')}</td><td>${escapeHtml(row.teacher_comment || '-')}</td></tr>`).join('') || '<tr><td colspan="7" class="empty-row">No marks recorded</td></tr>'}</tbody></table></div></div>`;
-      document.getElementById('examList').closest('.panel').insertAdjacentHTML('afterend', html);
-    }
-
-    async function exportAllExamResults(id) {
-      await viewExamResults(id);
-      const panel = document.getElementById('examResultsPanel');
-      openPrintWindow('Exam Results', panel ? panel.outerHTML : '');
-    }
 
     async function exportStudentReport(studentId) {
       const d = await api(`/api/teacher/students/${studentId}/report`);
@@ -2044,7 +2324,7 @@
       clearInterval(paymentPollTimer);
       const statusEl = document.getElementById('subscriptionPaymentStatus');
       let attempts = 0;
-      const maxAttempts = 24; // ~72 seconds at 3s intervals
+      const maxAttempts = 24;
 
       const check = async () => {
         attempts += 1;
@@ -2118,33 +2398,38 @@
       }
     });
 
-    /* Performance */
+    /* Performance (Strictly per class and its streams) */
     document.getElementById('loadPerformanceBtn').addEventListener('click', async () => {
+      const statusEl = document.getElementById('performanceStatus');
+      setStatus(statusEl, '');
+      const classId = document.getElementById('performanceClass').value;
+      if (!classId) {
+        document.getElementById('performanceSummary').innerHTML = '';
+        return setStatus(statusEl, 'Select a class first. Performance is calculated per class and its streams.');
+      }
       try {
-        const classId = document.getElementById('performanceClass').value;
         const stream = document.getElementById('performanceStream').value;
         const examOne = document.getElementById('compareExamOne').value;
         const examTwo = document.getElementById('compareExamTwo').value;
-        const params = new URLSearchParams();
-        if (classId) params.set('class_id', classId);
+        const params = new URLSearchParams({ class_id: classId });
         if (stream) params.set('stream', stream);
         const compare = [examOne, examTwo].filter(Boolean);
         if (compare.length) params.set('compare', compare.join(','));
         const d = await api(`/api/teacher/performance/advanced?${params}`);
         window.latestPerformance = d;
-        const ranking = d.students.map((student, index) => `<tr><td>${student.class_position || index + 1}</td><td>${escapeHtml(student.name)}</td><td>${escapeHtml(student.stream || '-')}</td><td>${escapeHtml(student.average)}</td><td>${escapeHtml(student.stream_position || '-')}</td></tr>`).join('');
-        const subjects = d.subjects.map((subject) => `<tr><td>${escapeHtml(subject.subject)}</td><td>${escapeHtml(subject.mean)}</td><td>${escapeHtml(subject.highest)}</td><td>${escapeHtml(subject.lowest)}</td></tr>`).join('');
-        const streams = d.streams.map((group) => `<tr><td>${escapeHtml(group.stream)}</td><td>${escapeHtml(group.mean)}</td><td>${group.students.length}</td></tr>`).join('');
+        const ranking = (d.students || []).map((student, index) => `<tr><td>${student.class_position || index + 1}</td><td>${escapeHtml(student.name)}</td><td>${escapeHtml(student.stream || '-')}</td><td>${escapeHtml(student.average)}</td><td>${escapeHtml(student.stream_position || '-')}</td></tr>`).join('');
+        const subjects = (d.subjects || []).map((subject) => `<tr><td>${escapeHtml(subject.subject)}</td><td>${escapeHtml(subject.mean)}</td><td>${escapeHtml(subject.highest)}</td><td>${escapeHtml(subject.lowest)}</td></tr>`).join('');
+        const streams = (d.streams || []).map((group) => `<tr><td>${escapeHtml(group.stream)}</td><td>${escapeHtml(group.mean)}</td><td>${group.students.length}</td></tr>`).join('');
         document.getElementById('performanceSummary').innerHTML = `<div class="form-grid"><article class="panel"><strong>Class mean</strong><h2>${escapeHtml(d.class_mean)}</h2></article><article class="panel"><strong>Highest student</strong><h2>${escapeHtml(d.highest?.name || '-')}</h2><small>${escapeHtml(d.highest?.average || '-')}</small></article><article class="panel span-2"><strong>Lowest student</strong><h2>${escapeHtml(d.lowest?.name || '-')}</h2><small>${escapeHtml(d.lowest?.average || '-')}</small></article></div><h3>Combined merit list</h3><table><thead><tr><th>Position</th><th>Student</th><th>Stream</th><th>Weighted average</th><th>Stream position</th></tr></thead><tbody>${ranking || '<tr><td colspan="5" class="empty-row">No marks</td></tr>'}</tbody></table><h3>Stream comparison</h3><table><thead><tr><th>Stream</th><th>Mean</th><th>Students</th></tr></thead><tbody>${streams || '<tr><td colspan="3" class="empty-row">No data</td></tr>'}</tbody></table><h3>Subject comparison</h3><table><thead><tr><th>Subject</th><th>Mean</th><th>Highest</th><th>Lowest</th></tr></thead><tbody>${subjects || '<tr><td colspan="4" class="empty-row">No data</td></tr>'}</tbody></table>`;
       } catch (error) {
-        document.getElementById('performanceSummary').textContent = error.message;
+        setStatus(statusEl, error.message);
       }
     });
 
     document.getElementById('exportPerformancePdfBtn').addEventListener('click', () => {
       const data = window.latestPerformance;
       if (!data) return alert('Calculate performance first');
-      openPrintWindow('Performance Report', `<h2>MARK BOOK Performance Report</h2><p>Class mean: ${escapeHtml(data.class_mean)}; Highest: ${escapeHtml(data.highest?.name || '-')}; Lowest: ${escapeHtml(data.lowest?.name || '-')}</p><table><thead><tr><th>Position</th><th>Student</th><th>Stream</th><th>Average</th></tr></thead><tbody>${data.students.map((s) => `<tr><td>${s.class_position}</td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.stream || '-')}</td><td>${escapeHtml(s.average)}</td></tr>`).join('')}</tbody></table>`);
+      openPrintWindow('Performance Report', `<h2>MARK BOOK Performance Report</h2><p>Class mean: ${escapeHtml(data.class_mean)}; Highest: ${escapeHtml(data.highest?.name || '-')}; Lowest: ${escapeHtml(data.lowest?.name || '-')}</p><table><thead><tr><th>Position</th><th>Student</th><th>Stream</th><th>Average</th></tr></thead><tbody>${(data.students || []).map((s) => `<tr><td>${s.class_position}</td><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.stream || '-')}</td><td>${escapeHtml(s.average)}</td></tr>`).join('')}</tbody></table>`);
     });
 
     if (token) init();
